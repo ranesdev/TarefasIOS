@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Segurança: só carrega scripts/estilos do próprio site; bloqueia código inline e envio de formulários -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mercado">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>Mercado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="header-text">
+        <p class="eyebrow" id="data-hoje">&nbsp;</p>
+        <h1>Mercado</h1>
+        <p class="resumo" id="resumo">&nbsp;</p>
+        <div class="nav-links"><button class="nav-link" id="bk-abrir" type="button">Backup</button></div>
+      </div>
+      <div class="ring" id="ring" role="img" aria-label="Progresso">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="22"></circle><circle class="ring-bar" id="ring-bar" cx="26" cy="26" r="22"></circle></svg>
+        <span class="ring-label" id="ring-label">–</span>
+      </div>
+    </header>
+    <nav class="segmented" id="tabs" role="tablist" aria-label="Colunas">
+      <span class="seg-pill" id="tab-indicator"></span>
+      <button class="seg active" role="tab" aria-selected="true" type="button">A pegar <span class="count" id="count-pegar">0</span></button>
+      <button class="seg" role="tab" aria-selected="false" type="button">No carrinho <span class="count" id="count-carrinho">0</span></button>
+    </nav>
+    <main class="viewport" id="viewport">
+      <div class="slider" id="slider">
+        <section class="panel" role="tabpanel">
+          <div class="card card-pad">
+            <label class="linha-campo"><span>Orçamento</span><input id="orc" type="text" inputmode="decimal" placeholder="R$ 0,00" autocomplete="off" maxlength="12"></label>
+            <div class="bar" id="bar"><b></b></div>
+            <p class="dica" id="orc-txt">&nbsp;</p>
+          </div>
+          <div class="list" id="lista-pegar"></div>
+          <p class="empty" id="empty-pegar">Lista vazia.<br>Toque em + para adicionar.</p>
+        </section>
+        <section class="panel" role="tabpanel">
+          <div class="toolbar" id="toolbar-carrinho"><button class="clear-link" id="btn-limpar" type="button">Limpar comprados</button></div>
+          <div class="list" id="lista-carrinho"></div>
+          <p class="empty" id="empty-carrinho">Nada no carrinho ainda.<br>Toque num item para marcar.</p>
+        </section>
+      </div>
+    </main>
+    <button class="fab" id="fab" type="button" aria-label="Novo item"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="overlay" id="ov-item" aria-hidden="true">
+      <form class="sheet" id="f-item" novalidate>
+        <div class="sheet-bar"><button type="button" class="link" id="i-fechar">Fechar</button><h2 id="i-titulo">Novo item</h2><button type="submit" class="link strong" id="i-salvar">Adicionar</button></div>
+        <label class="field"><span>Item</span><input type="text" id="i-nome" list="sugestoes" maxlength="60" placeholder="Ex.: Arroz 5 kg" autocomplete="off" enterkeyhint="done"></label>
+        <datalist id="sugestoes"></datalist>
+        <div class="field-row">
+          <label class="field"><span>Quantidade</span><input type="text" id="i-qtd" inputmode="decimal" value="1" maxlength="6" autocomplete="off"></label>
+          <label class="field"><span>Preço unitário</span><input type="text" id="i-preco" inputmode="decimal" placeholder="opcional" maxlength="9" autocomplete="off"></label>
+        </div>
+        <label class="field"><span>Categoria</span><select id="i-cat"></select></label>
+        <div id="bloco-rapido"><p class="secao-titulo">Toque para adicionar</p><div class="sug-chips" id="rapidos"></div></div>
+      </form>
+    </div>
+    <div class="overlay" id="ov-backup" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-bar"><button type="button" class="link" id="bk-fechar">Fechar</button><h2>Backup</h2><span class="link"></span></div>
+        <p class="dica">Copie este texto e guarde em um lugar seguro (Notas, e-mail). Para restaurar, cole o texto aqui e toque em Importar.</p>
+        <textarea id="bk-texto" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="actions"><button type="button" class="act" id="bk-copiar">Copiar</button><button type="button" class="act danger" id="bk-importar">Importar</button></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="common.js"></script>
+  <script src="mercado.js"></script>
+</body>
+</html>

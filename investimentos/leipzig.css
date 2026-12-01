@@ -1,0 +1,20 @@
+/* Específico do painel Rumo a Leipzig (o resto vem de style.css) */
+.card { content-visibility: visible; }
+.secao-titulo.sem-topo { margin-top: 12px; }
+#target { width: 150px; }
+.box-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.box-top .card-title { margin-right: 4px; }
+.amt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.amt strong { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.eu { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--orange); }
+.box .actions, .box .row-in { margin-top: 8px; }
+.row-in { display: flex; gap: 8px; }
+.row-in input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--field-bg); }
+.row-in .act { flex: none; width: 112px; }
+.act.on { background: var(--green); color: #fff; }
+.box.wd .act.strong { background: var(--red); }
+.box.cheio .bar > b { background: var(--green); }
+.box.pago { opacity: 0.65; }
+.box + .box { margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--sep); }
+#b2-boxes { margin-top: 10px; }
+.card .linha-campo input[type=text] { width: 110px; }

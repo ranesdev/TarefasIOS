@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Segurança: só carrega scripts/estilos do próprio site; bloqueia código inline e envio de formulários -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://economia.awesomeapi.com.br https://api.frankfurter.dev; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Leipzig">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>Rumo a Leipzig</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="leipzig.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="header-text">
+        <p class="eyebrow">São Paulo → Reudnitz-Thonberg</p>
+        <h1>Rumo a Leipzig</h1>
+        <p class="resumo" id="resumo">&nbsp;</p>
+        <div class="nav-links">
+          <button class="nav-link" id="btn-cot" type="button">€ —</button>
+          <button class="nav-link" id="bk-abrir" type="button">Backup</button>
+          <button class="nav-link" id="reset" type="button">Resetar</button>
+        </div>
+      </div>
+      <div class="ring" id="ring" role="img" aria-label="Total guardado">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="22"></circle><circle class="ring-bar" id="ring-bar" cx="26" cy="26" r="22"></circle></svg>
+        <span class="ring-label" id="ring-label">–</span>
+      </div>
+    </header>
+
+    <nav class="segmented" id="tabs" role="tablist" aria-label="Seções">
+      <span class="seg-pill" id="tab-indicator"></span>
+      <button class="seg active" role="tab" aria-selected="true" type="button">Carteira &amp; Metas</button>
+      <button class="seg" role="tab" aria-selected="false" type="button">Checklist <span class="count" id="count-check">0</span></button>
+    </nav>
+
+    <main class="viewport" id="viewport">
+      <div class="slider" id="slider">
+        <section class="panel" role="tabpanel">
+          <div class="card card-pad">
+            <p class="eyebrow">Total guardado</p>
+            <div class="big valor" id="rt-brl">R$ 0,00</div>
+            <p class="resumo"><span class="valor" id="rt-eur"></span> · <span id="rt-pct"></span></p>
+            <div class="bar"><b id="rt-bar"></b></div>
+            <label class="linha-campo"><span>Data alvo de embarque</span><input type="date" id="target"></label>
+          </div>
+
+          <p class="secao-titulo">Meta de saída Brasil · R$ 13.000,00</p>
+          <div class="card card-pad">
+            <p class="dica">Documentação e passagem, com margem de segurança.</p>
+            <div class="linha-campo"><strong class="valor" id="b1-txt"></strong><span class="dica" id="b1-pct"></span></div>
+            <div class="bar"><b id="b1-bar"></b></div>
+          </div>
+          <div id="b1-boxes"></div>
+
+          <p class="secao-titulo">Reserva líquida Leipzig · R$ 22.000,00</p>
+          <div class="card" id="blk2">
+            <button class="card-main sem-check" id="hd2" type="button" aria-expanded="false" aria-controls="body2">
+              <div class="card-body">
+                <div class="card-title"><span class="t">Reserva Nomad</span></div>
+                <div class="card-meta"><span class="badge gray" id="b2-pct"></span></div>
+                <p class="dica" id="b2-txt"></p>
+                <div class="bar"><b id="b2-bar"></b></div>
+                <span class="sub-indicator"><span class="arrow">▼</span> <span>Detalhes e cotação</span></span>
+              </div>
+            </button>
+            <div class="card-extra" id="body2"><div class="extra-pad">
+              <p class="dica" id="proof"></p>
+              <p class="secao-titulo sem-topo">Cotação do euro</p>
+              <div class="actions"><button type="button" class="act" id="m-live">Ao vivo</button><button type="button" class="act" id="m-man">Manual</button></div>
+              <label class="linha-campo"><span>Cotação manual (R$)</span><input type="text" id="rate" inputmode="decimal" maxlength="8" autocomplete="off"></label>
+              <label class="linha-campo"><span>Taxas e spread (%)</span><input type="text" id="fee" inputmode="decimal" maxlength="6" autocomplete="off"></label>
+              <p class="dica" id="fx-note"></p>
+              <div id="b2-boxes"></div>
+            </div></div>
+          </div>
+
+          <p class="secao-titulo">Lançamentos recentes</p>
+          <div id="log"></div>
+        </section>
+
+        <section class="panel" role="tabpanel">
+          <div class="card card-pad">
+            <p class="card-title"><span class="t" id="prog-txt"></span></p>
+            <div class="bar"><b id="prog-bar"></b></div>
+          </div>
+          <p class="secao-titulo">A fazer</p>
+          <div id="todo"></div>
+          <p class="secao-titulo">Concluídas</p>
+          <div id="done"></div>
+        </section>
+      </div>
+    </main>
+
+    <div class="overlay" id="ov-backup" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-bar"><button type="button" class="link" id="bk-fechar">Fechar</button><h2>Backup</h2><span class="link"></span></div>
+        <p class="dica">Copie este texto e guarde em um lugar seguro (Notas, e-mail). Para restaurar, cole o texto aqui e toque em Importar.</p>
+        <textarea id="bk-texto" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="actions"><button type="button" class="act" id="bk-copiar">Copiar</button><button type="button" class="act danger" id="bk-importar">Importar</button></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="common.js"></script>
+  <script src="leipzig.js"></script>
+</body>
+</html>
