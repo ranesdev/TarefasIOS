@@ -6,20 +6,15 @@
   const eur = (v) => v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
   const FASE_COR = { 'Fase 1: Brasil': '0,122,255', 'Fase 2: Chegada em Leipzig': '255,149,0', 'Fase 3: Burocracia e Trabalho': '175,82,222', 'Fase 4: Estabilidade': '52,199,89' };
   const STEPS = [
-    ['Fase 1: Brasil', 'Tirar passaporte na Polícia Federal', 'R$ 257,25'],
-    ['Fase 1: Brasil', 'Abrir conta Nomad e bater a Meta 1 de saída: R$ 13.000 (documentos + voo)', 'R$ 13.000'],
-    ['Fase 1: Brasil', 'Concluir estudos de alemão básico (nível A1/A2)', ''],
-    ['Fase 1: Brasil', 'Contratar seguro viagem anual (cobertura mín. € 30.000)', 'R$ 2.000'],
+    ['Fase 1: Brasil', 'Tirar Passaporte', 'R$ 257,25'],
+    ['Fase 1: Brasil', 'Bater a Meta 1 de saída: R$ 13.000 (documentos + voo)', 'R$ 13.000'],
+    ['Fase 1: Brasil', 'Concluir estudos de alemão (nível B1/B2)', ''],
     ['Fase 1: Brasil', 'Solicitar Visto Working Holiday no Consulado Alemão em SP', '€ 75'],
-    ['Fase 1: Brasil', 'Comprar passagens aéreas ida e volta após visto aprovado', 'R$ 6.200'],
-    ['Fase 2: Chegada em Leipzig', 'Hospedar-se em hostel econômico no centro (7 a 15 dias)', ''],
-    ['Fase 2: Chegada em Leipzig', 'Ativar chip de celular alemão (Aldi Talk / Vodafone)', ''],
-    ['Fase 2: Chegada em Leipzig', 'Visitar imóveis mobiliados (möbliert) em Reudnitz-Thonberg (WG-Gesucht / Kleinanzeigen)', ''],
+    ['Fase 1: Brasil', 'Comprar passagens aéreas ida após visto aprovado', 'R$ 8.200'],
     ['Fase 2: Chegada em Leipzig', 'Fechar aluguel e pegar a carta Wohnungsgeberbestätigung', ''],
     ['Fase 3: Burocracia e Trabalho', 'Fazer registro de endereço (Anmeldung) na prefeitura', ''],
     ['Fase 3: Burocracia e Trabalho', 'Receber Steuer-ID pelo correio e abrir conta bancária alemã', ''],
     ['Fase 3: Burocracia e Trabalho', 'Alugar/comprar bike elétrica (até 25 km/h) e roupas de frio', ''],
-    ['Fase 3: Burocracia e Trabalho', 'Iniciar entregas na Lieferando, Wolt ou Uber Eats (máx. 6 meses por empresa)', ''],
     ['Fase 4: Estabilidade', 'Juntar 3 holerites e fechar estúdio próprio (1-Zimmer-Wohnung)', ''],
     ['Fase 4: Estabilidade', 'Completar 6 meses de Anmeldung (liberação legal para cultivo doméstico de até 3 plantas)', ''],
   ];
