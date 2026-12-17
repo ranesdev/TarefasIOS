@@ -1,1 +1,18 @@
-:root{color-scheme:dark light}body{margin:0;font:17px -apple-system,system-ui,sans-serif;background:#1c1c1e;color:#fff;display:grid;place-items:center;min-height:100vh}@media(prefers-color-scheme:light){body{background:#f2f2f7;color:#000}}main{width:min(90vw,360px);display:grid;gap:12px}h1{margin:0 0 8px}a{display:block;padding:16px;border-radius:14px;background:#2c2c2e;color:inherit;text-decoration:none;font-weight:600}@media(prefers-color-scheme:light){a{background:#fff}}
+/* Tela Hoje — mesmo padrão visual dos apps (PADRAO.md) */
+:root { color-scheme: dark light; --bg: #1c1c1e; --card: #2c2c2e; --txt: #fff; --mut: rgba(235,235,245,.6); }
+@media (prefers-color-scheme: light) { :root { --bg: #f2f2f7; --card: #fff; --txt: #000; --mut: rgba(60,60,67,.6); } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--txt); }
+main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+h1 { margin: 2px 0 0; font-size: 34px; }
+.resumo { margin: 2px 0 6px; color: var(--mut); }
+#cards { display: grid; gap: 12px; }
+a.card { display: block; padding: 16px; border-radius: 16px; background: var(--card); color: inherit; text-decoration: none; min-height: 44px; }
+.card .rotulo { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: rgb(var(--c, 10,132,255)); }
+.card .titulo { margin-top: 4px; font-size: 20px; font-weight: 700; }
+.card .detalhe { margin-top: 2px; color: var(--mut); font-size: 15px; }
+.bar { margin-top: 10px; height: 8px; border-radius: 4px; background: rgba(120,120,128,.25); overflow: hidden; }
+.bar b { display: block; height: 100%; border-radius: 4px; background: rgb(var(--c, 52,199,89)); }
+.bar.over b { background: #ff3b30; }
+.nota { margin: 4px 2px 0; color: var(--mut); font-size: 14px; }
