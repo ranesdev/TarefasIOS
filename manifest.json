@@ -1,1 +1,19 @@
-{"background_color": "#0a0b0f", "description": "Painel pessoal: hoje, tarefas, treinos, Leipzig e mercado.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "pt-BR", "name": "Nexus", "scope": "./", "short_name": "Nexus", "start_url": "./", "theme_color": "#0a0b0f"}
+{
+  "background_color": "#0a0b0f",
+  "description": "Painel pessoal: hoje, tarefas, treinos, investimentos e mercado.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Nexus",
+  "scope": "./",
+  "short_name": "Nexus",
+  "start_url": "./",
+  "theme_color": "#0a0b0f"
+}

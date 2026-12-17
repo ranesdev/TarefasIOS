@@ -12,13 +12,16 @@ Calmo, denso de informação útil, sem enfeite que não trabalhe.
 O vidro (glass) fica — é a assinatura que Ranes escolheu — mas contido:
 ele separa camadas, não decora. Brilho e glow são exceção, não padrão.
 
-## 1.1 Símbolo — núcleo e órbita (escolhido por Ranes em 2026-12-16)
+## 1.1 Logo — tubarão discreto (aprovada por Ranes em 2026-12-16)
 
-Um núcleo violeta no centro, um anel de órbita fino e três pontos brancos sobre o anel:
-o Nexus como centro que conecta os módulos. Fundo grafite, sem gradiente.
-Arquivos: `icon.svg` (fonte), `icon-180.png` (iOS), `icon-512.png` (PWA).
-Uso: ícone do app, favicon e, com parcimônia, cabeçalho. Nunca girar, nunca recolorir,
-nunca aplicar glow. Tamanho mínimo legível: 24px; abaixo disso, usar só o núcleo.
+Tubarão desenhado à mão em contorno branco fino, olho vermelho minúsculo e um ponto
+violeta, sobre folha pautada escura. O vermelho cheio chamava atenção demais; a versão
+aprovada é só contorno — discreta de longe, reconhecível de perto, como Ranes.
+Arquivo no repo: `icon.svg` (arte aprovada embutida). Os PNGs `icon-180.png` e
+`icon-512.png` foram gerados a partir da mesma arte; enquanto a rota de publicação
+não aceita binário, o ícone servido é o `icon.svg`.
+Uso: ícone do app e favicon. Nunca girar, nunca recolorir, nunca aplicar glow,
+nunca preencher o tubarão de vermelho.
 
 ## 2. Princípios anti-genérico
 
@@ -163,7 +166,7 @@ a camada entra como tempero, nunca como fundo de tela inteira:
 - **Vermelho marcador** (`#ff2d2d`) como acento secundário raro: tag/assinatura,
   marca de atenção desenhada à mão. Não substitui o violeta da marca.
 - **Tag do Nexus:** assinatura manuscrita "nexus" desenhada uma vez, usada no rodapé
-  das configurações e na tela de abertura — não como logo principal (esse é o núcleo e órbita).
+  das configurações e na tela de abertura — não como logo principal (essa é o tubarão discreto).
 
 Fora da mistura: foto de fundo, textura pesada, fonte graffiti em texto corrido,
 personagem/mascote na interface principal. O desenho à mão aparece como gesto, não como tema.
