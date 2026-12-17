@@ -62,3 +62,27 @@ body.valores-ocultos .valor, .mod-root.valores-ocultos .valor { filter: blur(7px
 #ov-secoes { z-index: 60; }
 #ov-secoes .sheet { max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .logo-nexus { width: 44px; height: 44px; border-radius: 12px; flex: none; align-self: flex-start; }
+
+/* Visão calma (2026-12-17): menos empilhamento na abertura.
+   Detalhe (meta de saída, reserva/cotação, lançamentos) começa oculto
+   via painel Mostrar na página; aqui só respiro e tamanhos contidos. */
+.mod-investimentos .app-header { padding-bottom: 6px; gap: 10px; }
+.mod-investimentos .logo-nexus { width: 36px; height: 36px; border-radius: 10px; }
+.mod-investimentos .app-header h1 { font-size: 26px; padding-bottom: 8px; }
+.mod-investimentos .resumo { font-size: 13px; }
+.mod-investimentos .nav-links { margin-top: 2px; }
+.mod-investimentos .nav-link { font-size: 13px; min-height: 36px; }
+.mod-investimentos .segmented { margin-bottom: 10px; }
+.mod-investimentos .card-pad { padding: 13px 15px; }
+.mod-investimentos .bancos { margin-bottom: 10px; }
+.mod-investimentos .banco-linha { padding: 8px 0; font-size: 14px; }
+.mod-investimentos .big { font-size: 20px; }
+.mod-investimentos .secao-titulo { margin-top: 16px; }
+.mod-investimentos .amt strong { font-size: 17px; }
+.mod-investimentos .box .actions { padding-bottom: 2px; }
+.mod-investimentos details.nova-meta summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--text-2); list-style: none; }
+.mod-investimentos details.nova-meta summary::-webkit-details-marker { display: none; }
+
+.mod-investimentos .detalhes-linha { text-align: center; margin: 14px 0 2px; }
+.mod-investimentos .detalhes-linha .nav-link { color: var(--text-2); font-size: 14px; min-height: 44px; padding: 0 16px; }
+.mod-investimentos [data-secao="total"] .bar { margin-bottom: 2px; }
