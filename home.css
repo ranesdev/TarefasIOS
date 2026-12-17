@@ -1,49 +1,43 @@
-/* Tela Hoje — tema glass escuro com acentos roxos (inspirado em dashboard glassmorphism, adaptado p/ mobile) */
+/* Nexus — identidade visual (ver DESIGN.md): grafite, vidro fosco, um acento violeta */
 :root {
   color-scheme: dark;
-  --txt: #fff;
-  --mut: rgba(235,235,245,.65);
-  --vidro: rgba(255,255,255,.07);
-  --borda: rgba(255,255,255,.14);
+  --fundo: #0a0b0f; --vidro: rgba(255,255,255,.06); --vidro-forte: rgba(255,255,255,.10);
+  --borda: rgba(255,255,255,.10); --texto: #f5f5f7; --texto-2: rgba(235,235,245,.62);
+  --texto-3: rgba(235,235,245,.38); --acento: #8b5cf6;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  font: 17px -apple-system, system-ui, sans-serif;
-  color: var(--txt);
-  background:
-    radial-gradient(420px 320px at 85% -5%, rgba(175,82,222,.45), transparent 65%),
-    radial-gradient(380px 300px at -10% 35%, rgba(10,132,255,.35), transparent 65%),
-    radial-gradient(340px 280px at 90% 85%, rgba(255,55,95,.22), transparent 65%),
-    #0b0b12;
-  background-attachment: fixed;
-  min-height: 100vh;
-}
-main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
-.eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
-h1 { margin: 2px 0 0; font-size: 34px; text-shadow: 0 0 24px rgba(175,82,222,.55); }
-.resumo { margin: 2px 0 6px; color: var(--mut); }
+body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; color: var(--texto);
+  background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), var(--fundo);
+  background-attachment: fixed; min-height: 100vh; }
+main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 120px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+h1 { margin: 2px 0; font-size: 30px; }
+.resumo { margin: 0 0 16px; color: var(--texto-2); }
 #cards { display: grid; gap: 12px; }
-a.card {
-  display: block;
-  padding: 16px;
-  border-radius: 20px;
-  background: var(--vidro);
-  border: 1px solid var(--borda);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
-  color: inherit;
-  text-decoration: none;
-  min-height: 44px;
-  transition: transform .18s ease, border-color .18s ease;
-}
-a.card:active { transform: scale(.985); border-color: rgba(var(--c, 175,82,222), .65); }
-.card .rotulo { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: rgb(var(--c, 175,82,222)); text-shadow: 0 0 14px rgba(var(--c, 175,82,222), .8); }
-.card .titulo { margin-top: 4px; font-size: 21px; font-weight: 700; }
-.card .detalhe { margin-top: 2px; color: var(--mut); font-size: 15px; }
-.bar { margin-top: 10px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
-.bar b { display: block; height: 100%; border-radius: 4px; background: rgb(var(--c, 52,199,89)); box-shadow: 0 0 12px rgba(var(--c, 52,199,89), .85); }
-.bar.over b { background: #ff3b30; box-shadow: 0 0 12px rgba(255,59,48,.85); }
-.nota { margin: 4px 2px 0; color: var(--mut); font-size: 14px; }
-@media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+.card { display: block; text-decoration: none; color: inherit; background: var(--vidro);
+  border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .16s ease, border-color .16s ease; }
+@supports not (backdrop-filter: blur(1px)) { .card { background: #17181d; } }
+.card:active { transform: scale(.98); border-color: rgba(var(--c), .55); }
+.rotulo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--c)); }
+.titulo { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.detalhe { color: var(--texto-2); font-size: 14px; margin-top: 2px; }
+.bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
+.bar b { display: block; height: 100%; border-radius: 3px; background: rgb(var(--c)); }
+.nota { color: var(--texto-3); font-size: 13px; margin-top: 16px; }
+
+/* Barra de abas flutuante de vidro */
+.abas { position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom)); width: min(92vw, 430px);
+  display: flex; justify-content: space-around; padding: 10px 4px;
+  background: var(--vidro-forte); border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+.aba { display: grid; justify-items: center; gap: 2px; min-width: 56px; min-height: 44px;
+  color: var(--texto-3); text-decoration: none; font-size: 11px; }
+.aba svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.aba.ativa { color: var(--acento); font-weight: 700; }
+.aba.ativa::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--acento); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
