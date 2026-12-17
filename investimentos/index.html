@@ -21,17 +21,16 @@
   <link rel="stylesheet" href="../nexus-theme.css?v=20261216">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
 </head>
-<body class="mod-investimentos">
+<body class="mod-investimentos valores-ocultos">
   <div class="app" id="app">
     <header class="app-header">
       <div class="header-text">
-        <p class="eyebrow">guardado · rumo a Leipzig</p>
-        <h1>Investimentos</h1>
+        <p class="eyebrow">investimentos</p>
+        <h1>Guardado</h1>
         <p class="resumo" id="resumo">&nbsp;</p>
         <div class="nav-links">
           <button class="nav-link" id="btn-cot" type="button">€ —</button>
-          <button class="nav-link" id="bk-abrir" type="button">Backup</button>
-          <button class="nav-link" id="reset" type="button">Resetar</button>
+          <button class="nav-link" id="olho" type="button" aria-pressed="true" aria-label="Mostrar valores">◉ mostrar</button>
         </div>
       </div>
       <div class="ring" id="ring" role="img" aria-label="Total guardado">
@@ -42,15 +41,20 @@
 
     <nav class="segmented" id="tabs" role="tablist" aria-label="Seções">
       <span class="seg-pill" id="tab-indicator"></span>
-      <button class="seg active" role="tab" aria-selected="true" type="button">Carteira &amp; Metas</button>
+      <button class="seg active" role="tab" aria-selected="true" type="button">Metas</button>
       <button class="seg" role="tab" aria-selected="false" type="button">Checklist <span class="count" id="count-check">0</span></button>
     </nav>
 
     <main class="viewport" id="viewport">
       <div class="slider" id="slider">
         <section class="panel" role="tabpanel">
+          <div class="card card-pad bancos">
+            <div class="banco-linha"><span>Nomad <span class="dica">euros guardados</span></span><span class="valor" id="banco-nomad">—</span></div>
+            <div class="banco-linha"><span>Nubank <span class="dica">reserva de emergência</span></span><span class="dica">caixinha</span></div>
+            <div class="banco-linha"><span>Corretora BR <span class="dica">investimentos no Brasil</span></span><span class="dica">a decidir</span></div>
+          </div>
           <div class="card card-pad">
-            <p class="eyebrow">Total guardado</p>
+            <p class="eyebrow">Total guardado · rumo a Leipzig</p>
             <div class="big valor" id="rt-brl">R$ 0,00</div>
             <p class="resumo"><span class="valor" id="rt-eur"></span> · <span id="rt-pct"></span></p>
             <div class="bar"><b id="rt-bar"></b></div>
@@ -71,13 +75,13 @@
               <div class="card-body">
                 <div class="card-title"><span class="t">Reserva Nomad</span></div>
                 <div class="card-meta"><span class="badge gray" id="b2-pct"></span></div>
-                <p class="dica" id="b2-txt"></p>
+                <p class="dica valor" id="b2-txt"></p>
                 <div class="bar"><b id="b2-bar"></b></div>
                 <span class="sub-indicator"><span class="arrow">▼</span> <span>Detalhes e cotação</span></span>
               </div>
             </button>
             <div class="card-extra" id="body2"><div class="extra-pad">
-              <p class="dica" id="proof"></p>
+              <p class="dica valor" id="proof"></p>
               <p class="secao-titulo sem-topo">Cotação do euro</p>
               <div class="actions"><button type="button" class="act" id="m-live">Ao vivo</button><button type="button" class="act" id="m-man">Manual</button></div>
               <label class="linha-campo"><span>Cotação manual (R$)</span><input type="text" id="rate" inputmode="decimal" maxlength="8" autocomplete="off"></label>
@@ -89,6 +93,7 @@
 
           <p class="secao-titulo">Lançamentos recentes</p>
           <div id="log"></div>
+          <p class="ajustes"><button class="nav-link" id="bk-abrir" type="button">Backup</button> · <button class="nav-link" id="reset" type="button">Resetar</button></p>
         </section>
 
         <section class="panel" role="tabpanel">

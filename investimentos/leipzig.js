@@ -162,7 +162,7 @@
     const need = PROOF * r, have = saved('b2');
     $('#proof').textContent = `Comprovação do visto: ${eur(PROOF)} ≈ ${brl(need)} · ` + (have >= need ? 'coberta' : `faltam ${brl(need - have)}`);
     const tot = sumG(1) + sumG(2);
-    $('#rt-brl').textContent = brl(tot); $('#rt-eur').textContent = '≈ ' + eur(tot / r); $('#rt-pct').textContent = `${pct(tot, TETO)}% de ${brl(TETO)}`;
+    $('#banco-nomad').textContent = eur(saved('b2') / r); $('#rt-brl').textContent = brl(tot); $('#rt-eur').textContent = '≈ ' + eur(tot / r); $('#rt-pct').textContent = `${pct(tot, TETO)}% de ${brl(TETO)}`;
     $('#rt-bar').style.width = pct(tot, TETO) + '%';
     anel(Math.min(1, tot / TETO), `Guardado: ${brl(tot)} de ${brl(TETO)}`, false);
     log(); countdown(); fold();
@@ -232,6 +232,7 @@
   $('#hd2').addEventListener('click', () => { S.open2 = !S.open2; salvar(); fold(); });
   $('#m-live').addEventListener('click', () => { S.live = true; salvar(); update(); refreshRate(true); });
   $('#m-man').addEventListener('click', () => { S.live = false; salvar(); update(); });
+  $('#olho').addEventListener('click', () => { const oculto = document.body.classList.toggle('valores-ocultos'); const b = $('#olho'); b.setAttribute('aria-pressed', String(oculto)); b.setAttribute('aria-label', oculto ? 'Mostrar valores' : 'Ocultar valores'); b.textContent = oculto ? '◉ mostrar' : '◉ ocultar'; });
   $('#btn-cot').addEventListener('click', () => { if (S.live) { refreshRate(true); } else toast('Modo manual: ajuste em Reserva → Cotação'); });
   $('#reset').addEventListener('click', () => {
     if (!confirm('Apagar todos os dados salvos deste painel?')) return;
