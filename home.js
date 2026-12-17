@@ -44,8 +44,8 @@
     return a;
   }
 
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const hojeISO = hoje.toLocaleDateString('en-CA'); // AAAA-MM-DD local
+  let hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  let hojeISO = hoje.toLocaleDateString('en-CA'); // AAAA-MM-DD local
 
   /* ---------- Escala 12x36 ---------- */
   function escala() {
@@ -124,9 +124,18 @@
       orc ? carrinho / orc * 100 : null, orc && carrinho > orc);
   }
 
-  /* ---------- Montagem ---------- */
-  $('#data-hoje').textContent = hoje.toLocaleDateString('pt-BR',
-    { weekday: 'long', day: 'numeric', month: 'long' });
-  const cards = $('#cards');
-  [escala(), tarefas()].forEach((c) => cards.append(c));
+  /* ---------- Montagem + atualização ---------- */
+  function render() {
+    hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    hojeISO = hoje.toLocaleDateString('en-CA');
+    $('#data-hoje').textContent = hoje.toLocaleDateString('pt-BR',
+      { weekday: 'long', day: 'numeric', month: 'long' });
+    const cards = $('#cards');
+    cards.replaceChildren(escala(), tarefas());
+  }
+  render();
+  setInterval(render, 30000); // vira o dia sem recarregar
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  window.addEventListener('focus', render);
+  window.addEventListener('pageshow', render);
 })();
