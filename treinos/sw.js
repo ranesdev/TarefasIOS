@@ -1,7 +1,7 @@
 /* Service Worker: rede primeiro (sempre pega a versão nova quando online),
    com cache como reserva para funcionar offline.
    Ao alterar os arquivos do app, incremente a versão do cache. */
-const CACHE = 'treinos-app-v9';
+const CACHE = 'treinos-app-v10';
 const ARQUIVOS = ['./', './index.html', '../css/modulo.css', './treinos.css', '../nexus-theme.css', '../abas.js', '../js/raiz.js', './treinos.js', './manifest.json', './icon.svg', './icon-180.png'];
 const TEMPO_LIMITE_MS = 4000;   // se a rede demorar mais que isso, usa o cache
 

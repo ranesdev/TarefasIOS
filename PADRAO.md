@@ -51,5 +51,5 @@
   seus para acesso direto.
 - Chaves de dados nunca mudam: `tarefas-ios.v2`, `treinos.v1`,
   `leipzigPanel.v1`, `mercado.v1`, `nexus.abas.v1`, `nexus.invest.secoes.v1`.
-- Cópias antigas `*/style.css` e `*/common.js` ficaram inertes (sem uso);
-  remover quando houver uma limpeza dedicada.
+- Cópias antigas `*/style.css` e `*/common.js` removidas na limpeza
+  dedicada (2026-12-17); só existem `css/modulo.css` e `js/common.js`.
