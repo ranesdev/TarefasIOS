@@ -18,3 +18,15 @@
 .box + .box { margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--sep); }
 #b2-boxes { margin-top: 10px; }
 .card .linha-campo input[type=text] { width: 110px; }
+
+/* Mescla discreta (2026-12-16): Guardado, bancos, valores ocultáveis */
+.mod-investimentos .ring { display: none; }
+.mod-investimentos .big { font-size: 22px; font-weight: 700; }
+.amt strong { font-size: 18px; font-weight: 700; }
+.bancos { padding-top: 6px; padding-bottom: 6px; }
+.banco-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--sep); font-size: 15px; }
+.banco-linha:last-child { border-bottom: 0; }
+.banco-linha .valor { font-variant-numeric: tabular-nums; }
+body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
+.ajustes { text-align: center; margin: 22px 0 4px; opacity: .55; font-size: 13px; }
+.ajustes .nav-link { font-size: 13px; }
