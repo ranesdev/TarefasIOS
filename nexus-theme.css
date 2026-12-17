@@ -173,10 +173,10 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(12px + env(safe-area-inset-bottom));
-  width: min(92vw, 430px);
+  width: min(96vw, 430px);
   display: flex;
   justify-content: space-around;
-  padding: 10px 4px;
+  padding: 10px 2px;
   background: var(--vidro-forte);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 24px;
@@ -193,7 +193,7 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
   min-height: 44px;
   color: rgba(235, 235, 245, .38);
   text-decoration: none;
-  font-size: 11px;
+  font-size: 10px;
 }
 .aba svg {
   width: 24px; height: 24px;
@@ -255,7 +255,7 @@ body.mod-mercado .nav-link, .mod-root.mod-mercado .nav-link { color: rgba(235, 2
 .act { min-width: 0; overflow-wrap: anywhere; }
 .row-in .act { width: auto; min-width: 104px; }
 /* Barra de abas: rótulo longo (Investimentos) sem cortar nem empurrar */
-.abas .aba { flex: 1; min-width: 0; white-space: nowrap; letter-spacing: -.02em; }
+.abas .aba { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; letter-spacing: -.03em; }
 
 /* Correção Treinos (2026-12-17): estilos críticos do editor/sessão também
    no tema compartilhado — se treinos.css atrasar/falhar no shell, a tela

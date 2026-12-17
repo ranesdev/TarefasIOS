@@ -10,7 +10,7 @@
    mercado.v1, nexus.abas.v1, nexus.invest.secoes.v1. */
 (function () {
   'use strict';
-  var V = '20261217e';
+  var V = '20261217f';
   var ABAS = ['hoje', 'tarefas', 'treinos', 'investimentos', 'mercado'];
   var MODULOS = {
     tarefas: {
@@ -149,12 +149,26 @@
     botoes[n].addEventListener('click', function () { mostrar(n); });
   });
 
-  /* Cartões da tela Hoje abrem a aba correspondente, sem sair do app. */
+  /* Links internos abrem a tela correspondente, sem sair do app.
+     Dentro do Shadow DOM o clique chega retargetado ao host, entao o
+     alvo real vem de composedPath(); sem isso o 'voltar' do calendario
+     (href='../') resolvia a partir da raiz do shell e escapava do
+     subpath do projeto (/TarefasIOS/) para a raiz do GitHub Pages (404). */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href]');
-    if (!a || a.closest('.abas')) return;
-    var m = /^\.\/(tarefas|treinos|investimentos|mercado|calendario)\/$/.exec(a.getAttribute('href') || '');
-    if (m) { e.preventDefault(); mostrar(m[1]); }
+    var caminho = e.composedPath ? e.composedPath() : [e.target];
+    var a = null;
+    for (var i = 0; i < caminho.length; i++) {
+      var n = caminho[i];
+      if (n && n.tagName === 'A' && n.getAttribute && n.getAttribute('href')) { a = n; break; }
+    }
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var m = /^\.\/(tarefas|treinos|investimentos|mercado|calendario)\/?(#.*)?$/.exec(href)
+      || /^\.\.\/(tarefas|treinos|investimentos|mercado|calendario)\/?(#.*)?$/.exec(href);
+    if (m) { e.preventDefault(); mostrar(m[1]); return; }
+    if (/^\.\.\/?(#hoje)?$/.test(href) || href === '#hoje') {
+      e.preventDefault(); mostrar('hoje');
+    }
   });
 
   /* Ajustes: mostrar/ocultar abas (Hoje sempre). Preferência em abas.js. */
