@@ -30,3 +30,9 @@ h1 { margin: 6px 0 0; font-size: 32px; }
 .dia p { margin: 4px 0; color: var(--mut); }
 .dia ul { margin: 8px 0 0; padding-left: 18px; }
 .dia li { margin: 4px 0; }
+
+/* Auditoria de painéis (2026-12-17): fim da página acima da barra de abas */
+main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.voltar { display: inline-flex; align-items: center; min-height: 44px; }
+.cel { min-height: 44px; }
+.dia li { overflow-wrap: anywhere; }

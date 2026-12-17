@@ -66,3 +66,9 @@ button.aba { background: none; border: 0; font: inherit; cursor: pointer; paddin
 .painel-abas input { width: 22px; height: 22px; accent-color: var(--acento); }
 .painel-nota { margin: 8px 0 0; color: var(--texto-3); font-size: 13px; }
 .abas .aba[hidden] { display: none; }
+
+/* Auditoria de painéis (2026-12-17) */
+main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.abas .aba { flex: 1; min-width: 0; white-space: nowrap; letter-spacing: -.02em; }
+.painel-abas label { gap: 12px; cursor: pointer; }
+.painel-abas input { flex: none; width: 44px; height: 44px; margin: -11px -11px -11px 0; }

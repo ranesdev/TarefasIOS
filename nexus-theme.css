@@ -225,3 +225,34 @@ body.mod-mercado .empty {
   line-height: 1.6;
 }
 body.mod-mercado .nav-link { color: rgba(235, 235, 245, .45); font-size: 14px; }
+
+/* Auditoria de painéis (2026-12-17): todo sheet rola até o fim e o
+   último conteúdo/botão nunca fica atrás da barra de abas do shell */
+.sheet {
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom));
+  padding-bottom: calc(124px + env(safe-area-inset-bottom));
+}
+.sheet-bar h2 { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.sheet-bar .link { flex: none; }
+.panel { scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+/* Estados vazios: largura total centralizada em todos os módulos */
+.empty, .vazio {
+  width: 100%; max-width: 420px; margin: 64px auto 0;
+  padding: 0 24px; text-align: center; line-height: 1.6;
+}
+/* Treinos: telas cheias (editor/treino) — rodapé acima da barra de abas */
+.screen-body { padding-bottom: 32px; scroll-padding-bottom: 32px; }
+.screen-foot { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+/* Toque mínimo 44px e texto sem corte */
+.sug-chip { min-height: 44px; }
+.field-row, .field-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.act { min-width: 0; overflow-wrap: anywhere; }
+.row-in .act { width: auto; min-width: 104px; }
+/* Barra de abas: rótulo longo (Investimentos) sem cortar nem empurrar */
+.abas .aba { flex: 1; min-width: 0; white-space: nowrap; letter-spacing: -.02em; }
