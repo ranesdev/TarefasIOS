@@ -30,3 +30,12 @@
 body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
 .ajustes { text-align: center; margin: 22px 0 4px; opacity: .55; font-size: 13px; }
 .ajustes .nav-link { font-size: 13px; }
+
+/* Checklist editavel: adicionar manual + sugestoes tocaveis discretas */
+.add-item { margin-top: 14px; }
+.add-item input { font-size: 16px; color: var(--text); }
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.sug-grupo { flex-basis: 100%; margin: 10px 0 0; font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.sug { min-height: 44px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text); font-size: 14px; }
+.sug:active { transform: scale(.97); }
+.sug.usada { opacity: .45; }

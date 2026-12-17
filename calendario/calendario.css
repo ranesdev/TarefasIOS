@@ -3,14 +3,13 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
   background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), #0a0b0f;
-  background-attachment: fixed; min-height: 100vh; }
+  min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
 .voltar { color: #8b5cf6; text-decoration: none; font-weight: 600; }
 h1 { margin: 6px 0 0; font-size: 32px; }
 .resumo { margin: 2px 0 6px; color: var(--mut); }
-.mes, .dia { background: var(--vidro); border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
-  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.mes, .dia { background: rgba(255,255,255,.07); border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12); }
 .mes-topo { display: flex; align-items: center; justify-content: space-between; }
 .mes-topo h2 { margin: 0; font-size: 19px; text-transform: capitalize; }
 .mes-topo button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.09); color: #fff; font-size: 22px; }
