@@ -46,3 +46,14 @@ body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
 .meta-editar .row-in { margin-top: 8px; }
 .nova-meta .row-in { margin-top: 8px; }
 .nova-meta input { font-size: 16px; color: var(--text); }
+
+/* Personalizar seções: engrenagem sempre visível + interruptores discretos */
+.secao-oculta { display: none !important; }
+.engrenagem { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 9; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--borda, rgba(255,255,255,.12)); border-radius: 999px; background: rgba(20,20,24,.55); color: var(--text-2); opacity: .75; }
+.engrenagem:active { transform: scale(.96); opacity: 1; }
+.engrenagem svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.secao-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--sep); font-size: 15px; }
+.secao-linha:last-child { border-bottom: 0; }
+.secao-toggle { flex: none; min-height: 44px; min-width: 104px; padding: 8px 14px; border: 1px solid var(--borda, rgba(255,255,255,.12)); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text-2); font-size: 14px; }
+.secao-toggle.on { color: var(--text); border-color: rgba(139,92,246,.55); }
+.secao-toggle:active { transform: scale(.97); }

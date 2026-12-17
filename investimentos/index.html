@@ -23,7 +23,7 @@
 </head>
 <body class="mod-investimentos valores-ocultos">
   <div class="app" id="app">
-    <header class="app-header">
+    <header class="app-header" data-secao="cabecalho">
       <div class="header-text">
         <p class="eyebrow">investimentos</p>
         <h1>Guardado</h1>
@@ -39,7 +39,7 @@
       </div>
     </header>
 
-    <nav class="segmented" id="tabs" role="tablist" aria-label="Seções">
+    <nav class="segmented" id="tabs" data-secao="abas" role="tablist" aria-label="Seções">
       <span class="seg-pill" id="tab-indicator"></span>
       <button class="seg active" role="tab" aria-selected="true" type="button">Metas</button>
       <button class="seg" role="tab" aria-selected="false" type="button">Checklist <span class="count" id="count-check">0</span></button>
@@ -48,12 +48,12 @@
     <main class="viewport" id="viewport">
       <div class="slider" id="slider">
         <section class="panel" role="tabpanel">
-          <div class="card card-pad bancos">
+          <div class="card card-pad bancos" data-secao="bancos">
             <div class="banco-linha"><span>Nomad <span class="dica">euros guardados</span></span><span class="valor" id="banco-nomad">—</span></div>
             <div class="banco-linha"><span>Nubank <span class="dica">reserva de emergência</span></span><span class="dica">caixinha</span></div>
             <div class="banco-linha"><span>Nubank <span class="dica">investimentos</span></span><span class="dica">corretora BR</span></div>
           </div>
-          <div class="card card-pad">
+          <div class="card card-pad" data-secao="total">
             <p class="eyebrow">Total guardado · rumo a Leipzig</p>
             <div class="big valor" id="rt-brl">R$ 0,00</div>
             <p class="resumo"><span class="valor" id="rt-eur"></span> · <span id="rt-pct"></span></p>
@@ -61,6 +61,7 @@
             <label class="linha-campo"><span>Data alvo de embarque</span><input type="date" id="target"></label>
           </div>
 
+          <div data-secao="meta-saida">
           <p class="secao-titulo" id="sec1">Meta de saída Brasil</p>
           <div class="card card-pad" id="card1">
             <p class="dica">Documentação e passagem, com margem de segurança.</p>
@@ -68,7 +69,9 @@
             <div class="bar"><b id="b1-bar"></b></div>
           </div>
           <div id="b1-boxes"></div>
+          </div>
 
+          <div data-secao="reserva">
           <p class="secao-titulo" id="sec2">Reserva líquida Leipzig</p>
           <div class="card" id="blk2">
             <button class="card-main sem-check" id="hd2" type="button" aria-expanded="false" aria-controls="body2">
@@ -91,6 +94,8 @@
             </div></div>
           </div>
 
+          </div>
+          <div data-secao="outras-metas">
           <p class="secao-titulo" id="sec3">Outras metas</p>
           <div id="b3-boxes"></div>
           <div class="card card-pad nova-meta">
@@ -99,12 +104,16 @@
             <div class="row-in"><input id="nova-meta-valor" type="text" inputmode="decimal" maxlength="12" placeholder="Valor alvo (R$)" autocomplete="off" enterkeyhint="done" aria-label="Valor alvo da nova meta"><button class="act strong" id="btn-meta" type="button">Criar</button></div>
           </div>
 
+          </div>
+          <div data-secao="lancamentos">
           <p class="secao-titulo">Lançamentos recentes</p>
           <div id="log"></div>
           <p class="ajustes"><button class="nav-link" id="bk-abrir" type="button">Backup</button> · <button class="nav-link" id="reset" type="button">Resetar</button></p>
+          </div>
         </section>
 
         <section class="panel" role="tabpanel">
+          <div data-secao="checklist">
           <div class="card card-pad">
             <p class="card-title"><span class="t" id="prog-txt"></span></p>
             <div class="bar"><b id="prog-bar"></b></div>
@@ -119,6 +128,7 @@
           <div id="done"></div>
           <p class="secao-titulo">Sugestões · toque para adicionar</p>
           <div id="sugestoes" class="sugestoes"></div>
+          </div>
         </section>
       </div>
     </main>
@@ -131,10 +141,19 @@
         <div class="actions"><button type="button" class="act" id="bk-copiar">Copiar</button><button type="button" class="act danger" id="bk-importar">Importar</button></div>
       </div>
     </div>
+    <button class="engrenagem" id="btn-secoes" type="button" aria-label="Personalizar o que aparece" title="Personalizar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+    <div class="overlay" id="ov-secoes" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-bar"><button type="button" class="link" id="secoes-fechar">Fechar</button><h2>Mostrar na página</h2><span class="link"></span></div>
+        <p class="dica">Você controla o que aparece aqui. A engrenagem fica sempre visível para reabrir este painel.</p>
+        <div id="secoes-lista"></div>
+      </div>
+    </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <script src="common.js"></script>
   <script src="leipzig.js"></script>
+  <script src="secoes.js"></script>
   <nav class="abas" aria-label="Módulos do Nexus">
     <a class="aba" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>Hoje</a>
     <a class="aba" href="../tarefas/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Tarefas</a>
