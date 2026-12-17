@@ -206,3 +206,7 @@ body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
   border-radius: 50%;
   background: var(--acento);
 }
+
+/* Dentro do shell do Nexus a barra de abas e a do app; a do modulo some */
+body.em-shell .abas { display: none; }
+body.em-shell .panel { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }

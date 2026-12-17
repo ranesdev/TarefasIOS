@@ -1,7 +1,7 @@
 /* Service Worker: rede primeiro (sempre pega a versão nova quando online),
    com cache como reserva para funcionar offline.
    Ao alterar os arquivos do app, incremente a versão do cache. */
-const CACHE = 'leipzig-app-v5';
+const CACHE = 'leipzig-app-v6';
 const ARQUIVOS = ['./', './index.html', './style.css', '../nexus-theme.css', './leipzig.css', './common.js', './leipzig.js', './manifest.json', './icon.svg', './icon-180.png'];
 const TEMPO_LIMITE_MS = 4000;   // se a rede demorar mais que isso, usa o cache
 

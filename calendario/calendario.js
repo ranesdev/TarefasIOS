@@ -1,3 +1,5 @@
+/* Dentro do shell, quem volta e a barra de abas do Nexus */
+if (location.search.indexOf('shell') >= 0) { var v = document.querySelector('.voltar'); if (v) v.hidden = true; }
 /* Calendário — escala 12x36 + prazos das tarefas (somente leitura) */
 (() => {
   'use strict';

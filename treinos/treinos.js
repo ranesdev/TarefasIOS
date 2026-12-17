@@ -1,3 +1,5 @@
+/* Dentro do shell do Nexus (?shell=1), esconde a barra de abas propria */
+if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell');
 /* =====================================================
    TREINOS — ciclo A, B, C, folga e repete (JavaScript puro + LocalStorage)
 
