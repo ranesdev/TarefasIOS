@@ -27,7 +27,7 @@
 .banco-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--sep); font-size: 15px; }
 .banco-linha:last-child { border-bottom: 0; }
 .banco-linha .valor { font-variant-numeric: tabular-nums; }
-body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
+body.valores-ocultos .valor, .mod-root.valores-ocultos .valor { filter: blur(7px); user-select: none; }
 .ajustes { text-align: center; margin: 22px 0 4px; opacity: .55; font-size: 13px; }
 .ajustes .nav-link { font-size: 13px; }
 

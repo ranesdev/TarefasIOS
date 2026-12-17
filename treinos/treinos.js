@@ -1,5 +1,7 @@
-/* Dentro do shell do Nexus (?shell=1), esconde a barra de abas propria */
-if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell');
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 /* =====================================================
    TREINOS — ciclo A, B, C, folga e repete (JavaScript puro + LocalStorage)
 
@@ -1007,7 +1009,8 @@ if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell
   if (estado.sessao) abrirSessao();      // retoma um treino que ficou aberto
 
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if (!globalThis.NexusRaiz.emShell() && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 })();
+}

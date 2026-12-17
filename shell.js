@@ -1,23 +1,97 @@
-/* Nexus shell (etapa 1): abas abrem dentro do app, sem trocar de pagina.
-   Cada modulo continua na sua pasta, com suas chaves de dados; o shell so
-   mostra/esconde as telas e mantem cada modulo vivo depois da 1a abertura. */
+/* Nexus shell (etapa 2): módulos sem iframe, dentro do mesmo documento.
+   Cada módulo vive num Shadow DOM próprio (IDs/CSS contidos), com CSS e JS
+   compartilhados, e continua vivo depois da 1ª abertura. As páginas dos
+   módulos seguem existindo para acesso direto; o shell busca o HTML delas,
+   tira a barra de abas própria e monta a tela aqui dentro.
+   Chaves de dados intactas: tarefas-ios.v2, treinos.v1, leipzigPanel.v1,
+   mercado.v1, nexus.abas.v1, nexus.invest.secoes.v1. */
 (function () {
   'use strict';
+  var V = '20261217c';
   var ABAS = ['hoje', 'tarefas', 'treinos', 'investimentos', 'mercado'];
+  var MODULOS = {
+    tarefas: {
+      css: ['./css/modulo.css?v=' + V, './nexus-theme.css?v=' + V],
+      js: ['./tarefas/script.js?v=' + V]
+    },
+    treinos: {
+      css: ['./css/modulo.css?v=' + V, './treinos/treinos.css?v=' + V, './nexus-theme.css?v=' + V],
+      js: ['./treinos/treinos.js?v=' + V]
+    },
+    investimentos: {
+      css: ['./css/modulo.css?v=' + V, './investimentos/leipzig.css?v=' + V, './nexus-theme.css?v=' + V],
+      js: ['./js/common.js?v=' + V, './investimentos/leipzig.js?v=' + V, './investimentos/secoes.js?v=' + V]
+    },
+    mercado: {
+      css: ['./css/modulo.css?v=' + V, './nexus-theme.css?v=' + V],
+      js: ['./js/common.js?v=' + V, './mercado/mercado.js?v=' + V]
+    },
+    calendario: {
+      css: ['./calendario/calendario.css?v=' + V],
+      js: ['./calendario/calendario.js?v=' + V]
+    }
+  };
   var botoes = {};
   document.querySelectorAll('[data-aba]').forEach(function (b) { botoes[b.dataset.aba] = b; });
+  var carregados = {};   // nome -> Promise (carrega uma vez, mantém vivo)
+  var filaMontagem = Promise.resolve();   // um módulo por vez: o contexto da raiz é global durante a carga
+
+  function carregarScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.body.append(s);
+    });
+  }
+
+  function montar(nome) {
+    if (carregados[nome]) return carregados[nome];
+    var host = document.getElementById('tela-' + nome);
+    var cfg = MODULOS[nome];
+    carregados[nome] = filaMontagem.then(function () {
+      return fetch('./' + nome + '/index.html', { credentials: 'same-origin' });
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var root = host.attachShadow({ mode: 'open' });
+        cfg.css.forEach(function (href) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet'; link.href = href;
+          root.append(link);
+        });
+        var wrap = document.createElement('div');
+        wrap.className = 'mod-root em-shell ' + (doc.body.className || '');
+        var corpo = doc.body.cloneNode(true);
+        corpo.querySelectorAll('script, nav.abas').forEach(function (n) { n.remove(); });
+        corpo.querySelectorAll('img[src]').forEach(function (img) {
+          img.src = new URL(img.getAttribute('src'), new URL('./' + nome + '/', location.href)).href;
+        });
+        while (corpo.firstChild) wrap.append(corpo.firstChild);
+        root.append(wrap);
+        window.NexusShellRoot = { root: root, wrap: wrap, host: host };
+        var fila = Promise.resolve();
+        cfg.js.forEach(function (src) {
+          fila = fila.then(function () { return carregarScript(src); });
+        });
+        return fila.then(function () { window.NexusShellRoot = null; });
+      })
+      .catch(function (e) {
+        window.NexusShellRoot = null;
+        delete carregados[nome];   // permite tentar de novo ao reabrir a aba
+        throw e;
+      });
+    filaMontagem = carregados[nome].catch(function () {});
+    return carregados[nome];
+  }
 
   function mostrar(nome) {
     if (ABAS.indexOf(nome) < 0 && nome !== 'calendario') nome = 'hoje';
     ABAS.concat(['calendario']).forEach(function (n) {
       var tela = document.getElementById('tela-' + n);
-      if (!tela) return;
-      var ativa = n === nome;
-      tela.hidden = !ativa;
-      if (ativa) {
-        var frame = tela.querySelector('iframe[data-src]');
-        if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
-      }
+      if (tela) tela.hidden = n !== nome;
     });
     ABAS.forEach(function (n) {
       var b = botoes[n]; if (!b) return;
@@ -28,13 +102,15 @@
     if (location.hash !== '#' + nome) history.replaceState(null, '', '#' + nome);
     document.title = nome === 'hoje' ? 'Nexus — Hoje'
       : 'Nexus — ' + nome.charAt(0).toUpperCase() + nome.slice(1);
+    if (nome !== 'hoje') montar(nome).catch(function () { /* aba tenta de novo ao reabrir */ });
+    window.dispatchEvent(new CustomEvent('nexus:aba', { detail: nome }));
   }
 
   Object.keys(botoes).forEach(function (n) {
     botoes[n].addEventListener('click', function () { mostrar(n); });
   });
 
-  /* Cartoes da tela Hoje abrem a aba correspondente, sem sair do app. */
+  /* Cartões da tela Hoje abrem a aba correspondente, sem sair do app. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
     if (!a || a.closest('.abas')) return;
@@ -42,7 +118,7 @@
     if (m) { e.preventDefault(); mostrar(m[1]); }
   });
 
-  /* Ajustes: mostrar/ocultar abas (Hoje sempre). Preferencia em abas.js. */
+  /* Ajustes: mostrar/ocultar abas (Hoje sempre). Preferência em abas.js. */
   var btnAjustes = document.getElementById('btn-ajustes');
   var painel = document.getElementById('painel-abas');
   if (btnAjustes && painel && window.NexusAbas) {
@@ -62,6 +138,11 @@
       if (!c.checked && location.hash === '#' + c.dataset.abaVis) mostrar('hoje');
     });
     sincronizar();
+  }
+
+  /* Um service worker só, na raiz, para o app inteiro funcionar offline. */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
 
   window.addEventListener('hashchange', function () { mostrar(location.hash.slice(1) || 'hoje'); });

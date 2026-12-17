@@ -1,3 +1,7 @@
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 (function () {
   'use strict';
   const { $, el, svgCheck, num, txt, uid, toast, abrir, fechar, anel, backup } = App;
@@ -130,3 +134,4 @@
   $('#data-hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   sugestoes(); render();
 })();
+}

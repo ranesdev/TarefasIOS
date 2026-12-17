@@ -1,5 +1,7 @@
-/* Dentro do shell do Nexus (?shell=1), esconde a barra de abas propria */
-if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell');
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 /* =====================================================
    TAREFAS iOS — lógica (JavaScript puro + LocalStorage)
 
@@ -788,7 +790,8 @@ if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell
     navigator.storage.persist().catch(() => {});
   }
 
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if (!globalThis.NexusRaiz.emShell() && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 })();
+}

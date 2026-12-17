@@ -1,7 +1,7 @@
 /* Calendário — mesmo tema glass da tela Hoje */
-:root { color-scheme: dark; --txt: #fff; --mut: rgba(235,235,245,.65); --vidro: rgba(255,255,255,.07); --borda: rgba(255,255,255,.14); }
+:root, :host { color-scheme: dark; --txt: #fff; --mut: rgba(235,235,245,.65); --vidro: rgba(255,255,255,.07); --borda: rgba(255,255,255,.14); }
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
+body, .mod-root { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
   background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), #0a0b0f;
   min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
