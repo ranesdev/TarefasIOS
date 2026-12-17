@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b12">
+  <title>Calendário</title>
+  <link rel="stylesheet" href="calendario.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a class="voltar" href="../">‹ Hoje</a>
+      <h1>Calendário</h1>
+      <p class="resumo">Sua escala 12x36 e os prazos das tarefas</p>
+    </header>
+    <section class="mes" aria-label="Mês">
+      <div class="mes-topo">
+        <button id="ant" type="button" aria-label="Mês anterior">‹</button>
+        <h2 id="mes-nome">&nbsp;</h2>
+        <button id="prox" type="button" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="semana" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="grade" id="grade"></div>
+      <p class="legenda"><span class="ponto folga"></span> folga <span class="ponto trabalho"></span> trabalho <span class="ponto prazo"></span> prazo de tarefa</p>
+    </section>
+    <section class="dia" id="dia" aria-label="Detalhe do dia"></section>
+  </main>
+  <script src="calendario.js"></script>
+</body>
+</html>

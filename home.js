@@ -51,7 +51,7 @@
     const ref = new Date(FOLGA_REFERENCIA + 'T00:00:00');
     const dias = Math.round((hoje - ref) / MS_DIA);
     const folga = ((dias % 2) + 2) % 2 === 0;
-    return cartao('#', folga ? '52,199,89' : '255,149,0', 'Escala 12x36',
+    return cartao('./calendario/', folga ? '52,199,89' : '255,149,0', 'Escala 12x36',
       folga ? 'Hoje é folga' : 'Hoje é dia de trabalho',
       folga ? 'Dia de resolver a vida e avançar nos projetos.' : 'Amanhã é folga. Foco no essencial.');
   }
