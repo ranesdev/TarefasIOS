@@ -2,18 +2,18 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0b0f">
   <title>Nexus — Hoje</title>
-  <link rel="stylesheet" href="home.css?v=20261216b">
+  <link rel="stylesheet" href="home.css?v=20261216c">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
-  <main>
+  <main id="tela-hoje">
     <header>
       <p class="eyebrow" id="data-hoje">&nbsp;</p>
       <h1>Hoje</h1>
@@ -23,13 +23,19 @@
     <section id="cards" aria-label="Resumo do dia"></section>
     <p class="nota">Só o essencial aqui. Treinos, Investimentos e Mercado ficam nas abas abaixo.</p>
   </main>
+  <section class="tela-modulo" id="tela-tarefas" hidden><iframe data-src="./tarefas/?shell=1" title="tarefas"></iframe></section>
+  <section class="tela-modulo" id="tela-treinos" hidden><iframe data-src="./treinos/?shell=1" title="treinos"></iframe></section>
+  <section class="tela-modulo" id="tela-investimentos" hidden><iframe data-src="./investimentos/?shell=1" title="investimentos"></iframe></section>
+  <section class="tela-modulo" id="tela-mercado" hidden><iframe data-src="./mercado/?shell=1" title="mercado"></iframe></section>
+  <section class="tela-modulo" id="tela-calendario" hidden><iframe data-src="./calendario/?shell=1" title="calendario"></iframe></section>
   <nav class="abas" aria-label="Módulos do Nexus">
-    <a class="aba ativa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>Hoje</a>
-    <a class="aba" href="./tarefas/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Tarefas</a>
-    <a class="aba" href="./treinos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></svg>Treinos</a>
-    <a class="aba" href="./investimentos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5 3 11l1.8-1.8 5.7 1.6L15 4.6c.8-1 2.4-1 3.2.1.7 1 .5 2.3-.4 3.1l-5.6 4.9 1.2 5.6-1.9 1.8-1-6.6Z"/></svg>Investimentos</a>
-    <a class="aba" href="./mercado/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.3L20.5 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Mercado</a>
+    <button type="button" class="aba ativa" data-aba="hoje" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>Hoje</button>
+    <button type="button" class="aba" data-aba="tarefas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Tarefas</button>
+    <button type="button" class="aba" data-aba="treinos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v8M4 10v4M17 8v8M20 10v4M7 12h10"/></svg>Treinos</button>
+    <button type="button" class="aba" data-aba="investimentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5 3 11l1.8-1.8 5.7 1.6L15 4.6c.8-1 2.4-1 3.2.1.7 1 .5 2.3-.4 3.1l-5.6 4.9 1.2 5.6-1.9 1.8-1-6.6Z"/></svg>Investimentos</button>
+    <button type="button" class="aba" data-aba="mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.3L20.5 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Mercado</button>
   </nav>
   <script src="home.js?v=20261216b"></script>
+  <script src="shell.js?v=20261216c"></script>
 </body>
 </html>

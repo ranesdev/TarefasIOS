@@ -1,3 +1,5 @@
+/* Dentro do shell do Nexus (?shell=1), esconde a barra de abas propria */
+if (location.search.indexOf('shell') >= 0) document.body.classList.add('em-shell');
 /* =====================================================
    TAREFAS iOS — lógica (JavaScript puro + LocalStorage)
 
