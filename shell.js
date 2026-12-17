@@ -10,7 +10,7 @@
    mercado.v1, nexus.abas.v1, nexus.invest.secoes.v1. */
 (function () {
   'use strict';
-  var V = '20261217d';
+  var V = '20261217e';
   var ABAS = ['hoje', 'tarefas', 'treinos', 'investimentos', 'mercado'];
   var MODULOS = {
     tarefas: {

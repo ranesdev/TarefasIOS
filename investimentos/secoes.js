@@ -32,8 +32,18 @@ const window = globalThis.NexusRaiz.janela();
     try { localStorage.setItem(CHAVE, JSON.stringify(pref)); } catch (e) {}
   }
 
-  var pref = ler(); // ausente = visível (padrão: tudo visível na primeira abertura)
-  Object.keys(pref).forEach(function (k) { if (pref[k] !== false) delete pref[k]; });
+  var pref = ler();
+  /* Visão calma: na primeira abertura após esta versão, o detalhe começa
+     oculto (meta de saída, reserva/cotação, lançamentos). O marcador fica
+     na mesma chave; depois disso vale só a escolha dele no painel. */
+  if (!pref._calmo) {
+    ['meta-saida', 'reserva', 'outras-metas', 'lancamentos'].forEach(function (k) {
+      if (pref[k] === undefined) pref[k] = false;
+    });
+    pref._calmo = true;
+    salvar(pref);
+  }
+  Object.keys(pref).forEach(function (k) { if (k !== '_calmo' && pref[k] !== false) delete pref[k]; });
 
   function aplicar() {
     var pintores = [];
@@ -88,9 +98,27 @@ const window = globalThis.NexusRaiz.janela();
   document.getElementById('secoes-fechar').addEventListener('click', fechar);
   var btnTudo = document.getElementById('secoes-tudo');
   if (btnTudo) btnTudo.addEventListener('click', function () {
-    pref = {}; salvar(pref); aplicar(); pintores.forEach(function (f) { f(); });
+    pref = { _calmo: true }; salvar(pref); aplicar(); pintores.forEach(function (f) { f(); });
   });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) fechar(); });
+
+  /* Segunda camada: um toque discreto abre/fecha metas e detalhes,
+     sem empilhar tudo na tela principal. */
+  var btnDetalhes = document.getElementById('btn-detalhes');
+  if (btnDetalhes) {
+    var DETALHE = ['meta-saida', 'reserva', 'outras-metas', 'lancamentos'];
+    var pintarDetalhes = function () {
+      var aberto = DETALHE.some(function (k) { return pref[k] !== false; });
+      btnDetalhes.textContent = aberto ? 'Ocultar metas e detalhes' : 'Metas e detalhes';
+      btnDetalhes.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    };
+    btnDetalhes.addEventListener('click', function () {
+      var abrir = !DETALHE.some(function (k) { return pref[k] !== false; });
+      DETALHE.forEach(function (k) { pref[k] = abrir ? true : false; });
+      salvar(pref); aplicar(); pintores.forEach(function (f) { f(); }); pintarDetalhes();
+    });
+    pintarDetalhes();
+  }
 
   aplicar();
 })();
