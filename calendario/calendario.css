@@ -34,5 +34,6 @@ h1 { margin: 6px 0 0; font-size: 32px; }
 /* Auditoria de painéis (2026-12-17): fim da página acima da barra de abas */
 main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .voltar { display: inline-flex; align-items: center; min-height: 44px; }
+.voltar[hidden] { display: none; }
 .cel { min-height: 44px; }
 .dia li { overflow-wrap: anywhere; }

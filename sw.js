@@ -1,7 +1,7 @@
 /* Nexus — service worker único da raiz (shell etapa 2, sem iframe).
    Rede primeiro, cache como reserva offline. Ao alterar arquivos do app,
    incremente a versão do cache. */
-const CACHE = 'nexus-app-v4';
+const CACHE = 'nexus-app-v5';
 const ARQUIVOS = [
   './', './index.html', './home.css', './home.js', './abas.js', './shell.js',
   './js/raiz.js', './js/common.js', './css/modulo.css', './nexus-theme.css',

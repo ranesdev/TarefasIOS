@@ -29,13 +29,13 @@ h1 { margin: 2px 0; font-size: 30px; }
 
 /* Barra de abas flutuante de vidro */
 .abas { position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(12px + env(safe-area-inset-bottom)); width: min(92vw, 430px);
-  display: flex; justify-content: space-around; padding: 10px 4px;
+  bottom: calc(12px + env(safe-area-inset-bottom)); width: min(96vw, 430px);
+  display: flex; justify-content: space-around; padding: 10px 2px;
   background: var(--vidro-forte); border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
   -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
   box-shadow: 0 10px 26px rgba(0,0,0,.4); }
 .aba { display: grid; justify-items: center; gap: 2px; min-width: 56px; min-height: 44px;
-  color: var(--texto-3); text-decoration: none; font-size: 11px; }
+  color: var(--texto-3); text-decoration: none; font-size: 10px; }
 .aba svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
   stroke-linecap: round; stroke-linejoin: round; }
 .aba.ativa { color: var(--acento); font-weight: 700; }
@@ -51,7 +51,7 @@ h1 { margin: 2px 0; font-size: 30px; }
 .sticker.atraso { background: #ff2d2d; color: #fff; transform: rotate(-2deg); }
 
 /* Shell do app unico: abas como botoes e telas de modulo embutidas */
-button.aba { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+button.aba { background: none; border: 0; font-family: inherit; font-size: 10px; cursor: pointer; padding: 0; }
 .tela-modulo { position: fixed; inset: 0; background: #0a0b0f; }
 .tela-modulo[hidden] { display: none; }
 
@@ -69,6 +69,6 @@ button.aba { background: none; border: 0; font: inherit; cursor: pointer; paddin
 
 /* Auditoria de painéis (2026-12-17) */
 main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
-.abas .aba { flex: 1; min-width: 0; white-space: nowrap; letter-spacing: -.02em; }
+.abas .aba { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; letter-spacing: -.03em; }
 .painel-abas label { gap: 12px; cursor: pointer; }
 .painel-abas input { flex: none; width: 44px; height: 44px; margin: -11px -11px -11px 0; }

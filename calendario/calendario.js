@@ -70,7 +70,9 @@ const window = globalThis.NexusRaiz.janela();
 
   $('#ant').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() - 1); render(); });
   $('#prox').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() + 1); render(); });
-  if (globalThis.NexusRaiz.emShell()) { const v = document.querySelector('.voltar'); if (v) v.hidden = true; }
+  /* No shell o voltar fica visivel e aponta para a aba Hoje (#hoje);
+     o shell tambem intercepta o clique. Na pagina direta vale o ../#hoje. */
+  if (globalThis.NexusRaiz.emShell()) { const v = document.querySelector('.voltar'); if (v) v.setAttribute('href', '#hoje'); }
   globalThis.addEventListener('nexus:aba', (e) => { if (e.detail === 'calendario') { lerPrazos(); render(); } });
   render();
 })();
