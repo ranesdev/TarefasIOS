@@ -2,13 +2,11 @@
 :root { color-scheme: dark; --txt: #fff; --mut: rgba(235,235,245,.65); --vidro: rgba(255,255,255,.07); --borda: rgba(255,255,255,.14); }
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
-  background: radial-gradient(420px 320px at 85% -5%, rgba(175,82,222,.45), transparent 65%),
-    radial-gradient(380px 300px at -10% 35%, rgba(10,132,255,.35), transparent 65%),
-    radial-gradient(340px 280px at 90% 85%, rgba(255,55,95,.22), transparent 65%), #0b0b12;
+  background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), #0a0b0f;
   background-attachment: fixed; min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
-.voltar { color: #bf5af2; text-decoration: none; font-weight: 600; }
-h1 { margin: 6px 0 0; font-size: 32px; text-shadow: 0 0 24px rgba(175,82,222,.55); }
+.voltar { color: #8b5cf6; text-decoration: none; font-weight: 600; }
+h1 { margin: 6px 0 0; font-size: 32px; }
 .resumo { margin: 2px 0 6px; color: var(--mut); }
 .mes, .dia { background: var(--vidro); border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
   -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
@@ -21,13 +19,13 @@ h1 { margin: 6px 0 0; font-size: 32px; text-shadow: 0 0 24px rgba(175,82,222,.55
 .grade { margin-top: 4px; }
 .cel { position: relative; aspect-ratio: 1; border: 0; border-radius: 12px; background: transparent; color: #fff; font-size: 16px; display: grid; place-items: center; }
 .cel.fora { color: rgba(235,235,245,.3); }
-.cel.hoje { outline: 2px solid #bf5af2; outline-offset: -2px; font-weight: 700; }
-.cel.sel { background: rgba(175,82,222,.35); }
+.cel.hoje { outline: 2px solid #8b5cf6; outline-offset: -2px; font-weight: 700; }
+.cel.sel { background: rgba(139,92,246,.28); }
 .cel .marcas { position: absolute; bottom: 5px; display: flex; gap: 3px; }
 .ponto { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-.ponto.folga { background: #34c759; box-shadow: 0 0 8px rgba(52,199,89,.9); }
-.ponto.trabalho { background: #ff9500; box-shadow: 0 0 8px rgba(255,149,0,.9); }
-.ponto.prazo { background: #0a84ff; box-shadow: 0 0 8px rgba(10,132,255,.9); }
+.ponto.folga { background: #30d158; }
+.ponto.trabalho { background: #ff9f0a; }
+.ponto.prazo { background: #0a84ff; }
 .legenda { margin: 12px 0 0; color: var(--mut); font-size: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .dia h3 { margin: 0 0 6px; font-size: 18px; text-transform: capitalize; }
 .dia p { margin: 4px 0; color: var(--mut); }
