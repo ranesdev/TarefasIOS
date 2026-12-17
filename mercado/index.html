@@ -34,28 +34,12 @@
         <span class="ring-label" id="ring-label">–</span>
       </div>
     </header>
-    <nav class="segmented" id="tabs" role="tablist" aria-label="Colunas">
-      <span class="seg-pill" id="tab-indicator"></span>
-      <button class="seg active" role="tab" aria-selected="true" type="button">A pegar <span class="count" id="count-pegar">0</span></button>
-      <button class="seg" role="tab" aria-selected="false" type="button">No carrinho <span class="count" id="count-carrinho">0</span></button>
-    </nav>
     <main class="viewport" id="viewport">
-      <div class="slider" id="slider">
-        <section class="panel" role="tabpanel">
-          <div class="card card-pad">
-            <label class="linha-campo"><span>Orçamento</span><input id="orc" type="text" inputmode="decimal" placeholder="R$ 0,00" autocomplete="off" maxlength="12"></label>
-            <div class="bar" id="bar"><b></b></div>
-            <p class="dica" id="orc-txt">&nbsp;</p>
-          </div>
-          <div class="list" id="lista-pegar"></div>
-          <p class="empty" id="empty-pegar">Lista vazia.<br>Toque em + para adicionar.</p>
-        </section>
-        <section class="panel" role="tabpanel">
-          <div class="toolbar" id="toolbar-carrinho"><button class="clear-link" id="btn-limpar" type="button">Limpar comprados</button></div>
-          <div class="list" id="lista-carrinho"></div>
-          <p class="empty" id="empty-carrinho">Nada no carrinho ainda.<br>Toque num item para marcar.</p>
-        </section>
-      </div>
+      <section class="panel" role="tabpanel">
+        <div class="toolbar" id="toolbar-pegos" hidden><button class="clear-link" id="btn-limpar" type="button">Limpar pegos</button></div>
+        <div class="list" id="lista"></div>
+        <p class="empty" id="empty-lista">Lista vazia.<br>Toque em + para adicionar o que precisa pegar.</p>
+      </section>
     </main>
     <button class="fab" id="fab" type="button" aria-label="Novo item"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="overlay" id="ov-item" aria-hidden="true">
@@ -65,9 +49,7 @@
         <datalist id="sugestoes"></datalist>
         <div class="field-row">
           <label class="field"><span>Quantidade</span><input type="text" id="i-qtd" inputmode="decimal" value="1" maxlength="6" autocomplete="off"></label>
-          <label class="field"><span>Preço unitário</span><input type="text" id="i-preco" inputmode="decimal" placeholder="opcional" maxlength="9" autocomplete="off"></label>
         </div>
-        <label class="field"><span>Categoria</span><select id="i-cat"></select></label>
         <div id="bloco-rapido"><p class="secao-titulo">Toque para adicionar</p><div class="sug-chips" id="rapidos"></div></div>
       </form>
     </div>
