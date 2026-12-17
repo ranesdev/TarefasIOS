@@ -1,36 +1,41 @@
-# Padrão visual e técnico dos apps
+# Padrão do Nexus
 
-Tudo que vale para **Tarefas, Treinos, Investimentos (Rumo a Leipzig)** vale para **Mercado** e para qualquer app novo.
-`style.css` e `common.js` são **idênticos** em todas as pastas: se mudar um, copie para os outros.
+> Padrão oficial do projeto, aprovado por Ranes em 2026-12-16.
+> A definição visual completa vive em `DESIGN.md`; este arquivo resume as regras
+> de construção que toda tela e módulo devem seguir.
 
-## Estrutura de cada app (pasta própria)
-`index.html` · `style.css` · `common.js` · `<app>.js` · `manifest.json` · `sw.js` · `icon.svg` · `icon-180.png`
-- Chave de armazenamento própria (`mercado.v1`, `investimentos.v1`…), sem ler dados de outro app.
-- `sw.js` com nome de cache próprio; ao mudar arquivos, aumente o número da versão.
-- Ícone próprio (PNG 180×180 para o iOS), gradiente de uma cor + símbolo branco.
+## Produto
 
-## Layout (nesta ordem)
-1. **Cabeçalho** `.app-header`: data em caixa alta (`.eyebrow`) · título `h1` · resumo (`.resumo`) · links `.nav-links` (Backup sempre) · **anel** à direita (progresso que faça sentido no app; "–" se não houver dado).
-2. **Segmented control** com 2 ou 3 abas (`tabs(n)`), contadores `.count` quando fizer sentido.
-3. **Painéis** deslizantes (`.viewport > .slider > .panel`), com estado vazio `.empty`.
-4. **FAB +** à direita (só onde existe "novo"), folha modal `.overlay > .sheet` com `Cancelar · Título · Salvar`.
-5. Aviso `.toast`; toda exclusão tem **Desfazer**.
+- Um app só: **Nexus**. Tela inicial: **Hoje** (enxuta — escala e foco).
+- Abas: Hoje · Tarefas · Treinos · Investimentos · Mercado.
+  - "Leipzig" é uma meta dentro de Investimentos, não uma aba.
+  - Tarefas é um módulo, não um app.
+- Na tela inicial do iPhone fica **só o Nexus (Hoje)**. Os módulos se acessam pelas abas.
+- Discreto e simples: pouca informação por tela, valores ocultáveis,
+  nada de painel lotado. Se chamar atenção, que seja pela simplicidade.
 
-## Componentes
-- **Cartão** `.card > .card-main`: círculo/indicador à esquerda (cor da categoria em `--c`), título `.card-title .t`, linha `.card-meta` com `.tag` (categoria) e `.badge` (detalhes), valor à direita `.valor-col`.
-- **Seção** `.secao-titulo`; **métrica grande** `.big`; **barra** `.bar`; **campo** `.field`; botões `.act` / `.act.strong` / `.act.danger`; link azul `.clear-link`.
-- Dinheiro sempre com `brl()`; números digitados com `num()` (aceita vírgula).
-- Valores sensíveis levam a classe `.valor` (some com "Ocultar").
+## Visual (resumo do DESIGN.md)
 
-## Cores
-Fundo `#1c1c1e`, cartões `#2c2c2e`, azul `#007aff`, verde `#34c759`, vermelho `#ff3b30`, laranja `#ff9500`. Claro/escuro automático. Cor por categoria em `--c` ("R,G,B"). Verde = bom/concluído, vermelho = estourou/perda, cinza = neutro.
+- Grafite profundo `#0a0b0f`, vidro fosco contido, um acento violeta `#8b5cf6`.
+- Símbolo: núcleo e órbita (`icon.svg`). Ícones de traço 1.8px, sempre os mesmos.
+- Camada rua/lab: risco de marcador sob o título, stickers de estado,
+  rótulos em mono de terminal, vermelho marcador só para atenção.
+- Cor de módulo só em rótulo, risco, ponto e barra — nunca fundo de tela.
+- Sem gradiente decorativo, sem glow em tudo, sem emoji na interface.
 
-## Regras técnicas (iPhone)
-- Alvo de toque ≥ 44 px; campos com 16 px; `touch-action: pan-y`.
-- Sem `innerHTML`, sem `style=""` no HTML (use `el.style.x = …`), sem script inline (CSP).
-- **Nunca `scrollIntoView`** em campos (trava a rolagem no iOS).
-- Dados sanitizados ao carregar e ao importar backup; Backup por copiar/colar em todo app.
-- Chamadas externas só com domínio liberado no `connect-src` da CSP daquele app.
+## Técnico
 
-## Mercado (aplicação)
-Abas **A pegar** e **No carrinho** (contadores) · anel = carrinho ÷ orçamento (vermelho ao estourar) · categorias com cor · toque no item marca · "Limpar comprados" na aba do carrinho · ✎ edita e ✕ exclui (com Desfazer) · ordem alfabética dentro de cada categoria · sugestões de itens e preços a partir do histórico.
+- HTML, CSS e JavaScript puros. Sem framework sem aprovação de Ranes.
+- Chaves de dados nunca mudam sem migração planejada:
+  `tarefas-ios.v2`, `treinos.v1`, `leipzigPanel.v1`, `mercado.v1`.
+- CSP restritiva, sem script inline, sem `innerHTML` com dado do usuário.
+- Alvo de toque mínimo 44px; campo de texto com fonte 16px.
+- Toda exclusão tem desfazer. Backup por copiar/colar em cada módulo.
+- Migração módulo a módulo, um PR por vez, dados preservados.
+
+## Processo
+
+- Muse executa e verifica sozinho; só pergunta quando for muito escalável
+  ou muito importante. Cartões de permissão do sistema são inevitáveis.
+- Toda entrega é verificada no site publicado antes de ser dada como pronta.
+- Link de teste permanente: https://ranesdev.github.io/TarefasIOS/
