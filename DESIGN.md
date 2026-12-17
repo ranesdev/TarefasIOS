@@ -146,6 +146,28 @@ Pílula de vidro forte acima da barra de abas, texto curto + ação "Desfazer". 
 - Botão primário repetido; mais de um acento competindo na mesma tela.
 - Copiar código ou layout de dashboard de terceiros — referência é inspiração, não molde.
 
+## 10.1 Camada rua/lab (referências de Ranes, 2026-12-16)
+
+Mistura pedida por Ranes a partir dos salvos dele: graffiti desenhado à mão em caderno
+pautado + cyberdeck/gadget hacker + FPV. A base continua grafite/vidro/violeta;
+a camada entra como tempero, nunca como fundo de tela inteira:
+
+- **Traço de marcador:** sublinhado à mão (SVG irregular) sob o título da tela e em
+  destaques pontuais, na cor do módulo. Um por tela, no máximo.
+- **Etiqueta/sticker:** selos pequenos levemente rotacionados (-2° a 2°) para estado
+  ("folga", "atrasada", "novo"), como adesivo colado no vidro.
+- **Tipografia mono de terminal** (`ui-monospace`) só em rótulos técnicos e números
+  de sistema (versão, horário, contadores) — o lado cyberdeck.
+- **Papel pautado sutil** apenas em estados vazios e na tela de configurações,
+  como folha de caderno atrás do vidro, opacidade baixa.
+- **Vermelho marcador** (`#ff2d2d`) como acento secundário raro: tag/assinatura,
+  marca de atenção desenhada à mão. Não substitui o violeta da marca.
+- **Tag do Nexus:** assinatura manuscrita "nexus" desenhada uma vez, usada no rodapé
+  das configurações e na tela de abertura — não como logo principal (esse é o núcleo e órbita).
+
+Fora da mistura: foto de fundo, textura pesada, fonte graffiti em texto corrido,
+personagem/mascote na interface principal. O desenho à mão aparece como gesto, não como tema.
+
 ## 11. Acessibilidade
 
 - Contraste AA no texto; foco visível com contorno `--acento` de 2px.
