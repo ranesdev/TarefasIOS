@@ -1,1 +1,26 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>Apps</title><link rel="stylesheet" href="home.css"></head><body><main><h1>Apps</h1><a href="./tarefas/">Tarefas</a><a href="./treinos/">Treinos</a><a href="./investimentos/">Investimentos</a><a href="./mercado/">Mercado</a></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <title>Hoje</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow" id="data-hoje">&nbsp;</p>
+      <h1>Hoje</h1>
+      <p class="resumo" id="resumo">Seu dia de relance</p>
+    </header>
+    <section id="cards" aria-label="Resumo do dia"></section>
+    <p class="nota">Toque num cartão para abrir o app. Esta tela só lê os dados; nada é alterado aqui.</p>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>
