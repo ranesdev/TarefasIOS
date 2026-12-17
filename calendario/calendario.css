@@ -1,0 +1,33 @@
+/* Calendário — mesmo tema glass da tela Hoje */
+:root { color-scheme: dark; --txt: #fff; --mut: rgba(235,235,245,.65); --vidro: rgba(255,255,255,.07); --borda: rgba(255,255,255,.14); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
+  background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), #0a0b0f;
+  background-attachment: fixed; min-height: 100vh; }
+main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 32px; display: grid; gap: 14px; }
+.voltar { color: #8b5cf6; text-decoration: none; font-weight: 600; }
+h1 { margin: 6px 0 0; font-size: 32px; }
+.resumo { margin: 2px 0 6px; color: var(--mut); }
+.mes, .dia { background: var(--vidro); border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.mes-topo { display: flex; align-items: center; justify-content: space-between; }
+.mes-topo h2 { margin: 0; font-size: 19px; text-transform: capitalize; }
+.mes-topo button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.09); color: #fff; font-size: 22px; }
+.semana, .grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.semana { margin-top: 10px; color: var(--mut); font-size: 13px; font-weight: 600; text-align: center; }
+.grade { margin-top: 4px; }
+.cel { position: relative; aspect-ratio: 1; border: 0; border-radius: 12px; background: transparent; color: #fff; font-size: 16px; display: grid; place-items: center; }
+.cel.fora { color: rgba(235,235,245,.3); }
+.cel.hoje { outline: 2px solid #8b5cf6; outline-offset: -2px; font-weight: 700; }
+.cel.sel { background: rgba(139,92,246,.28); }
+.cel .marcas { position: absolute; bottom: 5px; display: flex; gap: 3px; }
+.ponto { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.ponto.folga { background: #30d158; }
+.ponto.trabalho { background: #ff9f0a; }
+.ponto.prazo { background: #0a84ff; }
+.legenda { margin: 12px 0 0; color: var(--mut); font-size: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.dia h3 { margin: 0 0 6px; font-size: 18px; text-transform: capitalize; }
+.dia p { margin: 4px 0; color: var(--mut); }
+.dia ul { margin: 8px 0 0; padding-left: 18px; }
+.dia li { margin: 4px 0; }
