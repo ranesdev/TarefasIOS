@@ -20,7 +20,7 @@
     ['Outro caminho · estudar e entregar', 'Visto de estudo', ''],
     ['Outro caminho · estudar e entregar', 'Mudança e trabalho de entrega', ''],
   ];
-  const BOXES = [
+  const METAS_PADRAO = [
     { id: 'b1a', g: 1, name: 'Passaporte & Taxa do Visto', goal: 1000 },
     { id: 'b1b', g: 1, name: 'Seguro Viagem Anual', desc: 'Cobertura mínima € 30.000', goal: 2000 },
     { id: 'b1c', g: 1, name: 'Passagem Aérea Ida e Volta', desc: 'GRU → LEJ · teto da faixa estimada (R$ 6.200 a R$ 8.600)', goal: 8600 },
@@ -29,7 +29,7 @@
   ];
 
   /* ---------- dados (mesmo formato do painel original; sanitizado ao carregar/importar) ---------- */
-  const def = () => ({ target: '2028-02-01', rate: 6.53, live: true, liveRate: 0, liveAt: 0, fee: 4.6, itens: [], checklistV: 3, paid: {}, entries: [], open2: false });
+  const def = () => ({ target: '2028-02-01', rate: 6.53, live: true, liveRate: 0, liveAt: 0, fee: 4.6, itens: [], checklistV: 3, paid: {}, entries: [], open2: false, metas: METAS_PADRAO.map((m) => ({ ...m })) });
   function normalizar(d) {
     const b = def(); d = d && typeof d === 'object' ? d : {};
     if (/^\d{4}-\d{2}-\d{2}$/.test(d.target) && !isNaN(new Date(d.target + 'T00:00:00'))) b.target = d.target;
@@ -46,10 +46,22 @@
       const grupo = SUGESTOES.some((g) => g[0] === x.grupo) ? x.grupo : '';
       return { id: String(x.id == null ? uid() : x.id).slice(0, 40), texto, grupo, ok: x.ok === true };
     }).filter(Boolean);
-    for (const x of BOXES) if (d.paid && d.paid[x.id] === true) b.paid[x.id] = true;
+    if (Array.isArray(d.metas)) {
+      const vistos = new Set();
+      b.metas = d.metas.slice(0, 100).map((m) => {
+        if (!m || typeof m !== 'object') return null;
+        const id = String(m.id == null ? '' : m.id).slice(0, 40);
+        const name = String(m.name == null ? '' : m.name).trim().slice(0, 60);
+        const goal = Number(m.goal);
+        if (!id || vistos.has(id) || !name || !(goal > 0) || goal > 1e8) return null;
+        vistos.add(id);
+        return { id, g: [1, 2, 3].includes(m.g) ? m.g : 3, name, desc: String(m.desc == null ? '' : m.desc).trim().slice(0, 120), goal: Math.round(goal * 100) / 100 };
+      }).filter(Boolean);
+    }
+    for (const x of b.metas) if (d.paid && d.paid[x.id] === true) b.paid[x.id] = true;
     b.open2 = d.open2 === true;
     b.entries = (Array.isArray(d.entries) ? d.entries : []).slice(0, 2000).map((e) => {
-      if (!e || typeof e !== 'object' || !BOXES.some((x) => x.id === e.box)) return null;
+      if (!e || typeof e !== 'object' || !b.metas.some((x) => x.id === e.box)) return null;
       const v = Number(e.v), t = new Date(e.d);
       if (!Number.isFinite(v) || v === 0 || Math.abs(v) > 1e8 || isNaN(t)) return null;
       return { id: String(e.id == null ? uid() : e.id).slice(0, 40), box: e.box, v: Math.round(v * 100) / 100, d: t.toISOString() };
@@ -63,8 +75,9 @@
   const baseRate = () => (S.live && S.liveRate > 0) ? S.liveRate : (S.rate > 0 ? S.rate : 6.53);
   const rate = () => baseRate() * (1 + S.fee / 100);
   const saved = (id) => Math.max(0, S.entries.filter((e) => e.box === id).reduce((a, e) => a + e.v, 0));
-  const sumG = (g) => BOXES.filter((b) => b.g === g).reduce((a, b) => a + saved(b.id), 0);
-  const pct = (v, g) => Math.min(100, Math.round(v / g * 100));
+  const sumG = (g) => S.metas.filter((b) => b.g === g).reduce((a, b) => a + saved(b.id), 0);
+  const metaGoal = (g) => S.metas.filter((b) => b.g === g).reduce((a, b) => a + b.goal, 0);
+  const pct = (v, g) => g > 0 ? Math.min(100, Math.round(v / g * 100)) : 0;
   const hora = (ms) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   const fmtIn = (n) => String(n).replace('.', ',');
 
@@ -128,19 +141,52 @@
     bDep.addEventListener('click', () => setMode(1)); bRet.addEventListener('click', () => setMode(-1));
     R.tgl = el('button', { type: 'button', class: 'act' });
     R.tgl.addEventListener('click', () => { S.paid[b.id] = !S.paid[b.id]; salvar(); update(); });
+    const edNome = el('input', { type: 'text', maxlength: 60, autocomplete: 'off', 'aria-label': 'Nome da meta' });
+    const edValor = el('input', { type: 'text', inputmode: 'decimal', maxlength: 12, autocomplete: 'off', 'aria-label': 'Valor alvo da meta' });
+    const edSalvar = el('button', { type: 'button', class: 'act strong', text: 'Salvar' });
+    const edCancelar = el('button', { type: 'button', class: 'act', text: 'Cancelar' });
+    const edForm = el('div', { class: 'meta-editar', hidden: true },
+      el('div', { class: 'row-in' }, edNome), el('div', { class: 'row-in' }, edValor, edSalvar), el('div', { class: 'actions' }, edCancelar));
+    const bEditar = el('button', { type: 'button', class: 'act', text: 'Editar meta' });
+    const bExcluir = el('button', { type: 'button', class: 'act', text: 'Excluir meta' });
+    bEditar.addEventListener('click', () => { edNome.value = b.name; edValor.value = fmtIn(b.goal); edForm.hidden = !edForm.hidden; if (!edForm.hidden) edNome.focus(); });
+    edCancelar.addEventListener('click', () => { edForm.hidden = true; });
+    edSalvar.addEventListener('click', () => {
+      const nome = edNome.value.trim().slice(0, 60), valor = num(edValor.value);
+      if (!nome || !(valor > 0)) { toast('Informe nome e valor alvo'); return; }
+      b.name = nome; b.goal = Math.round(valor * 100) / 100; salvar(); build(); update(); toast('Meta atualizada');
+    });
+    bExcluir.addEventListener('click', () => {
+      const i = S.metas.findIndex((x) => x.id === b.id); if (i < 0) return;
+      const [meta] = S.metas.splice(i, 1);
+      const lancs = S.entries.filter((e) => e.box === b.id);
+      S.entries = S.entries.filter((e) => e.box !== b.id);
+      const pago = S.paid[b.id]; delete S.paid[b.id];
+      salvar(); build(); update();
+      toast('Meta excluída', 'Desfazer', () => {
+        S.metas.splice(Math.min(i, S.metas.length), 0, meta);
+        S.entries = lancs.concat(S.entries);
+        if (pago) S.paid[b.id] = true;
+        salvar(); build(); update();
+      });
+    });
     R.root = root;
     root.append(
       el('div', { class: 'box-top' }, el('span', { class: 'card-title' }, el('span', { class: 't', text: b.name })), R.ok, R.pd),
       R.desc, el('div', { class: 'amt' }, R.v, R.g), R.eu, el('div', { class: 'bar' }, R.bar), R.m,
-      el('div', { class: 'actions' }, bDep, bRet), el('div', { class: 'actions' }, ...quick), el('div', { class: 'row-in' }, inp, addBtn), el('div', { class: 'actions' }, R.tgl));
+      el('div', { class: 'actions' }, bDep, bRet), el('div', { class: 'actions' }, ...quick), el('div', { class: 'row-in' }, inp, addBtn), el('div', { class: 'actions' }, R.tgl), el('div', { class: 'actions meta-acoes' }, bEditar, bExcluir), edForm);
     return root;
   }
   function build() {
-    for (const b of BOXES) {
+    for (const k of Object.keys(refs)) delete refs[k];
+    $('#b1-boxes').replaceChildren(); $('#b2-boxes').replaceChildren(); $('#b3-boxes').replaceChildren();
+    for (const b of S.metas) {
       const box = buildBox(b);
       if (b.g === 1) { const c = el('div', { class: 'card card-pad' }); c.append(box); $('#b1-boxes').append(c); }
-      else $('#b2-boxes').append(box);
+      else if (b.g === 2) $('#b2-boxes').append(box);
+      else { const c = el('div', { class: 'card card-pad' }); c.append(box); $('#b3-boxes').append(c); }
     }
+    if (!S.metas.length) $('#b3-boxes').append(el('p', { class: 'empty', text: 'Nenhuma meta. Crie a primeira abaixo.' }));
   }
 
   const fold = () => {
@@ -152,28 +198,34 @@
 
   function update() {
     const r = rate(); chip();
-    for (const b of BOXES) {
-      const x = refs[b.id], v = saved(b.id), p = pct(v, b.goal), paid = !!S.paid[b.id];
+    for (const b of S.metas) {
+      const x = refs[b.id]; if (!x) continue; const v = saved(b.id), p = pct(v, b.goal), paid = !!S.paid[b.id];
       x.root.classList.toggle('cheio', v >= b.goal); x.root.classList.toggle('pago', paid);
       x.ok.hidden = v < b.goal; x.pd.hidden = !paid;
-      x.desc.textContent = b.id === 'b1a' ? `Passaporte R$ 257,25 + visto € ${VISA} (≈ ${brl(VISA * r)}) = ${brl(257.25 + VISA * r)}` : b.desc;
+      x.desc.textContent = b.id === 'b1a' ? `Passaporte R$ 257,25 + visto € ${VISA} (≈ ${brl(VISA * r)}) = ${brl(257.25 + VISA * r)}` : (b.desc || ''); x.desc.hidden = !x.desc.textContent;
       x.v.textContent = brl(v); x.g.textContent = 'de ' + brl(b.goal);
       x.eu.textContent = `≈ ${eur(v / r)} de ${eur(b.goal / r)}`;
       x.bar.style.width = p + '%';
       x.m.textContent = `${p}% · ${v >= b.goal ? 'Meta batida' : 'Faltam ' + brl(b.goal - v)}`;
       x.tgl.classList.toggle('on', paid); x.tgl.textContent = paid ? 'Pago/Executado ✓' : 'Marcar como Pago/Executado';
     }
-    for (const [g, goal] of [[1, 13000], [2, 22000]]) {
+    $('#sec1').hidden = !S.metas.some((b) => b.g === 1); $('#card1').hidden = $('#sec1').hidden; $('#b1-boxes').hidden = $('#sec1').hidden;
+    $('#sec2').hidden = !S.metas.some((b) => b.g === 2); $('#blk2').hidden = $('#sec2').hidden;
+    $('#sec3').hidden = !S.metas.some((b) => b.g === 3) && S.metas.length > 0;
+    $('#sec1').textContent = 'Meta de saída Brasil · ' + brl(metaGoal(1));
+    $('#sec2').textContent = 'Reserva líquida Leipzig · ' + brl(metaGoal(2));
+    for (const [g, goal] of [[1, metaGoal(1)], [2, metaGoal(2)]]) {
       const v = sumG(g);
       if (g === 1) { $('#b1-txt').textContent = `${brl(v)} de ${brl(goal)}`; $('#b1-pct').textContent = pct(v, goal) + '% · ' + eur(v / r); $('#b1-bar').style.width = pct(v, goal) + '%'; }
       else { $('#b2-txt').textContent = `${brl(v)} de ${brl(goal)}`; $('#b2-pct').textContent = pct(v, goal) + '% · ' + eur(v / r); $('#b2-bar').style.width = pct(v, goal) + '%'; }
     }
     const need = PROOF * r, have = saved('b2');
     $('#proof').textContent = `Comprovação do visto: ${eur(PROOF)} ≈ ${brl(need)} · ` + (have >= need ? 'coberta' : `faltam ${brl(need - have)}`);
-    const tot = sumG(1) + sumG(2);
-    $('#banco-nomad').textContent = eur(saved('b2') / r); $('#rt-brl').textContent = brl(tot); $('#rt-eur').textContent = '≈ ' + eur(tot / r); $('#rt-pct').textContent = `${pct(tot, TETO)}% de ${brl(TETO)}`;
-    $('#rt-bar').style.width = pct(tot, TETO) + '%';
-    anel(Math.min(1, tot / TETO), `Guardado: ${brl(tot)} de ${brl(TETO)}`, false);
+    const tot = S.metas.reduce((a, b) => a + saved(b.id), 0);
+    const teto = S.metas.reduce((a, b) => a + b.goal, 0) || TETO;
+    $('#banco-nomad').textContent = eur(saved('b2') / r); $('#rt-brl').textContent = brl(tot); $('#rt-eur').textContent = '≈ ' + eur(tot / r); $('#rt-pct').textContent = `${pct(tot, teto)}% de ${brl(teto)}`;
+    $('#rt-bar').style.width = pct(tot, teto) + '%';
+    anel(Math.min(1, tot / teto), `Guardado: ${brl(tot)} de ${brl(teto)}`, false);
     log(); countdown(); fold();
   }
 
@@ -181,7 +233,7 @@
     const L = $('#log'); L.replaceChildren();
     if (!S.entries.length) { L.append(el('p', { class: 'empty', text: 'Nenhum lançamento ainda.\nUse os botões de depósito nas caixinhas.' })); return; }
     for (const e of S.entries.slice(0, 15)) {
-      const b = BOXES.find((x) => x.id === e.box), c = el('div', { class: 'card' });
+      const b = S.metas.find((x) => x.id === e.box) || { name: 'Meta removida' }, c = el('div', { class: 'card' });
       c.style.setProperty('--c', e.v < 0 ? '255,59,48' : '52,199,89');
       c.append(el('div', { class: 'card-main sem-check' },
         el('div', { class: 'card-body' },
@@ -283,12 +335,23 @@
   $('#reset').addEventListener('click', () => {
     if (!confirm('Apagar todos os dados salvos deste painel?')) return;
     try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
-    S = def(); $('#target').value = S.target; checklist(); update(); refreshRate(false);
+    S = def(); $('#target').value = S.target; build(); checklist(); update(); refreshRate(false);
   });
   backup(() => S, (o) => {
     if (!o || typeof o !== 'object' || !Array.isArray(o.entries)) return false;
-    S = normalizar(o); salvar(); $('#target').value = S.target; checklist(); update(); return true;
+    S = normalizar(o); salvar(); $('#target').value = S.target; build(); checklist(); update(); return true;
   });
+
+  function criarMeta() {
+    const nome = $('#nova-meta-nome').value.trim().slice(0, 60);
+    const valor = num($('#nova-meta-valor').value);
+    if (!nome || !(valor > 0)) { toast('Informe nome e valor alvo da meta'); return; }
+    S.metas.push({ id: uid(), g: 3, name: nome, desc: '', goal: Math.round(valor * 100) / 100 });
+    $('#nova-meta-nome').value = ''; $('#nova-meta-valor').value = '';
+    salvar(); build(); update(); toast('Meta criada');
+  }
+  $('#btn-meta').addEventListener('click', criarMeta);
+  $('#nova-meta-valor').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); criarMeta(); } });
 
   tabs(2);
   build(); checklist(); update(); refreshRate(false); setInterval(() => refreshRate(false), 3e5);

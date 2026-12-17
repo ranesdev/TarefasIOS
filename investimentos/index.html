@@ -61,15 +61,15 @@
             <label class="linha-campo"><span>Data alvo de embarque</span><input type="date" id="target"></label>
           </div>
 
-          <p class="secao-titulo">Meta de saída Brasil · R$ 13.000,00</p>
-          <div class="card card-pad">
+          <p class="secao-titulo" id="sec1">Meta de saída Brasil</p>
+          <div class="card card-pad" id="card1">
             <p class="dica">Documentação e passagem, com margem de segurança.</p>
             <div class="linha-campo"><strong class="valor" id="b1-txt"></strong><span class="dica" id="b1-pct"></span></div>
             <div class="bar"><b id="b1-bar"></b></div>
           </div>
           <div id="b1-boxes"></div>
 
-          <p class="secao-titulo">Reserva líquida Leipzig · R$ 22.000,00</p>
+          <p class="secao-titulo" id="sec2">Reserva líquida Leipzig</p>
           <div class="card" id="blk2">
             <button class="card-main sem-check" id="hd2" type="button" aria-expanded="false" aria-controls="body2">
               <div class="card-body">
@@ -89,6 +89,14 @@
               <p class="dica" id="fx-note"></p>
               <div id="b2-boxes"></div>
             </div></div>
+          </div>
+
+          <p class="secao-titulo" id="sec3">Outras metas</p>
+          <div id="b3-boxes"></div>
+          <div class="card card-pad nova-meta">
+            <p class="card-title"><span class="t">Nova meta</span></p>
+            <div class="row-in"><input id="nova-meta-nome" type="text" maxlength="60" placeholder="Nome da meta" autocomplete="off" aria-label="Nome da nova meta"></div>
+            <div class="row-in"><input id="nova-meta-valor" type="text" inputmode="decimal" maxlength="12" placeholder="Valor alvo (R$)" autocomplete="off" enterkeyhint="done" aria-label="Valor alvo da nova meta"><button class="act strong" id="btn-meta" type="button">Criar</button></div>
           </div>
 
           <p class="secao-titulo">Lançamentos recentes</p>

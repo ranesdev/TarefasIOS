@@ -39,3 +39,10 @@ body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
 .sug { min-height: 44px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text); font-size: 14px; }
 .sug:active { transform: scale(.97); }
 .sug.usada { opacity: .45; }
+
+/* Metas: criar, editar e excluir (controle de Ranes) */
+.meta-acoes { opacity: .75; }
+.meta-editar { margin-top: 8px; }
+.meta-editar .row-in { margin-top: 8px; }
+.nova-meta .row-in { margin-top: 8px; }
+.nova-meta input { font-size: 16px; color: var(--text); }
