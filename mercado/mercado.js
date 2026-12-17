@@ -54,8 +54,9 @@
       : pend.length ? `${pend.length} ${pend.length === 1 ? 'item' : 'itens'} para pegar`
       : 'Tudo pego';
     rapidos();
-    anel(S.itens.length ? pegos.length / S.itens.length : null,
+    anel(S.itens.length ? pegos.length / S.itens.length : 0,
       S.itens.length ? `Pegos: ${pegos.length} de ${S.itens.length}` : 'Lista vazia', false);
+    $('#ring-label').textContent = `${pegos.length}/${S.itens.length}`;
   }
 
   const BASE = ['Arroz', 'Feijão', 'Macarrão', 'Açúcar', 'Café', 'Óleo', 'Sal', 'Ovos', 'Leite', 'Queijo', 'Iogurte', 'Manteiga', 'Pão', 'Frango', 'Carne moída', 'Banana', 'Tomate', 'Cebola', 'Batata', 'Alface', 'Água', 'Suco', 'Detergente', 'Papel higiênico', 'Sabão em pó', 'Sabonete', 'Creme dental'];
