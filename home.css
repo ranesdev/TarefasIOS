@@ -10,7 +10,7 @@ body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; color: var(--
   background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), var(--fundo);
   background-attachment: fixed; min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 120px; }
-.eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+.eyebrow { margin: 0; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
 h1 { margin: 2px 0; font-size: 30px; }
 .resumo { margin: 0 0 16px; color: var(--texto-2); }
 #cards { display: grid; gap: 12px; }
@@ -20,7 +20,7 @@ h1 { margin: 2px 0; font-size: 30px; }
   box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .16s ease, border-color .16s ease; }
 @supports not (backdrop-filter: blur(1px)) { .card { background: #17181d; } }
 .card:active { transform: scale(.98); border-color: rgba(var(--c), .55); }
-.rotulo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--c)); }
+.rotulo { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--c)); }
 .titulo { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .detalhe { color: var(--texto-2); font-size: 14px; margin-top: 2px; }
 .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
@@ -41,3 +41,11 @@ h1 { margin: 2px 0; font-size: 30px; }
 .aba.ativa { color: var(--acento); font-weight: 700; }
 .aba.ativa::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--acento); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* Camada rua/lab: risco de marcador e stickers */
+.risco { display: block; margin-top: -2px; }
+.card { position: relative; }
+.sticker { position: absolute; top: 12px; right: 12px; transform: rotate(2deg);
+  background: rgb(var(--c)); color: #0a0b0f; font-size: 11px; font-weight: 800;
+  letter-spacing: .04em; padding: 3px 9px; border-radius: 6px; }
+.sticker.atraso { background: #ff2d2d; color: #fff; transform: rotate(-2deg); }
