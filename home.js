@@ -51,7 +51,7 @@
     const ref = new Date(FOLGA_REFERENCIA + 'T00:00:00');
     const dias = Math.round((hoje - ref) / MS_DIA);
     const folga = ((dias % 2) + 2) % 2 === 0;
-    return cartao('./calendario/', folga ? '52,199,89' : '255,149,0', 'Escala 12x36',
+    return cartao('./calendario/', folga ? '48,209,88' : '255,159,10', 'Escala 12x36',
       folga ? 'Hoje é folga' : 'Hoje é dia de trabalho',
       folga ? 'Dia de resolver a vida e avançar nos projetos.' : 'Amanhã é folga. Foco no essencial.');
   }
@@ -76,20 +76,20 @@
     const plano = d.plano || {};
     const nome = (dia) => (plano[dia] && plano[dia].nome) || `Treino ${dia}`;
     if (d.sessao && d.sessao.dia) {
-      return cartao('./treinos/', '48,209,88', 'Treinos', 'Treino em andamento', nome(d.sessao.dia));
+      return cartao('./treinos/', '255,55,95', 'Treinos', 'Treino em andamento', nome(d.sessao.dia));
     }
     const ult = hist[0];
-    if (!ult) return cartao('./treinos/', '48,209,88', 'Treinos', 'Começar pelo Treino A', 'Nenhum treino registrado ainda.');
+    if (!ult) return cartao('./treinos/', '255,55,95', 'Treinos', 'Começar pelo Treino A', 'Nenhum treino registrado ainda.');
     const DIAS = ['A', 'B', 'C'];
     const i = DIAS.indexOf(ult.dia);
     const dataUlt = new Date(String(ult.data || '') + 'T00:00:00');
     const dd = isNaN(dataUlt) ? 99 : Math.round((hoje - dataUlt) / MS_DIA);
     if (i >= 0 && i < 2) {
       const prox = DIAS[i + 1];
-      return cartao('./treinos/', '48,209,88', 'Treinos', `Próximo: ${nome(prox)}`, dd === 0 ? 'Você já treinou hoje.' : `Último treino há ${plural(dd, 'dia', 'dias')}.`);
+      return cartao('./treinos/', '255,55,95', 'Treinos', `Próximo: ${nome(prox)}`, dd === 0 ? 'Você já treinou hoje.' : `Último treino há ${plural(dd, 'dia', 'dias')}.`);
     }
-    if (dd <= 1) return cartao('./treinos/', '48,209,88', 'Treinos', 'Folga do ciclo', 'Depois do Treino C vem descanso. Amanhã volta o A.');
-    return cartao('./treinos/', '48,209,88', 'Treinos', `Próximo: ${nome('A')}`, `Último treino há ${plural(dd, 'dia', 'dias')}.`);
+    if (dd <= 1) return cartao('./treinos/', '255,55,95', 'Treinos', 'Folga do ciclo', 'Depois do Treino C vem descanso. Amanhã volta o A.');
+    return cartao('./treinos/', '255,55,95', 'Treinos', `Próximo: ${nome('A')}`, `Último treino há ${plural(dd, 'dia', 'dias')}.`);
   }
 
   /* ---------- Rumo a Leipzig ---------- */
@@ -101,7 +101,7 @@
     const pct = META ? guardado / META * 100 : 0;
     const alvo = /^\d{4}-\d{2}-\d{2}$/.test(d.target || '') ? d.target : '2028-02-01';
     const meses = Math.max(0, Math.round((new Date(alvo + 'T00:00:00') - hoje) / (MS_DIA * 30.44)));
-    return cartao('./investimentos/', '255,149,0', 'Rumo a Leipzig',
+    return cartao('./investimentos/', '255,214,10', 'Rumo a Leipzig',
       `${brl(guardado)} guardados`,
       `${Math.round(pct)}% da meta · faltam ~${plural(meses, 'mês', 'meses')} para ${alvo.slice(0, 4)}`, pct);
   }
@@ -118,7 +118,7 @@
     const detalhe = orc
       ? `Carrinho ${brl(carrinho)} de ${brl(orc)}${carrinho > orc ? ' · estourou' : ''}`
       : `Carrinho ${brl(carrinho)}`;
-    return cartao('./mercado/', '175,82,222', 'Mercado', titulo, detalhe,
+    return cartao('./mercado/', '100,210,255', 'Mercado', titulo, detalhe,
       orc ? carrinho / orc * 100 : null, orc && carrinho > orc);
   }
 
