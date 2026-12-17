@@ -5,15 +5,16 @@
   'use strict';
   var CHAVE = 'nexus.invest.secoes.v1';
   var SECOES = [
+    ['logo', 'Logo'],
     ['cabecalho', 'Cabeçalho (Guardado)'],
     ['abas', 'Abas Metas / Checklist'],
+    ['checklist', 'Checklist'],
     ['bancos', 'Bancos'],
     ['total', 'Total guardado'],
     ['meta-saida', 'Meta de saída Brasil'],
     ['reserva', 'Reserva Leipzig e cotação'],
     ['outras-metas', 'Outras metas e nova meta'],
-    ['lancamentos', 'Lançamentos e backup'],
-    ['checklist', 'Checklist']
+    ['lancamentos', 'Lançamentos e backup']
   ];
 
   function ler() {
@@ -27,10 +28,12 @@
     try { localStorage.setItem(CHAVE, JSON.stringify(pref)); } catch (e) {}
   }
 
-  var pref = ler(); // ausente = visível (padrão: tudo como hoje)
+  var pref = ler(); // ausente = visível (padrão: tudo visível na primeira abertura)
+  Object.keys(pref).forEach(function (k) { if (pref[k] !== false) delete pref[k]; });
 
   function aplicar() {
-    SECOES.forEach(function (par) {
+    var pintores = [];
+  SECOES.forEach(function (par) {
       var visivel = pref[par[0]] !== false;
       document.querySelectorAll('[data-secao="' + par[0] + '"]').forEach(function (el) {
         el.classList.toggle('secao-oculta', !visivel);
@@ -46,6 +49,7 @@
   var overlay = document.getElementById('ov-secoes');
   if (!lista || !overlay) { aplicar(); return; }
 
+  var pintores = [];
   SECOES.forEach(function (par) {
     var linha = document.createElement('div');
     linha.className = 'secao-linha';
@@ -68,6 +72,7 @@
       pintar();
     });
     pintar();
+    pintores.push(pintar);
     linha.appendChild(nome);
     linha.appendChild(btn);
     lista.appendChild(linha);
@@ -77,6 +82,10 @@
   function fechar() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); }
   document.getElementById('btn-secoes').addEventListener('click', abrir);
   document.getElementById('secoes-fechar').addEventListener('click', fechar);
+  var btnTudo = document.getElementById('secoes-tudo');
+  if (btnTudo) btnTudo.addEventListener('click', function () {
+    pref = {}; salvar(pref); aplicar(); pintores.forEach(function (f) { f(); });
+  });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) fechar(); });
 
   aplicar();

@@ -57,3 +57,8 @@ body.valores-ocultos .valor { filter: blur(7px); user-select: none; }
 .secao-toggle { flex: none; min-height: 44px; min-width: 104px; padding: 8px 14px; border: 1px solid var(--borda, rgba(255,255,255,.12)); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text-2); font-size: 14px; }
 .secao-toggle.on { color: var(--text); border-color: rgba(139,92,246,.55); }
 .secao-toggle:active { transform: scale(.97); }
+
+/* Correção painel Mostrar na página: rolável até o fim, acima da barra de abas */
+#ov-secoes { z-index: 60; }
+#ov-secoes .sheet { max-height: calc(100dvh - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.logo-nexus { width: 44px; height: 44px; border-radius: 12px; flex: none; align-self: flex-start; }
