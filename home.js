@@ -126,5 +126,5 @@
   $('#data-hoje').textContent = hoje.toLocaleDateString('pt-BR',
     { weekday: 'long', day: 'numeric', month: 'long' });
   const cards = $('#cards');
-  [escala(), tarefas(), treinos(), leipzig(), mercado()].forEach((c) => cards.append(c));
+  [escala(), tarefas()].forEach((c) => cards.append(c));
 })();
