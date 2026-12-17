@@ -4,7 +4,7 @@
   "display": "standalone",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=20261216c",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

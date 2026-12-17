@@ -12,16 +12,17 @@ Calmo, denso de informação útil, sem enfeite que não trabalhe.
 O vidro (glass) fica — é a assinatura que Ranes escolheu — mas contido:
 ele separa camadas, não decora. Brilho e glow são exceção, não padrão.
 
-## 1.1 Logo — tubarão discreto (aprovada por Ranes em 2026-12-16)
+## 1.1 Logo — cyberdeck (definida por Ranes em 2026-12-16)
 
-Tubarão desenhado à mão em contorno branco fino, olho vermelho minúsculo e um ponto
-violeta, sobre folha pautada escura. O vermelho cheio chamava atenção demais; a versão
-aprovada é só contorno — discreta de longe, reconhecível de perto, como Ranes.
-Arquivo no repo: `icon.svg` (arte aprovada embutida). Os PNGs `icon-180.png` e
+Cyberdeck desenhado à mão em contorno branco fino sobre folha pautada escura:
+gadget deitado, tela com ponto violeta e LED vermelho minúsculo. É o Nexus em
+objeto — o sistema pessoal que Ranes carrega, montado por ele. Substitui o
+tubarão discreto, que foi a logo anterior.
+Arquivo no repo: `icon.svg` (arte definida embutida). Os PNGs `icon-180.png` e
 `icon-512.png` foram gerados a partir da mesma arte; enquanto a rota de publicação
 não aceita binário, o ícone servido é o `icon.svg`.
-Uso: ícone do app e favicon. Nunca girar, nunca recolorir, nunca aplicar glow,
-nunca preencher o tubarão de vermelho.
+Uso: ícone do app na tela inicial e favicon, na tela Hoje e nos módulos.
+Nunca girar, nunca recolorir, nunca aplicar glow.
 
 ## 2. Princípios anti-genérico
 
