@@ -29,12 +29,13 @@
     for (const f of filhos) if (f) n.append(f);
     return n;
   }
-  function cartao(href, cor, rotulo, titulo, detalhe, pct, estourou) {
+  function cartao(href, cor, rotulo, titulo, detalhe, pct, estourou, sticker, stickerClasse) {
     const a = el('a', { class: 'card', href },
       el('div', { class: 'rotulo', text: rotulo }),
       el('div', { class: 'titulo', text: titulo }),
       detalhe ? el('div', { class: 'detalhe', text: detalhe }) : null);
     a.style.setProperty('--c', cor);
+    if (sticker) a.append(el('span', { class: 'sticker' + (stickerClasse ? ' ' + stickerClasse : ''), text: sticker }));
     if (pct !== null && pct !== undefined) {
       const bar = el('div', { class: 'bar' + (estourou ? ' over' : '') }, el('b'));
       bar.firstChild.style.width = Math.min(100, Math.max(0, pct)) + '%';
@@ -53,7 +54,7 @@
     const folga = ((dias % 2) + 2) % 2 === 0;
     return cartao('./calendario/', folga ? '48,209,88' : '255,159,10', 'Escala 12x36',
       folga ? 'Hoje é folga' : 'Hoje é dia de trabalho',
-      folga ? 'Dia de resolver a vida e avançar nos projetos.' : 'Amanhã é folga. Foco no essencial.');
+      folga ? 'Dia de resolver a vida e avançar nos projetos.' : 'Amanhã é folga. Foco no essencial.', null, false, folga ? 'FOLGA' : 'TRABALHO');
   }
 
   /* ---------- Tarefas ---------- */
@@ -66,7 +67,8 @@
     const detalhe = vencem.length
       ? `${plural(vencem.length, 'vence hoje ou atrasou', 'vencem hoje ou atrasaram')} · ${abertas.length} abertas no total`
       : `${plural(abertas.length, 'tarefa aberta', 'tarefas abertas')} · nenhuma vencendo hoje`;
-    return cartao('./tarefas/', '10,132,255', 'Tarefas', titulo, detalhe);
+    return cartao('./tarefas/', '10,132,255', 'Tarefas', titulo, detalhe, null, false,
+      vencem.length ? `${vencem.length} ${vencem.length === 1 ? 'ATRASADA' : 'ATRASADAS'}` : null, 'atraso');
   }
 
   /* ---------- Treinos (ciclo A → B → C → folga) ---------- */
