@@ -1,5 +1,7 @@
-/* Dentro do shell, quem volta e a barra de abas do Nexus */
-if (location.search.indexOf('shell') >= 0) { var v = document.querySelector('.voltar'); if (v) v.hidden = true; }
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 /* Calendário — escala 12x36 + prazos das tarefas (somente leitura) */
 (() => {
   'use strict';
@@ -10,11 +12,15 @@ if (location.search.indexOf('shell') >= 0) { var v = document.querySelector('.vo
   const ref = new Date(FOLGA_REFERENCIA + 'T00:00:00');
   const ehFolga = (d) => ((Math.round((d - ref) / MS_DIA) % 2) + 2) % 2 === 0;
 
-  let tarefas = [];
-  try { const t = JSON.parse(localStorage.getItem('tarefas-ios.v2')); if (Array.isArray(t)) tarefas = t; } catch (e) { /* sem dados */ }
-  const prazos = {};
-  tarefas.filter((t) => t && t.status !== 'concluido' && t.prazo)
-    .forEach((t) => { (prazos[t.prazo] = prazos[t.prazo] || []).push(t.titulo || 'Tarefa'); });
+  let prazos = {};
+  function lerPrazos() {
+    let tarefas = [];
+    try { const t = JSON.parse(localStorage.getItem('tarefas-ios.v2')); if (Array.isArray(t)) tarefas = t; } catch (e) { /* sem dados */ }
+    prazos = {};
+    tarefas.filter((t) => t && t.status !== 'concluido' && t.prazo)
+      .forEach((t) => { (prazos[t.prazo] = prazos[t.prazo] || []).push(t.titulo || 'Tarefa'); });
+  }
+  lerPrazos();
 
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   let cursor = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
@@ -64,5 +70,8 @@ if (location.search.indexOf('shell') >= 0) { var v = document.querySelector('.vo
 
   $('#ant').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() - 1); render(); });
   $('#prox').addEventListener('click', () => { cursor.setMonth(cursor.getMonth() + 1); render(); });
+  if (globalThis.NexusRaiz.emShell()) { const v = document.querySelector('.voltar'); if (v) v.hidden = true; }
+  globalThis.addEventListener('nexus:aba', (e) => { if (e.detail === 'calendario') { lerPrazos(); render(); } });
   render();
 })();
+}

@@ -138,4 +138,5 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
   window.addEventListener('focus', render);
   window.addEventListener('pageshow', render);
+  window.addEventListener('nexus:aba', (e) => { if (e.detail === 'hoje') render(); }); // resumo fresco ao voltar das abas
 })();

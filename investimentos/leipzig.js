@@ -1,3 +1,7 @@
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 /* Rumo a Leipzig — lógica do painel original (mesmos dados, regras e chave de armazenamento) */
 (function () {
   'use strict';
@@ -358,3 +362,4 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.liveAt > 3e5) refreshRate(false); });
   window.addEventListener('resize', fold);
 })();
+}

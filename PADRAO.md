@@ -39,3 +39,17 @@
   ou muito importante. Cartões de permissão do sistema são inevitáveis.
 - Toda entrega é verificada no site publicado antes de ser dada como pronta.
 - Link de teste permanente: https://ranesdev.github.io/TarefasIOS/
+
+## Shell etapa 2 (2026-12-17)
+
+- Sem iframe: cada módulo vive num Shadow DOM próprio dentro do shell
+  (`shell.js` busca o HTML do módulo, tira a barra de abas própria e monta).
+- CSS compartilhado em `css/modulo.css` + `nexus-theme.css`; JS compartilhado
+  em `js/common.js`; `js/raiz.js` limita `document`/`window` à raiz do módulo.
+- Páginas dos módulos seguem acessíveis direto, com os mesmos arquivos.
+- Um service worker na raiz (`sw.js`) para o app inteiro; módulos mantêm os
+  seus para acesso direto.
+- Chaves de dados nunca mudam: `tarefas-ios.v2`, `treinos.v1`,
+  `leipzigPanel.v1`, `mercado.v1`, `nexus.abas.v1`, `nexus.invest.secoes.v1`.
+- Cópias antigas `*/style.css` e `*/common.js` ficaram inertes (sem uso);
+  remover quando houver uma limpeza dedicada.

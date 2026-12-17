@@ -1,3 +1,7 @@
+{
+/* Shell etapa 2: document/window limitados a raiz do modulo (ver js/raiz.js) */
+const document = globalThis.NexusRaiz.documento();
+const window = globalThis.NexusRaiz.janela();
 /* Personalizar Investimentos: mostrar/ocultar seções (controle total de Ranes).
    Preferência só neste aparelho, em chave própria. Não toca leipzigPanel.v1.
    A engrenagem fica sempre visível, mesmo com cabeçalho oculto. */
@@ -90,3 +94,4 @@
 
   aplicar();
 })();
+}
