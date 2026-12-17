@@ -1,0 +1,208 @@
+/* Nexus — tema compartilhado dos módulos (ver DESIGN.md e PADRAO.md)
+   Carregado depois de style.css em cada módulo: sobrescreve variáveis e
+   componentes-chave para a identidade aprovada, sem tocar na lógica.
+   Grafite profundo, vidro fosco contido, um acento violeta, camada
+   grafite (risco de marcador, stickers, rótulos mono), discreto. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0f;
+  --card: rgba(255, 255, 255, .05);
+  --text: #f5f5f7;
+  --text-2: rgba(235, 235, 245, .62);
+  --sep: rgba(255, 255, 255, .08);
+  --card-border: rgba(255, 255, 255, .09);
+  --seg-bg: rgba(255, 255, 255, .06);
+  --seg-pill: rgba(139, 92, 246, .28);
+  --field-bg: rgba(255, 255, 255, .07);
+  --sheet-bg: #12131a;
+  --blue: #0a84ff;
+  --green: #30d158;
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --gray: rgba(235, 235, 245, .5);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --acento: #8b5cf6;
+  --vidro: rgba(255, 255, 255, .05);
+  --vidro-forte: rgba(255, 255, 255, .10);
+  --borda: rgba(255, 255, 255, .10);
+  --mod: #8b5cf6; /* cor do módulo; cada página define a sua no body */
+}
+
+/* Identidade é escura sempre, mesmo com o aparelho em modo claro */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #0a0b0f;
+    --card: rgba(255, 255, 255, .05);
+    --text: #f5f5f7;
+    --text-2: rgba(235, 235, 245, .62);
+    --sep: rgba(255, 255, 255, .08);
+    --card-border: rgba(255, 255, 255, .09);
+    --seg-bg: rgba(255, 255, 255, .06);
+    --seg-pill: rgba(139, 92, 246, .28);
+    --field-bg: rgba(255, 255, 255, .07);
+    --sheet-bg: #12131a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+}
+
+/* Cor de cada módulo — só em rótulo, risco, ponto e barra */
+body.mod-tarefas { --mod: #0a84ff; }
+body.mod-treinos { --mod: #ff375f; }
+body.mod-investimentos { --mod: #ffd60a; }
+body.mod-mercado { --mod: #64d2ff; }
+
+body { background: #0a0b0f; }
+.app {
+  background: radial-gradient(420px 240px at 50% -8%, rgba(139, 92, 246, .16), transparent 70%), #0a0b0f;
+}
+
+/* Cabeçalho: rótulo mono, título contido, risco de marcador na cor do módulo */
+.eyebrow {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--text-2);
+}
+.app-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding-bottom: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%238b5cf6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 86px 10px;
+}
+body.mod-tarefas .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%230a84ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body.mod-treinos .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23ff375f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body.mod-investimentos .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2364d2ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* Cartões de vidro fosco contido */
+.card {
+  background: var(--vidro);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+@supports not (backdrop-filter: blur(1px)) { .card { background: #17181d; } }
+
+/* Segmented: vidro, pílula violeta suave */
+.segmented { border: 1px solid var(--borda); border-radius: 16px; }
+.seg-pill { border-radius: 13px; box-shadow: none; }
+.seg.active { color: #fff; }
+.count { background: rgba(255, 255, 255, .10); font-family: ui-monospace, monospace; }
+
+/* Rótulos e selos: mono; atraso vira sticker vermelho de marcador */
+.secao-titulo, .field > span {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.tag, .badge { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .04em; }
+.badge.red {
+  background: #ff2d2d;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 5px;
+  transform: rotate(-2deg);
+}
+
+/* Progresso e barras na cor do módulo */
+.ring-bar { stroke: var(--mod); }
+.bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+.bar > b { border-radius: 3px; background: var(--mod); }
+.bar.over > b { background: var(--red); }
+.big { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+
+/* Ações: violeta é a cor de ação; sem glow */
+.nav-link, .clear-link, .link, .act, .toast-btn { color: var(--acento); }
+.act { background: var(--field-bg); border-radius: 14px; }
+.act.strong, .btn-primary { background: var(--acento); color: #fff; }
+.btn-sec { background: var(--field-bg); color: var(--acento); }
+.act.danger { color: var(--red); }
+.strip-item { background: var(--vidro); border: 1px solid var(--borda); border-radius: 14px; }
+.strip-item.atual { background: var(--mod); color: #0a0b0f; }
+.strip-item.sel { box-shadow: 0 0 0 2px var(--mod); }
+.eu { color: var(--mod); }
+.box.cheio .bar > b { background: var(--green); }
+.act.on { background: var(--green); color: #06280f; }
+
+/* Campos e folha modal */
+.field input, .field select, .field textarea,
+.sub-add input, .linha-campo input, .row-in input, #bk-texto {
+  background: var(--field-bg);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+.sheet {
+  background: var(--sheet-bg);
+  border-top: 1px solid var(--borda);
+  border-radius: 24px 24px 0 0;
+}
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* FAB acima da barra de abas, violeta sem brilho */
+.fab {
+  background: var(--acento);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  bottom: calc(104px + env(safe-area-inset-bottom));
+  z-index: 6;
+}
+
+/* Espaço para a barra de abas no fim das listas */
+.panel { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+
+/* Toast de vidro, acima da barra de abas */
+.toast {
+  background: rgba(28, 29, 38, .92);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  bottom: calc(176px + env(safe-area-inset-bottom));
+}
+
+/* Barra de abas flutuante de vidro — igual à da tela Hoje */
+.abas {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(92vw, 430px);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px;
+  background: var(--vidro-forte);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
+  z-index: 6;
+}
+.aba {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 44px;
+  color: rgba(235, 235, 245, .38);
+  text-decoration: none;
+  font-size: 11px;
+}
+.aba svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.aba.ativa { color: var(--acento); font-weight: 700; }
+.aba.ativa::after {
+  content: "";
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--acento);
+}
