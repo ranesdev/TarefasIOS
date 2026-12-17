@@ -12,6 +12,14 @@ Calmo, denso de informação útil, sem enfeite que não trabalhe.
 O vidro (glass) fica — é a assinatura que Ranes escolheu — mas contido:
 ele separa camadas, não decora. Brilho e glow são exceção, não padrão.
 
+## 1.1 Símbolo — núcleo e órbita (escolhido por Ranes em 2026-12-16)
+
+Um núcleo violeta no centro, um anel de órbita fino e três pontos brancos sobre o anel:
+o Nexus como centro que conecta os módulos. Fundo grafite, sem gradiente.
+Arquivos: `icon.svg` (fonte), `icon-180.png` (iOS), `icon-512.png` (PWA).
+Uso: ícone do app, favicon e, com parcimônia, cabeçalho. Nunca girar, nunca recolorir,
+nunca aplicar glow. Tamanho mínimo legível: 24px; abaixo disso, usar só o núcleo.
+
 ## 2. Princípios anti-genérico
 
 1. **Uma cor manda.** Violeta é o acento da marca. As cores de módulo só aparecem
