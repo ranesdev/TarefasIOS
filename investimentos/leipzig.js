@@ -4,19 +4,19 @@
   const { $, el, svgCheck, brl, num, uid, lerLS, gravarLS, toast, tabs, anel, backup } = App;
   const KEY = 'leipzigPanel.v1', PROOF = 2466, VISA = 75, TETO = 35000;
   const eur = (v) => v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-  const FASE_COR = { 'Fase 1: Brasil': '0,122,255', 'Fase 2: Chegada em Leipzig': '255,149,0', 'Fase 3: Burocracia e Trabalho': '175,82,222', 'Fase 4: Estabilidade': '52,199,89' };
+  const FASE_COR = { 'Caminho suave · Ausbildung em TI': '255,214,10', 'Outro caminho · estudar e entregar': '139,92,246' };
+  /* Checklist curto, dois caminhos. Principal: Ausbildung em TI; se nao der certo, estudar la e trabalhar com entregas em Leipzig. */
   const STEPS = [
-    ['Fase 1: Brasil', 'Tirar Passaporte', 'R$ 257,25'],
-    ['Fase 1: Brasil', 'Bater a Meta 1 de saída: R$ 13.000 (documentos + voo)', 'R$ 13.000'],
-    ['Fase 1: Brasil', 'Concluir estudos de alemão (nível B1/B2)', ''],
-    ['Fase 1: Brasil', 'Solicitar Visto Working Holiday no Consulado Alemão em SP', '€ 75'],
-    ['Fase 1: Brasil', 'Comprar passagens aéreas ida após visto aprovado', 'R$ 8.200'],
-    ['Fase 2: Chegada em Leipzig', 'Fechar aluguel e pegar a carta Wohnungsgeberbestätigung', ''],
-    ['Fase 3: Burocracia e Trabalho', 'Fazer registro de endereço (Anmeldung) na prefeitura', ''],
-    ['Fase 3: Burocracia e Trabalho', 'Receber Steuer-ID pelo correio e abrir conta bancária alemã', ''],
-    ['Fase 3: Burocracia e Trabalho', 'Alugar/comprar bike elétrica (até 25 km/h) e roupas de frio', ''],
-    ['Fase 4: Estabilidade', 'Juntar 3 holerites e fechar estúdio próprio (1-Zimmer-Wohnung)', ''],
-    ['Fase 4: Estabilidade', 'Completar 6 meses de Anmeldung (liberação legal para cultivo doméstico de até 3 plantas)', ''],
+    ['Caminho suave · Ausbildung em TI', 'Alemão até o B1', ''],
+    ['Caminho suave · Ausbildung em TI', 'Documentos e escolaridade prontos', ''],
+    ['Caminho suave · Ausbildung em TI', 'Reserva guardada', ''],
+    ['Caminho suave · Ausbildung em TI', 'Contrato de Ausbildung', ''],
+    ['Caminho suave · Ausbildung em TI', 'Visto e mudança', ''],
+    ['Outro caminho · estudar e entregar', 'Alemão básico', ''],
+    ['Outro caminho · estudar e entregar', 'Escola escolhida lá', ''],
+    ['Outro caminho · estudar e entregar', 'Reserva guardada', ''],
+    ['Outro caminho · estudar e entregar', 'Visto de estudo', ''],
+    ['Outro caminho · estudar e entregar', 'Mudança e trabalho de entrega', ''],
   ];
   const BOXES = [
     { id: 'b1a', g: 1, name: 'Passaporte & Taxa do Visto', goal: 1000 },
@@ -27,7 +27,7 @@
   ];
 
   /* ---------- dados (mesmo formato do painel original; sanitizado ao carregar/importar) ---------- */
-  const def = () => ({ target: '2028-02-01', rate: 6.53, live: true, liveRate: 0, liveAt: 0, fee: 4.6, checked: {}, paid: {}, entries: [], open2: false });
+  const def = () => ({ target: '2028-02-01', rate: 6.53, live: true, liveRate: 0, liveAt: 0, fee: 4.6, checked: {}, checklistV: 2, paid: {}, entries: [], open2: false });
   function normalizar(d) {
     const b = def(); d = d && typeof d === 'object' ? d : {};
     if (/^\d{4}-\d{2}-\d{2}$/.test(d.target) && !isNaN(new Date(d.target + 'T00:00:00'))) b.target = d.target;
@@ -36,7 +36,7 @@
     const lr = Number(d.liveRate); if (lr > 0 && lr < 1000) b.liveRate = lr;
     const la = Number(d.liveAt); if (Number.isFinite(la) && la > 0) b.liveAt = la;
     const fee = Number(d.fee); if (Number.isFinite(fee) && fee >= 0 && fee <= 100) b.fee = fee;
-    for (let i = 0; i < STEPS.length; i++) if (d.checked && d.checked[i] === true) b.checked[i] = true;
+    if (d.checklistV === 2) for (let i = 0; i < STEPS.length; i++) if (d.checked && d.checked[i] === true) b.checked[i] = true;
     for (const x of BOXES) if (d.paid && d.paid[x.id] === true) b.paid[x.id] = true;
     b.open2 = d.open2 === true;
     b.entries = (Array.isArray(d.entries) ? d.entries : []).slice(0, 2000).map((e) => {
