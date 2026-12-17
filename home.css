@@ -8,17 +8,17 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; color: var(--texto);
   background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), var(--fundo);
-  background-attachment: fixed; min-height: 100vh; }
+  min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 120px; }
 .eyebrow { margin: 0; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
 h1 { margin: 2px 0; font-size: 30px; }
 .resumo { margin: 0 0 16px; color: var(--texto-2); }
 #cards { display: grid; gap: 12px; }
-.card { display: block; text-decoration: none; color: inherit; background: var(--vidro);
+/* Sem backdrop-filter nos cartoes: blur em lista rolando e o maior custo no iPhone.
+   O vidro fica na barra de abas (fixa, uma so). Fundo um pouco mais presente compensa. */
+.card { display: block; text-decoration: none; color: inherit; background: rgba(255,255,255,.07);
   border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
-  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .16s ease, border-color .16s ease; }
-@supports not (backdrop-filter: blur(1px)) { .card { background: #17181d; } }
+  box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .16s ease; }
 .card:active { transform: scale(.98); border-color: rgba(var(--c), .55); }
 .rotulo { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--c)); }
 .titulo { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
@@ -32,8 +32,8 @@ h1 { margin: 2px 0; font-size: 30px; }
   bottom: calc(12px + env(safe-area-inset-bottom)); width: min(92vw, 430px);
   display: flex; justify-content: space-around; padding: 10px 4px;
   background: var(--vidro-forte); border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
-  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 26px rgba(0,0,0,.4); }
 .aba { display: grid; justify-items: center; gap: 2px; min-width: 56px; min-height: 44px;
   color: var(--texto-3); text-decoration: none; font-size: 11px; }
 .aba svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
@@ -54,3 +54,15 @@ h1 { margin: 2px 0; font-size: 30px; }
 button.aba { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
 .tela-modulo { position: fixed; inset: 0; }
 .tela-modulo iframe { width: 100%; height: 100%; border: 0; display: block; background: #0a0b0f; }
+
+/* Ajustes das abas: engrenagem discreta e painel calmo */
+.topo { display: flex; align-items: center; justify-content: space-between; }
+.ajustes-btn { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--texto-3); cursor: pointer; }
+.ajustes-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.painel-abas { background: rgba(255,255,255,.07); border: 1px solid var(--borda); border-radius: 20px; padding: 14px 16px; margin: 4px 0 16px; }
+.painel-titulo { margin: 0 0 6px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+.painel-abas label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.painel-abas label:last-of-type { border-bottom: 0; }
+.painel-abas input { width: 22px; height: 22px; accent-color: var(--acento); }
+.painel-nota { margin: 8px 0 0; color: var(--texto-3); font-size: 13px; }
+.abas .aba[hidden] { display: none; }

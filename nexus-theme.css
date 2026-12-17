@@ -80,15 +80,18 @@ body.mod-treinos .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
 body.mod-investimentos .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
 body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2364d2ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
-/* Cartões de vidro fosco contido */
+/* Cartões contidos, sem backdrop-filter: blur em cada cartão de lista
+   rolando derruba a fluidez no iPhone. Vidro de verdade só na barra de
+   abas (fixa, uma só); aqui o fundo translúcido um pouco mais presente
+   mantém a mesma cara sobre o grafite. */
 .card {
-  background: var(--vidro);
+  background: rgba(255, 255, 255, .07);
   border: 1px solid var(--borda);
   border-radius: 20px;
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
 }
-@supports not (backdrop-filter: blur(1px)) { .card { background: #17181d; } }
+/* Slider dos painéis sem camada permanente gigante na memória */
+.slider { will-change: auto; }
 
 /* Segmented: vidro, pílula violeta suave */
 .segmented { border: 1px solid var(--borda); border-radius: 16px; }
@@ -148,7 +151,7 @@ body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
 /* FAB acima da barra de abas, violeta sem brilho */
 .fab {
   background: var(--acento);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
   bottom: calc(104px + env(safe-area-inset-bottom));
   z-index: 6;
 }
@@ -158,11 +161,9 @@ body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
 
 /* Toast de vidro, acima da barra de abas */
 .toast {
-  background: rgba(28, 29, 38, .92);
+  background: rgba(28, 29, 38, .96);
   border: 1px solid var(--borda);
   border-radius: 16px;
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
   bottom: calc(176px + env(safe-area-inset-bottom));
 }
 
@@ -179,9 +180,9 @@ body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
   background: var(--vidro-forte);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 24px;
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4);
   z-index: 6;
 }
 .aba {
@@ -210,3 +211,5 @@ body.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Cs
 /* Dentro do shell do Nexus a barra de abas e a do app; a do modulo some */
 body.em-shell .abas { display: none; }
 body.em-shell .panel { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+
+.abas .aba[hidden] { display: none; }

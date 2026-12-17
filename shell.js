@@ -42,6 +42,28 @@
     if (m) { e.preventDefault(); mostrar(m[1]); }
   });
 
+  /* Ajustes: mostrar/ocultar abas (Hoje sempre). Preferencia em abas.js. */
+  var btnAjustes = document.getElementById('btn-ajustes');
+  var painel = document.getElementById('painel-abas');
+  if (btnAjustes && painel && window.NexusAbas) {
+    var sincronizar = function () {
+      var vis = window.NexusAbas.aplicar();
+      painel.querySelectorAll('[data-aba-vis]').forEach(function (c) { c.checked = vis[c.dataset.abaVis]; });
+    };
+    btnAjustes.addEventListener('click', function () {
+      painel.hidden = !painel.hidden;
+      btnAjustes.setAttribute('aria-expanded', String(!painel.hidden));
+      if (!painel.hidden) sincronizar();
+    });
+    painel.addEventListener('change', function (e) {
+      var c = e.target.closest('[data-aba-vis]'); if (!c) return;
+      var vis = window.NexusAbas.ler(); vis[c.dataset.abaVis] = c.checked;
+      window.NexusAbas.salvar(vis); sincronizar();
+      if (!c.checked && location.hash === '#' + c.dataset.abaVis) mostrar('hoje');
+    });
+    sincronizar();
+  }
+
   window.addEventListener('hashchange', function () { mostrar(location.hash.slice(1) || 'hoje'); });
   mostrar(location.hash.slice(1) || 'hoje');
 })();
