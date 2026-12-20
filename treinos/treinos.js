@@ -72,7 +72,51 @@ const window = globalThis.NexusRaiz.janela();
     plano: Object.fromEntries(DIAS.map((d) => [d, { nome: `Treino ${d}`, exercicios: [] }])),
     historico: [],
     sessao: null,
+    abcSemeado: false,
   });
+
+  /* Plano ABC inicial (19/12/2026): iniciante, recomposição, tendões com
+     progressão gradual. Só entra se o plano estiver vazio e sem histórico;
+     depois é totalmente editável no editor. IDs fixos p/ recorde/sugestão. */
+  const ex = (id, nome, series, reps, descanso, obs) => ({ id, nome, series, reps, descanso, obs });
+  const AQUEC = (d) => ex(`abc-${d}-aq`, 'Aquecimento — bike ou caminhada leve', 1, '5 min', 0,
+    'Ritmo leve, só para aquecer. Depois, 1 série leve do primeiro exercício.');
+  const PLANO_ABC = {
+    A: { nome: 'Peito, ombro e tríceps', exercicios: [
+      AQUEC('a'),
+      ex('abc-a1', 'Supino reto com halteres', 3, '8-12', 90, 'Desce em 3 s, sem bater os halteres. Pare 2 reps antes da falha.'),
+      ex('abc-a2', 'Supino inclinado na máquina', 3, '10-12', 90, 'Cotovelos a uns 45 graus do tronco, movimento controlado.'),
+      ex('abc-a3', 'Desenvolvimento com halteres sentado', 3, '8-12', 90, 'Costas apoiadas, sem arquear a lombar.'),
+      ex('abc-a4', 'Elevação lateral com halteres', 2, '12-15', 60, 'Carga leve, sobe até a linha do ombro, sem balançar.'),
+      ex('abc-a5', 'Tríceps na polia com corda', 3, '10-15', 60, 'Cotovelos colados ao corpo, abre a corda no fim.'),
+    ] },
+    B: { nome: 'Costas e bíceps', exercicios: [
+      AQUEC('b'),
+      ex('abc-b1', 'Puxada frontal na polia', 3, '8-12', 90, 'Peito aberto, puxa até a altura do queixo, volta devagar.'),
+      ex('abc-b2', 'Remada baixa na polia', 3, '10-12', 90, 'Tronco firme, aperta as escápulas no fim.'),
+      ex('abc-b3', 'Remada unilateral com halter', 2, '10-12', 75, 'Por lado. Costas retas, cotovelo rente ao corpo.'),
+      ex('abc-b4', 'Crucifixo invertido na máquina', 2, '12-15', 60, 'Carga leve, ombros longe das orelhas.'),
+      ex('abc-b5', 'Rosca direta com halteres', 2, '10-12', 60, 'Sem balançar o tronco, desce em 3 s.'),
+      ex('abc-b6', 'Rosca martelo com halteres', 2, '12-15', 60, 'Pegada neutra, punhos firmes.'),
+    ] },
+    C: { nome: 'Pernas', exercicios: [
+      AQUEC('c'),
+      ex('abc-c1', 'Leg press 45', 3, '10-12', 90, 'Pés na largura dos ombros, joelhos na linha dos pés, sem travar.'),
+      ex('abc-c2', 'Agachamento goblet com halter', 3, '8-12', 90, 'Halter no peito, desce controlando, calcanhares no chão.'),
+      ex('abc-c3', 'Mesa flexora', 3, '10-12', 75, 'Volta devagar (3 s), sem deixar o peso bater.'),
+      ex('abc-c4', 'Stiff com halteres', 2, '10-12', 90, 'Quadril para trás, costas retas, halteres rente às pernas.'),
+      ex('abc-c5', 'Cadeira extensora', 2, '12-15', 60, 'Sobe e desce devagar, sem chutar.'),
+      ex('abc-c6', 'Panturrilha em pé', 3, '12-15', 60, 'Pausa de 2 s embaixo, sobe o máximo que der.'),
+    ] },
+  };
+
+  function semearABC(estado) {
+    const vazio = DIAS.every((d) => !estado.plano[d].exercicios.length);
+    if (estado.abcSemeado || !vazio || estado.historico.length || estado.sessao) return estado;
+    for (const d of DIAS) estado.plano[d] = JSON.parse(JSON.stringify(PLANO_ABC[d]));
+    estado.abcSemeado = true;
+    return estado;
+  }
 
   function sanear(d) {
     const base = padrao();
@@ -118,6 +162,7 @@ const window = globalThis.NexusRaiz.janela();
       }))
       .sort((a, b) => b.data - a.data);
 
+    base.abcSemeado = !!d.abcSemeado;
     const s = d.sessao;
     if (s && DIAS.includes(s.dia) && Array.isArray(s.exercicios) && s.exercicios.length) {
       const exs = s.exercicios.slice(0, 60).map((e) => ({
@@ -147,8 +192,8 @@ const window = globalThis.NexusRaiz.janela();
       avisar('Armazenamento indisponível: nada será salvo.');
       return padrao();
     }
-    if (bruto === null) return padrao();
-    try { return sanear(JSON.parse(bruto)); } catch (e) {
+    if (bruto === null) return semearABC(padrao());
+    try { return semearABC(sanear(JSON.parse(bruto))); } catch (e) {
       try { localStorage.setItem(KEY + '.corrompido', bruto); } catch (_) { /* ignora */ }
       avisar('Dados ilegíveis. Uma cópia foi guardada e o app iniciou vazio.');
       return padrao();
@@ -287,7 +332,7 @@ const window = globalThis.NexusRaiz.janela();
             el('div', { class: 'linha-sub', text: pl.exercicios.length ? `${plural(pl.exercicios.length, 'exercício', 'exercícios')} · cerca de ${minutosEstimados(pl)} min` : 'Toque para adicionar exercícios' })),
           el('span', { class: 'seta', 'aria-hidden': 'true', text: '›' }))));
     }
-    frag.append(el('p', { class: 'dica', text: 'O ciclo é A, B, C, folga e repete. A página sempre mostra o próximo treino com base no último que você concluiu.' }));
+    frag.append(el('p', { class: 'dica', text: 'Ciclo A, B, C, folga e repete. Progressão: completou todas as séries no topo das repetições com técnica, aumente um pouco a carga no próximo treino. Nas primeiras semanas, pare 2 repetições antes da falha e desça devagar — músculo ganha força rápido, tendão leva mais tempo. Dor articular não é normal: reduza a carga e avise o professor da academia.' }));
     $('#plano-lista').replaceChildren(frag);
   }
 
@@ -910,7 +955,7 @@ const window = globalThis.NexusRaiz.janela();
      ===================================================== */
   const ovBackup = $('#ov-backup');
   function abrirBackup() {
-    $('#bk-texto').value = JSON.stringify({ plano: estado.plano, historico: estado.historico });
+    $('#bk-texto').value = JSON.stringify({ plano: estado.plano, historico: estado.historico, abcSemeado: estado.abcSemeado });
     ovBackup.classList.add('open');
     ovBackup.setAttribute('aria-hidden', 'false');
   }
@@ -933,7 +978,7 @@ const window = globalThis.NexusRaiz.janela();
     if (!obj || typeof obj !== 'object' || !obj.plano) { avisar('Esse texto não parece um backup de treinos.'); return; }
     if (!window.confirm('Substituir o plano e o histórico atuais por este backup?')) return;
     obj.sessao = null;
-    estado = sanear(obj);
+    estado = semearABC(sanear(obj));
     salvar();
     fecharBackup();
     renderTudo();
