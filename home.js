@@ -89,7 +89,7 @@
     if (!editandoFoco) {
       card.append(el('div', { class: 'titulo foco-texto', text: texto || 'Nenhum foco definido.' }));
       const btn = el('button', { type: 'button', class: 'foco-btn', text: texto ? 'Editar foco' : 'Definir foco' });
-      btn.addEventListener('click', () => { editandoFoco = true; render(); });
+      btn.addEventListener('click', () => { editandoFoco = true; render(true); });
       card.append(btn);
       return card;
     }
@@ -101,7 +101,7 @@
     campo.value = texto;
     const salvar = el('button', { type: 'button', class: 'foco-btn foco-salvar', text: 'Salvar' });
     const cancelar = el('button', { type: 'button', class: 'foco-btn', text: 'Cancelar' });
-    const fechar = () => { editandoFoco = false; render(); };
+    const fechar = () => { editandoFoco = false; render(true); };
     salvar.addEventListener('click', () => {
       try {
         localStorage.setItem(CHAVE_FOCO, JSON.stringify({ data: hojeISO, texto: campo.value.trim() }));
@@ -119,12 +119,12 @@
   }
 
   /* ---------- Montagem + atualização ---------- */
-  function render() {
+  function render(forcar) {
     const agora = new Date(); agora.setHours(0, 0, 0, 0);
     const virouDia = agora.getTime() !== hoje.getTime();
     hoje = agora;
     hojeISO = hoje.toLocaleDateString('en-CA');
-    if (editandoFoco && !virouDia) return; // não apagar o que ele está digitando
+    if (editandoFoco && !virouDia && !forcar) return; // não apagar o que ele está digitando
     if (virouDia) editandoFoco = false;
     const diaSemana = hoje.toLocaleDateString('pt-BR', { weekday: 'long' });
     const dd = String(hoje.getDate()).padStart(2, '0');
