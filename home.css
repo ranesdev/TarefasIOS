@@ -72,3 +72,19 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .abas .aba { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; letter-spacing: -.03em; }
 .painel-abas label { gap: 12px; cursor: pointer; }
 .painel-abas input { flex: none; width: 44px; height: 44px; margin: -11px -11px -11px 0; }
+
+/* Hoje viva (2026-12-19): foco do dia editável */
+.foco-card { cursor: default; }
+.foco-texto { font-size: 20px; overflow-wrap: anywhere; }
+.foco-btn { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid var(--borda); background: rgba(255,255,255,.06); color: var(--texto);
+  font: 600 15px -apple-system, system-ui, sans-serif; cursor: pointer; }
+.foco-btn:active { transform: scale(.98); }
+.foco-salvar { background: var(--acento); border-color: transparent; color: #fff; }
+.foco-campo { width: 100%; margin-top: 10px; min-height: 48px; padding: 0 14px;
+  border-radius: 12px; border: 1px solid var(--borda); background: rgba(0,0,0,.35);
+  color: var(--texto); font: 16px -apple-system, system-ui, sans-serif; }
+.foco-campo:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.foco-acoes { display: flex; gap: 10px; }
+.foco-acoes .foco-btn { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .foco-btn { transition: none; } }
