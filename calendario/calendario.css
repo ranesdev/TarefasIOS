@@ -40,3 +40,11 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .voltar[hidden] { display: none; }
 .cel { min-height: 44px; }
 .dia li { overflow-wrap: anywhere; }
+
+/* Toque duplo sem zoom em toda a estrutura (pedido de 2026-12-21):
+   viewport travado nas páginas + touch-action manipulation na base e
+   nos interativos. Rolagem vertical dos painéis/sheets segue pan-y. */
+html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea, label, summary, [role="button"],
+.card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
+.secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }
