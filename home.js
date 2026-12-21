@@ -63,14 +63,14 @@
   function treino(plantao) {
     const letra = treinoDoDia();
     if (!letra) {
-      return cartao('./treinos/', '255,55,95', 'Treinos', 'Descanso',
+      return cartao('./treinos/', '151,202,100', 'Treinos', 'Descanso',
         plantao ? 'Descanso do ciclo. Plantão 10:00–22:00.' : 'Descanso do ciclo. Amanhã volta o A.');
     }
     const hora = plantao ? '07:30' : '08:00';
     const detalhe = plantao
       ? 'Smart Fit Imirim · sair da academia 09:00 · plantão 10:00–22:00'
       : 'Smart Fit Imirim';
-    return cartao('./treinos/', '255,55,95', 'Treinos', `Treino ${letra} · ${hora}`, detalhe);
+    return cartao('./treinos/', '151,202,100', 'Treinos', `Treino ${letra} · ${hora}`, detalhe);
   }
 
   /* ---------- Foco do dia (editável) ---------- */
@@ -83,7 +83,7 @@
   function foco() {
     const texto = lerFoco();
     const card = el('section', { class: 'card foco-card', 'aria-label': 'Foco do dia' });
-    card.style.setProperty('--c', '139,92,246');
+    card.style.setProperty('--c', '151,202,100');
     card.append(el('div', { class: 'rotulo', text: 'Foco do dia' }));
 
     if (!editandoFoco) {

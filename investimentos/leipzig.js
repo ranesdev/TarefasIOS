@@ -8,7 +8,7 @@ const window = globalThis.NexusRaiz.janela();
   const { $, el, svgCheck, brl, num, uid, lerLS, gravarLS, toast, tabs, anel, backup } = App;
   const KEY = 'leipzigPanel.v1', PROOF = 2466, VISA = 75, TETO = 35000;
   const eur = (v) => v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-  const FASE_COR = { 'Caminho suave · Ausbildung em TI': '255,214,10', 'Outro caminho · estudar e entregar': '139,92,246' };
+  const FASE_COR = { 'Caminho suave · Ausbildung em TI': '255,214,10', 'Outro caminho · estudar e entregar': '151,202,100' };
   /* Checklist zerado e editavel (pedido de Ranes): comeca vazio, ele adiciona
      os itens. Abaixo so sugestoes tocaveis dos dois caminhos, nada pre-preenchido.
      Principal: Ausbildung em TI; se nao der certo, estudar la e entregas em Leipzig. */
