@@ -1,63 +1,82 @@
 /* Nexus — tema compartilhado dos módulos (ver DESIGN.md e PADRAO.md)
-   Carregado depois de style.css em cada módulo: sobrescreve variáveis e
+   Carregado depois de modulo.css em cada módulo: sobrescreve variáveis e
    componentes-chave para a identidade aprovada, sem tocar na lógica.
-   Grafite profundo, vidro fosco contido, um acento violeta, camada
-   grafite (risco de marcador, stickers, rótulos mono), discreto. */
+   "O ponto que decide" (aprovada em 2026-12-20, aplicada em 2026-12-21):
+   grafite + verde-limão volt, pontos e pílulas, rótulos mono, dark e
+   light pelo aparelho, sem glow, sem emoji, cor com parcimônia.
+   Sem animações elaboradas (decisão de 2026-12-21): só transições
+   simples e discretas de estado. */
 
 :root, :host {
   color-scheme: dark;
   --bg: #0a0b0f;
-  --card: rgba(255, 255, 255, .05);
-  --text: #f5f5f7;
-  --text-2: rgba(235, 235, 245, .62);
-  --sep: rgba(255, 255, 255, .08);
-  --card-border: rgba(255, 255, 255, .09);
-  --seg-bg: rgba(255, 255, 255, .06);
-  --seg-pill: rgba(139, 92, 246, .28);
-  --field-bg: rgba(255, 255, 255, .07);
-  --sheet-bg: #12131a;
-  --blue: #0a84ff;
-  --green: #30d158;
+  --surface: #12141a;
+  --card: #12141a;
+  --text: #f5f5f0;
+  --text-2: #9aa0aa;
+  --sep: #23262f;
+  --card-border: #23262f;
+  --seg-bg: #12141a;
+  --seg-pill: rgba(151, 202, 100, .22);
+  --field-bg: rgba(255, 255, 255, .06);
+  --sheet-bg: #12141a;
+  --volt: #97ca64;
+  --volt-strong: #84cc16;
+  --volt-rgb: 151, 202, 100;
+  --sobre-volt: #0a0b0f;
+  --blue: #97ca64;   /* ação primária antiga vira volt */
+  --green: #84cc16;  /* feito/progresso no volt forte */
   --red: #ff453a;
   --orange: #ff9f0a;
-  --gray: rgba(235, 235, 245, .5);
+  --gray: #9aa0aa;
   --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-  --acento: #8b5cf6;
+  --acento: #97ca64;
+  --acento-rgb: 151, 202, 100;
   --vidro: rgba(255, 255, 255, .05);
-  --vidro-forte: rgba(255, 255, 255, .10);
-  --borda: rgba(255, 255, 255, .10);
-  --mod: #8b5cf6; /* cor do módulo; cada página define a sua no body */
+  --vidro-forte: rgba(18, 20, 26, .92);
+  --borda: #23262f;
+  --mod: #97ca64; /* um acento só: o ponto volt, em todos os módulos */
 }
 
-/* Identidade é escura sempre, mesmo com o aparelho em modo claro */
 @media (prefers-color-scheme: light) {
   :root, :host {
-    --bg: #0a0b0f;
-    --card: rgba(255, 255, 255, .05);
-    --text: #f5f5f7;
-    --text-2: rgba(235, 235, 245, .62);
-    --sep: rgba(255, 255, 255, .08);
-    --card-border: rgba(255, 255, 255, .09);
-    --seg-bg: rgba(255, 255, 255, .06);
-    --seg-pill: rgba(139, 92, 246, .28);
-    --field-bg: rgba(255, 255, 255, .07);
-    --sheet-bg: #12131a;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    color-scheme: light;
+    --bg: #f4f2ec;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --text: #16181d;
+    --text-2: #6b7078;
+    --sep: #e3e0d6;
+    --card-border: #e3e0d6;
+    --seg-bg: #ffffff;
+    --seg-pill: rgba(82, 130, 4, .16);
+    --field-bg: rgba(22, 24, 29, .05);
+    --sheet-bg: #ffffff;
+    --volt: #528204;
+    --volt-strong: #528204;
+    --volt-rgb: 82, 130, 4;
+    --sobre-volt: #ffffff;
+    --blue: #528204;
+    --green: #528204;
+    --gray: #6b7078;
+    --shadow: 0 10px 30px rgba(22, 24, 29, .10);
+    --acento: #528204;
+    --acento-rgb: 82, 130, 4;
+    --vidro: rgba(255, 255, 255, .7);
+    --vidro-forte: rgba(255, 255, 255, .94);
+    --borda: #e3e0d6;
+    --mod: #528204;
   }
 }
 
-/* Cor de cada módulo — só em rótulo, risco, ponto e barra */
-body.mod-tarefas, .mod-root.mod-tarefas { --mod: #0a84ff; }
-body.mod-treinos, .mod-root.mod-treinos { --mod: #ff375f; }
-body.mod-investimentos, .mod-root.mod-investimentos { --mod: #ffd60a; }
-body.mod-mercado, .mod-root.mod-mercado { --mod: #64d2ff; }
+/* Um acento só em todos os módulos: o ponto volt (rótulo, ponto, barra) */
 
-body, .mod-root { background: #0a0b0f; }
+body, .mod-root { background: var(--bg); color: var(--text); }
 .app {
-  background: radial-gradient(420px 240px at 50% -8%, rgba(139, 92, 246, .16), transparent 70%), #0a0b0f;
+  background: var(--bg);
 }
 
-/* Cabeçalho: rótulo mono, título contido, risco de marcador na cor do módulo */
+/* Cabeçalho: rótulo mono, título contido, ponto/risco volt sob o título */
 .eyebrow {
   font-family: ui-monospace, monospace;
   font-size: 11px;
@@ -70,36 +89,32 @@ body, .mod-root { background: #0a0b0f; }
   font-weight: 700;
   letter-spacing: 0;
   padding-bottom: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%238b5cf6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2397ca64' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left bottom;
   background-size: 86px 10px;
 }
-body.mod-tarefas .app-header h1, .mod-root.mod-tarefas .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%230a84ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
-body.mod-treinos .app-header h1, .mod-root.mod-treinos .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23ff375f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
-body.mod-investimentos .app-header h1, .mod-root.mod-investimentos .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
-body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2364d2ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
 /* Cartões contidos, sem backdrop-filter: blur em cada cartão de lista
    rolando derruba a fluidez no iPhone. Vidro de verdade só na barra de
    abas (fixa, uma só); aqui o fundo translúcido um pouco mais presente
    mantém a mesma cara sobre o grafite. */
 .card {
-  background: rgba(255, 255, 255, .07);
+  background: var(--surface);
   border: 1px solid var(--borda);
   border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+  box-shadow: none;
 }
 /* Slider dos painéis sem camada permanente gigante na memória */
 .slider { will-change: auto; }
 
-/* Segmented: vidro, pílula violeta suave */
+/* Segmented: pílula volt suave */
 .segmented { border: 1px solid var(--borda); border-radius: 16px; }
 .seg-pill { border-radius: 13px; box-shadow: none; }
-.seg.active { color: #fff; }
-.count { background: rgba(255, 255, 255, .10); font-family: ui-monospace, monospace; }
+.seg.active { color: var(--text); }
+.count { background: rgba(var(--acento-rgb), .16); color: var(--acento); font-family: ui-monospace, monospace; }
 
-/* Rótulos e selos: mono; atraso vira sticker vermelho de marcador */
+/* Rótulos e selos: mono, pílulas calmas */
 .secao-titulo, .field > span {
   font-family: ui-monospace, monospace;
   font-size: 11px;
@@ -107,32 +122,31 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
 }
 .tag, .badge { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .04em; }
 .badge.red {
-  background: #ff2d2d;
-  color: #fff;
-  font-weight: 800;
-  border-radius: 5px;
-  transform: rotate(-2deg);
+  background: rgba(255, 69, 58, .16);
+  color: var(--red);
+  font-weight: 700;
+  border-radius: 999px;
 }
 
 /* Progresso e barras na cor do módulo */
 .ring-bar { stroke: var(--mod); }
-.bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+.bar { height: 6px; border-radius: 3px; background: var(--sep); }
 .bar > b { border-radius: 3px; background: var(--mod); }
 .bar.over > b { background: var(--red); }
 .big { font-size: 26px; font-weight: 700; letter-spacing: 0; }
 
-/* Ações: violeta é a cor de ação; sem glow */
+/* Ações: volt é a cor de ação; botão primário é pílula volt */
 .nav-link, .clear-link, .link, .act, .toast-btn { color: var(--acento); }
-.act { background: var(--field-bg); border-radius: 14px; }
-.act.strong, .btn-primary { background: var(--acento); color: #fff; }
+.act { background: var(--field-bg); border-radius: 999px; }
+.act.strong, .btn-primary { background: var(--volt-strong); color: var(--sobre-volt); border-radius: 999px; }
 .btn-sec { background: var(--field-bg); color: var(--acento); }
 .act.danger { color: var(--red); }
 .strip-item { background: var(--vidro); border: 1px solid var(--borda); border-radius: 14px; }
-.strip-item.atual { background: var(--mod); color: #0a0b0f; }
+.strip-item.atual { background: var(--volt-strong); color: var(--sobre-volt); }
 .strip-item.sel { box-shadow: 0 0 0 2px var(--mod); }
 .eu { color: var(--mod); }
 .box.cheio .bar > b { background: var(--green); }
-.act.on { background: var(--green); color: #06280f; }
+.act.on { background: var(--volt-strong); color: var(--sobre-volt); }
 
 /* Campos e folha modal */
 .field input, .field select, .field textarea,
@@ -148,10 +162,11 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
 }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
-/* FAB acima da barra de abas, violeta sem brilho */
+/* FAB acima da barra de abas: o ponto volt, sem brilho */
 .fab {
-  background: var(--acento);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+  background: var(--volt-strong);
+  color: var(--sobre-volt);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
   bottom: calc(104px + env(safe-area-inset-bottom));
   z-index: 6;
 }
@@ -159,15 +174,16 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
 /* Espaço para a barra de abas no fim das listas */
 .panel { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
 
-/* Toast de vidro, acima da barra de abas */
+/* Toast calmo, acima da barra de abas */
 .toast {
-  background: rgba(28, 29, 38, .96);
+  background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--borda);
   border-radius: 16px;
   bottom: calc(176px + env(safe-area-inset-bottom));
 }
 
-/* Barra de abas flutuante de vidro — igual à da tela Hoje */
+/* Barra de abas flutuante — igual à da tela Hoje; ativa pelo ponto volt */
 .abas {
   position: fixed;
   left: 50%;
@@ -178,7 +194,7 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
   justify-content: space-around;
   padding: 10px 2px;
   background: var(--vidro-forte);
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid var(--borda);
   border-radius: 24px;
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
@@ -191,7 +207,7 @@ body.mod-mercado .app-header h1, .mod-root.mod-mercado .app-header h1 { backgrou
   gap: 2px;
   min-width: 56px;
   min-height: 44px;
-  color: rgba(235, 235, 245, .38);
+  color: var(--text-2); opacity: .75;
   text-decoration: none;
   font-size: 10px;
 }
@@ -224,7 +240,7 @@ body.mod-mercado .empty, .mod-root.mod-mercado .empty {
   text-align: center;
   line-height: 1.6;
 }
-body.mod-mercado .nav-link, .mod-root.mod-mercado .nav-link { color: rgba(235, 235, 245, .45); font-size: 14px; }
+body.mod-mercado .nav-link, .mod-root.mod-mercado .nav-link { color: var(--text-2); font-size: 14px; }
 
 /* Auditoria de painéis (2026-12-17): todo sheet rola até o fim e o
    último conteúdo/botão nunca fica atrás da barra de abas do shell */
@@ -263,7 +279,7 @@ body.mod-mercado .nav-link, .mod-root.mod-mercado .nav-link { color: rgba(235, 2
 .screen {
   position: absolute; inset: 0; z-index: 15;
   display: flex; flex-direction: column;
-  background: #0a0b0f; padding-top: env(safe-area-inset-top);
+  background: var(--bg); padding-top: env(safe-area-inset-top);
   visibility: hidden; transform: translateY(100%);
   transition: transform .35s cubic-bezier(.25,.8,.25,1), visibility .35s;
 }
@@ -285,3 +301,44 @@ body.mod-mercado .nav-link, .mod-root.mod-mercado .nav-link { color: rgba(235, 2
 .field input, .field select, .field textarea { width: 100%; max-width: 100%; box-sizing: border-box; }
 /* Fim de qualquer painel sempre acima da barra de abas */
 body.em-shell .panel, .mod-root.em-shell .panel { padding-bottom: calc(152px + env(safe-area-inset-bottom)); }
+
+/* Identidade 2026-12-21 — componentes do princípio, sem animação elaborada */
+body, .mod-root, button, input, select, textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+}
+.eyebrow, .secao-titulo, .field > span, .tag, .badge, .count {
+  text-transform: uppercase; letter-spacing: .08em;
+}
+/* Checkbox-ponto: vazio pendente, preenchido volt feito */
+.check-circle { border-color: var(--text-2); border-width: 1.5px; }
+.card.done > .card-main .check-circle,
+.sub.concluida .check-circle,
+.serie.feita .check-circle { background: var(--volt-strong); border-color: var(--volt-strong); }
+.check-circle svg path { stroke: var(--sobre-volt); }
+/* Pílula de status: neutra, foco volt, concluída preenchida */
+.tag { background: var(--field-bg); color: var(--text-2); }
+.badge.gray { background: var(--field-bg); color: var(--text-2); }
+.badge.orange { background: rgba(255, 159, 10, .16); color: var(--orange); }
+.badge.green { background: rgba(var(--acento-rgb), .18); color: var(--acento); }
+/* FAB: ícone sobre o volt */
+.fab svg path { stroke: var(--sobre-volt); }
+/* Estado vazio: um ponto volt e uma frase curta (o ponto vem daqui) */
+.empty::before, .vazio::before {
+  content: ""; display: block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--volt-strong); margin: 0 auto 14px;
+}
+/* Transições simples e discretas de estado; nada elaborado */
+.card, .act, .btn-primary, .btn-sec, .seg, .aba, .check-circle {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, opacity .18s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Toque duplo sem zoom em toda a estrutura (pedido de 2026-12-21):
+   viewport travado nas páginas + touch-action manipulation na base e
+   nos interativos. Rolagem vertical dos painéis/sheets segue pan-y. */
+html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea, label, summary, [role="button"],
+.card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
+.secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }

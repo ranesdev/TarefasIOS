@@ -9,8 +9,8 @@
   font-size: 16px;
   font-weight: 600;
 }
-.btn-primary { flex: 1; background: var(--blue); color: #fff; padding: 0 16px; }
-.btn-sec { padding: 0 18px; background: var(--field-bg); color: var(--blue); }
+.btn-primary { flex: 1; background: var(--volt-strong); color: var(--sobre-volt); border-radius: 999px; padding: 0 16px; }
+.btn-sec { padding: 0 18px; background: var(--field-bg); color: var(--acento); border-radius: 999px; }
 .btn-primary:active, .btn-sec:active { opacity: 0.7; }
 .btn-block { display: block; width: 100%; margin-top: 14px; }
 
@@ -33,7 +33,7 @@
   font-weight: 600;
 }
 .strip-item.feito  { background: rgba(52, 199, 89, 0.16); color: var(--green); border-color: transparent; }
-.strip-item.atual  { background: var(--blue); color: #fff; border-color: transparent; }
+.strip-item.atual  { background: var(--volt-strong); color: var(--sobre-volt); border-color: transparent; }
 .strip-item.sel    { box-shadow: 0 0 0 2px var(--blue); }
 .strip-item.folga  { border-style: dashed; }
 .strip-item.folga.atual { background: var(--seg-pill); color: var(--text); border-style: solid; }
@@ -45,7 +45,7 @@
 .next-info { margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--field-bg); color: var(--text); }
-.nota { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(0, 122, 255, 0.14); color: var(--blue); font-size: 14px; font-weight: 500; }
+.nota { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(var(--acento-rgb), 0.14); color: var(--blue); font-size: 14px; font-weight: 500; }
 
 /* ---------- Semana ---------- */
 .secao-titulo { margin: 18px 4px 8px; font-size: 13px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -60,7 +60,7 @@
 .letra {
   flex: none; width: 40px; height: 40px; border-radius: 12px;
   display: grid; place-items: center;
-  background: rgba(0, 122, 255, 0.16); color: var(--blue);
+  background: rgba(var(--acento-rgb), 0.16); color: var(--blue);
   font-size: 18px; font-weight: 800;
 }
 .linha-texto { flex: 1; min-width: 0; }
@@ -135,19 +135,19 @@
 .rest {
   flex: none; display: flex; align-items: center; gap: 8px;
   margin: 0 16px 8px; padding: 10px 12px; border-radius: 16px;
-  background: rgba(0, 122, 255, 0.16); color: var(--blue);
+  background: rgba(var(--acento-rgb), 0.16); color: var(--blue);
 }
 .rest.pronto { background: rgba(52, 199, 89, 0.18); color: var(--green); }
 .rest-info { flex: 1; }
 .rest-rotulo { margin: 0; font-size: 12px; font-weight: 600; }
 .rest-tempo { margin: 0; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.rest .act { flex: none; width: 74px; background: rgba(255, 255, 255, 0.12); color: inherit; }
+.rest .act { flex: none; width: 74px; background: var(--field-bg); color: inherit; }
 
 /* ---------- Sugestão de progressão, recordes e aquecimento ---------- */
 .sug { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: rgba(52, 199, 89, 0.16); }
 .sug-texto { flex: 1; display: grid; gap: 2px; font-size: 13px; }
 .sug-texto strong { font-size: 15px; color: var(--green); }
-.sug .act { flex: none; width: 84px; background: var(--green); color: #fff; }
+.sug .act { flex: none; width: 84px; background: var(--volt-strong); color: var(--sobre-volt); }
 .pr { margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #ff9f0a; background: rgba(255, 159, 10, 0.16); white-space: nowrap; }
 .pr-linha { margin-top: 8px; font-size: 13px; font-weight: 600; color: #ff9f0a; }
 .serie.aq .serie-rotulo { color: var(--text-2); font-weight: 500; }

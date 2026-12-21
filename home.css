@@ -1,13 +1,27 @@
-/* Nexus — identidade visual (ver DESIGN.md): grafite, vidro fosco, um acento violeta */
+/* Nexus — identidade "o ponto que decide" (2026-12-20, aplicada 2026-12-21):
+   grafite + verde-limão volt, pontos e pílulas, dark e light, sem glow.
+   Sem animações elaboradas: só transições simples de estado. */
 :root {
   color-scheme: dark;
-  --fundo: #0a0b0f; --vidro: rgba(255,255,255,.06); --vidro-forte: rgba(255,255,255,.10);
-  --borda: rgba(255,255,255,.10); --texto: #f5f5f7; --texto-2: rgba(235,235,245,.62);
-  --texto-3: rgba(235,235,245,.38); --acento: #8b5cf6;
+  --fundo: #0a0b0f; --surface: #12141a; --vidro: rgba(255,255,255,.06);
+  --vidro-forte: rgba(18,20,26,.92);
+  --borda: #23262f; --texto: #f5f5f0; --texto-2: #9aa0aa;
+  --texto-3: rgba(154,160,170,.75); --acento: #97ca64; --volt-strong: #84cc16;
+  --sobre-volt: #0a0b0f;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --fundo: #f4f2ec; --surface: #ffffff; --vidro: rgba(255,255,255,.7);
+    --vidro-forte: rgba(255,255,255,.94);
+    --borda: #e3e0d6; --texto: #16181d; --texto-2: #6b7078;
+    --texto-3: rgba(107,112,120,.8); --acento: #528204; --volt-strong: #528204;
+    --sobre-volt: #ffffff;
+  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; color: var(--texto);
-  background: radial-gradient(420px 240px at 50% -8%, rgba(139,92,246,.18), transparent 70%), var(--fundo);
+  background: var(--fundo);
   min-height: 100vh; }
 main { width: min(92vw, 430px); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 0 120px; }
 .eyebrow { margin: 0; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
@@ -16,22 +30,22 @@ h1 { margin: 2px 0; font-size: 30px; }
 #cards { display: grid; gap: 12px; }
 /* Sem backdrop-filter nos cartoes: blur em lista rolando e o maior custo no iPhone.
    O vidro fica na barra de abas (fixa, uma so). Fundo um pouco mais presente compensa. */
-.card { display: block; text-decoration: none; color: inherit; background: rgba(255,255,255,.07);
+.card { display: block; text-decoration: none; color: inherit; background: var(--surface);
   border: 1px solid var(--borda); border-radius: 20px; padding: 16px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .16s ease; }
-.card:active { transform: scale(.98); border-color: rgba(var(--c), .55); }
+  box-shadow: none; transition: border-color .18s ease, opacity .18s ease; }
+.card:active { border-color: rgba(var(--c), .55); }
 .rotulo { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--c)); }
 .titulo { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .detalhe { color: var(--texto-2); font-size: 14px; margin-top: 2px; }
-.bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
+.bar { height: 6px; border-radius: 3px; background: var(--borda); margin-top: 12px; overflow: hidden; }
 .bar b { display: block; height: 100%; border-radius: 3px; background: rgb(var(--c)); }
 .nota { color: var(--texto-3); font-size: 13px; margin-top: 16px; }
 
-/* Barra de abas flutuante de vidro */
+/* Barra de abas flutuante; ativa pelo ponto volt */
 .abas { position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(12px + env(safe-area-inset-bottom)); width: min(96vw, 430px);
   display: flex; justify-content: space-around; padding: 10px 2px;
-  background: var(--vidro-forte); border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
+  background: var(--vidro-forte); border: 1px solid var(--borda); border-radius: 24px;
   -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
   box-shadow: 0 10px 26px rgba(0,0,0,.4); }
 .aba { display: grid; justify-items: center; gap: 2px; min-width: 56px; min-height: 44px;
@@ -42,26 +56,26 @@ h1 { margin: 2px 0; font-size: 30px; }
 .aba.ativa::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--acento); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 
-/* Camada rua/lab: risco de marcador e stickers */
+/* Ponto/risco volt e pílulas de estado */
 .risco { display: block; margin-top: -2px; }
 .card { position: relative; }
-.sticker { position: absolute; top: 12px; right: 12px; transform: rotate(2deg);
+.sticker { position: absolute; top: 12px; right: 12px;
   background: rgb(var(--c)); color: #0a0b0f; font-size: 11px; font-weight: 800;
-  letter-spacing: .04em; padding: 3px 9px; border-radius: 6px; }
-.sticker.atraso { background: #ff2d2d; color: #fff; transform: rotate(-2deg); }
+  letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; }
+.sticker.atraso { background: rgba(255,69,58,.16); color: #ff453a; }
 
 /* Shell do app unico: abas como botoes e telas de modulo embutidas */
 button.aba { background: none; border: 0; font-family: inherit; font-size: 10px; cursor: pointer; padding: 0; }
-.tela-modulo { position: fixed; inset: 0; background: #0a0b0f; }
+.tela-modulo { position: fixed; inset: 0; background: var(--fundo); }
 .tela-modulo[hidden] { display: none; }
 
 /* Ajustes das abas: engrenagem discreta e painel calmo */
 .topo { display: flex; align-items: center; justify-content: space-between; }
 .ajustes-btn { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--texto-3); cursor: pointer; }
 .ajustes-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.painel-abas { background: rgba(255,255,255,.07); border: 1px solid var(--borda); border-radius: 20px; padding: 14px 16px; margin: 4px 0 16px; }
+.painel-abas { background: var(--surface); border: 1px solid var(--borda); border-radius: 20px; padding: 14px 16px; margin: 4px 0 16px; }
 .painel-titulo { margin: 0 0 6px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
-.painel-abas label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.painel-abas label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid var(--borda); }
 .painel-abas label:last-of-type { border-bottom: 0; }
 .painel-abas input { width: 22px; height: 22px; accent-color: var(--acento); }
 .painel-nota { margin: 8px 0 0; color: var(--texto-3); font-size: 13px; }
@@ -76,15 +90,32 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 /* Hoje viva (2026-12-19): foco do dia editável */
 .foco-card { cursor: default; }
 .foco-texto { font-size: 20px; overflow-wrap: anywhere; }
-.foco-btn { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 14px;
-  border: 1px solid var(--borda); background: rgba(255,255,255,.06); color: var(--texto);
+.foco-btn { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--borda); background: var(--surface); color: var(--texto);
   font: 600 15px -apple-system, system-ui, sans-serif; cursor: pointer; }
-.foco-btn:active { transform: scale(.98); }
-.foco-salvar { background: var(--acento); border-color: transparent; color: #fff; }
+.foco-btn:active { opacity: .75; }
+.foco-salvar { background: var(--volt-strong); border-color: transparent; color: var(--sobre-volt); }
 .foco-campo { width: 100%; margin-top: 10px; min-height: 48px; padding: 0 14px;
-  border-radius: 12px; border: 1px solid var(--borda); background: rgba(0,0,0,.35);
+  border-radius: 12px; border: 1px solid var(--borda); background: var(--surface);
   color: var(--texto); font: 16px -apple-system, system-ui, sans-serif; }
 .foco-campo:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
 .foco-acoes { display: flex; gap: 10px; }
 .foco-acoes .foco-btn { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .foco-btn { transition: none; } }
+
+/* Light: rótulo e barra no volt escuro (contraste AA no off-white) */
+@media (prefers-color-scheme: light) {
+  .rotulo { color: var(--acento); }
+  .bar b { background: var(--volt-strong); }
+  .card:active { border-color: var(--acento); }
+  .sticker { background: var(--volt-strong); color: var(--sobre-volt); }
+  .sticker.atraso { background: rgba(255,69,58,.14); color: #c81e1e; }
+}
+
+/* Toque duplo sem zoom em toda a estrutura (pedido de 2026-12-21):
+   viewport travado nas páginas + touch-action manipulation na base e
+   nos interativos. Rolagem vertical dos painéis/sheets segue pan-y. */
+html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea, label, summary, [role="button"],
+.card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
+.secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }

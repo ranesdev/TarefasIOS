@@ -16,7 +16,7 @@
 
 ## Visual (resumo do DESIGN.md)
 
-- Grafite profundo `#0a0b0f`, vidro fosco contido, um acento violeta `#8b5cf6`.
+- "O ponto que decide": grafite `#0a0b0f` + volt `#97ca64` (dark) / off-white `#f4f2ec` + volt `#528204` (light), pontos e pílulas, sem glow, sem animações elaboradas.
 - Símbolo: núcleo e órbita (`icon.svg`). Ícones de traço 1.8px, sempre os mesmos.
 - Camada rua/lab: risco de marcador sob o título, stickers de estado,
   rótulos em mono de terminal, vermelho marcador só para atenção.

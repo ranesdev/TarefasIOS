@@ -11,7 +11,7 @@
 .row-in { display: flex; gap: 8px; }
 .row-in input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--field-bg); }
 .row-in .act { flex: none; width: 112px; }
-.act.on { background: var(--green); color: #fff; }
+.act.on { background: var(--volt-strong); color: var(--sobre-volt); }
 .box.wd .act.strong { background: var(--red); }
 .box.cheio .bar > b { background: var(--green); }
 .box.pago { opacity: 0.65; }
@@ -36,7 +36,7 @@ body.valores-ocultos .valor, .mod-root.valores-ocultos .valor { filter: blur(7px
 .add-item input { font-size: 16px; color: var(--text); }
 .sugestoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .sug-grupo { flex-basis: 100%; margin: 10px 0 0; font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
-.sug { min-height: 44px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text); font-size: 14px; }
+.sug { min-height: 44px; padding: 10px 14px; border: 1px solid var(--borda); border-radius: 999px; background: var(--field-bg); color: var(--text); font-size: 14px; }
 .sug:active { transform: scale(.97); }
 .sug.usada { opacity: .45; }
 
@@ -49,13 +49,13 @@ body.valores-ocultos .valor, .mod-root.valores-ocultos .valor { filter: blur(7px
 
 /* Personalizar seções: engrenagem sempre visível + interruptores discretos */
 .secao-oculta { display: none !important; }
-.engrenagem { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 9; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--borda, rgba(255,255,255,.12)); border-radius: 999px; background: rgba(20,20,24,.55); color: var(--text-2); opacity: .75; }
+.engrenagem { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 14px; z-index: 9; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--borda); border-radius: 999px; background: var(--surface); color: var(--text-2); opacity: .75; }
 .engrenagem:active { transform: scale(.96); opacity: 1; }
 .engrenagem svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .secao-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--sep); font-size: 15px; }
 .secao-linha:last-child { border-bottom: 0; }
-.secao-toggle { flex: none; min-height: 44px; min-width: 104px; padding: 8px 14px; border: 1px solid var(--borda, rgba(255,255,255,.12)); border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text-2); font-size: 14px; }
-.secao-toggle.on { color: var(--text); border-color: rgba(139,92,246,.55); }
+.secao-toggle { flex: none; min-height: 44px; min-width: 104px; padding: 8px 14px; border: 1px solid var(--borda); border-radius: 999px; background: var(--field-bg); color: var(--text-2); font-size: 14px; }
+.secao-toggle.on { color: var(--text); border-color: var(--acento); }
 .secao-toggle:active { transform: scale(.97); }
 
 /* Correção painel Mostrar na página: rolável até o fim, acima da barra de abas */

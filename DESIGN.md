@@ -6,11 +6,13 @@
 
 ## 1. Identidade em uma frase
 
-**Grafite profundo, vidro fosco e um único acento violeta usado com parcimônia.**
-Calmo, denso de informação útil, sem enfeite que não trabalhe.
-
-O vidro (glass) fica — é a assinatura que Ranes escolheu — mas contido:
-ele separa camadas, não decora. Brilho e glow são exceção, não padrão.
+**"O ponto que decide": grafite + verde-limão volt, pontos e pílulas.**
+Aprovada por Ranes em 2026-12-20 e aplicada no app em 2026-12-21, sem
+animações elaboradas — só transições simples e discretas de estado.
+Dark e light pelo aparelho. Sem glow, sem emoji na interface, cor com
+parcimônia: o ponto volt é o único acento, em todos os módulos.
+Referências: Reis.Studio e Fôlego (Behance).
+(A direção anterior — grafite/vidro/violeta — fica registrada no histórico.)
 
 ## 1.1 Logo — cyberdeck (definida por Ranes em 2026-12-16)
 
@@ -26,10 +28,9 @@ Nunca girar, nunca recolorir, nunca aplicar glow.
 
 ## 2. Princípios anti-genérico
 
-1. **Uma cor manda.** Violeta é o acento da marca. As cores de módulo só aparecem
-   em rótulos, pontos e barras daquele módulo — nunca como fundo de tela.
-2. **Sem gradiente decorativo.** Fundo é grafite sólido com, no máximo, um halo
-   violeta muito suave no topo (opacidade ≤ 18%). Nada de arco-íris de glows.
+1. **Uma cor manda.** O volt é o acento da marca, igual em todos os módulos.
+   Cor de categoria (dado do usuário) só em rótulo, ponto e barra — nunca fundo de tela.
+2. **Sem gradiente decorativo.** Fundo sólido: grafite no dark, off-white quente no light.
 3. **Glow só para estado.** Brilho indica "agora / ativo / atenção". Se tudo brilha, nada brilha.
 4. **Número grande, texto curto.** Cada cartão tem um dado principal legível de longe
    e uma linha de contexto. Sem parágrafos dentro de cartão.
@@ -55,9 +56,8 @@ Nunca girar, nunca recolorir, nunca aplicar glow.
 ### Acento da marca
 | Token | Valor | Uso |
 |---|---|---|
-| `--acento` | `#8b5cf6` | aba ativa, foco, links, ação primária |
-| `--acento-suave` | `rgba(139,92,246,.16)` | fundo de item selecionado |
-| `--halo` | `rgba(139,92,246,.18)` | halo único no topo da tela |
+| `--acento` | `#97ca64` dark / `#528204` light | aba ativa (ponto), foco, links, ação primária |
+| `--acento-suave` | `rgba(151,202,100,.16)` | fundo de item selecionado |
 
 ### Cores de módulo (só rótulo, ponto e barra)
 | Módulo | Cor | Valor |

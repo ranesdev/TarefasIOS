@@ -44,7 +44,7 @@ const window = globalThis.NexusRaiz.janela();
     return n;
   }
 
-  const ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const svgCache = {};
   function svg(html) {                      // só recebe ícones fixos (nunca dados do usuário)
     if (!svgCache[html]) {
