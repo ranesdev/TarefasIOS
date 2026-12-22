@@ -164,3 +164,46 @@
 .graf-linha { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .graf-ponto { fill: var(--blue); }
 .graf-resumo { margin: 8px 0 0; font-size: 13px; color: var(--text-2); line-height: 1.4; }
+
+/* ---------- Responsivo / toque (2026-12-22) ---------- */
+/* Sem rolagem horizontal 320–430 e sem zoom de toque duplo nos controles. */
+.mod-treinos { overflow-x: hidden; }
+.mod-treinos *, .mod-treinos *::before, .mod-treinos *::after { box-sizing: border-box; }
+.mod-treinos button, .mod-treinos input, .mod-treinos select, .mod-treinos textarea,
+.mod-treinos .linha-card, .mod-treinos .hist-topo { touch-action: manipulation; }
+.mod-treinos .seg { min-height: 44px; }
+.screen-top .link { min-height: 44px; display: inline-flex; align-items: center; }
+.screen-sub, .next-titulo, .next-info, .linha-sub, .chip { overflow-wrap: anywhere; }
+.chip { max-width: 100%; }
+
+/* Fim das listas livre da tab bar / safe-area; editor e sessão roláveis. */
+#hoje-conteudo, #plano-lista, #hist-lista { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.screen-body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+#tela-editor .screen-body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* Sessão: "última X kg · recorde" quebra em vez de truncar (390px e abaixo). */
+.ss-ant { overflow-wrap: anywhere; line-height: 1.45; }
+.serie { flex-wrap: wrap; row-gap: 2px; }
+.serie .check { flex: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.serie-rotulo { flex: 1 1 64px; min-width: 0; overflow-wrap: anywhere; }
+.num { flex: none; width: 58px; min-width: 0; }
+.sep-x { flex: none; }
+.sug { flex-wrap: wrap; }
+.sug-texto { min-width: 0; overflow-wrap: anywhere; }
+.sug .act, .rest .act { min-height: 44px; }
+.rest { flex-wrap: wrap; }
+.rest-info { flex: 1 1 90px; min-width: 0; }
+
+/* Carga ±2,5 kg: linha própria sob a série, alvos de 44px, sem apertar os campos. */
+.carga-passo {
+  flex: 1 0 100%;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 2px 0 8px;
+}
+.carga-passo-rotulo { margin-right: auto; font-size: 12px; color: var(--text-2); }
+.passo-btn {
+  flex: none; width: 52px; min-width: 44px; height: 44px; min-height: 44px;
+  border-radius: 999px; background: var(--field-bg); color: var(--acento);
+  font-size: 20px; font-weight: 700; line-height: 1;
+}
+.passo-btn:active { opacity: 0.65; }

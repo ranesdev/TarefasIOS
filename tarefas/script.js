@@ -273,26 +273,49 @@ const window = globalThis.NexusRaiz.janela();
   function textoIndicador(t) {
     const n = t.subtarefas.length;
     if (!n) return 'Sem subtarefas';
-    return `${t.subtarefas.filter((s) => s.concluida).length}/${n} subtarefas`;
+    return `${t.subtarefas.filter((s) => s.concluida).length}/${n}`;
+  }
+
+  // Progresso em pontos: um ponto por subtarefa (acima de 12, só a contagem x/y)
+  const MAX_PONTOS = 12;
+  function montarPontos(t) {
+    if (!t.subtarefas.length || t.subtarefas.length > MAX_PONTOS) return null;
+    const pontos = el('span', { class: 'sub-dots', 'aria-hidden': 'true' });
+    for (const s of t.subtarefas) pontos.append(el('i', { class: s.concluida ? 'on' : null }));
+    return pontos;
   }
 
   function atualizarIndicador(card, t) {
-    const txt = card.querySelector('.sub-indicator .txt');
+    const indicador = card.querySelector('.sub-indicator');
+    if (!indicador) return;
+    const txt = indicador.querySelector('.txt');
     if (txt) txt.textContent = textoIndicador(t);
+    const n = t.subtarefas.length;
+    indicador.classList.toggle('completo', n > 0 && t.subtarefas.every((s) => s.concluida));
+    const antigos = indicador.querySelector('.sub-dots');
+    const novos = montarPontos(t);
+    if (antigos && novos) antigos.replaceWith(novos);
+    else if (antigos) antigos.remove();
+    else if (novos) indicador.append(novos);
   }
 
   function montarCard(t) {
     const aberto = expandidos.has(t.id);
     const prazo = infoPrazo(t);
 
+    const rotuloStatus = { entrada: 'Entrada', foco: 'Foco', concluido: 'Concluído' }[t.status];
     const meta = el('div', { class: 'card-meta' },
+      el('span', { class: `pill-status ${t.status}`, text: rotuloStatus }),
       el('span', { class: 'tag', text: t.categoria }),
       prazo && el('span', { class: `badge ${prazo.cls}`, text: prazo.txt })
     );
 
-    const indicador = el('div', { class: 'sub-indicator' },
+    const indicador = el('div', {
+      class: 'sub-indicator' + (t.subtarefas.length && t.subtarefas.every((s) => s.concluida) ? ' completo' : ''),
+    },
       el('span', { class: 'arrow', 'aria-hidden': 'true', text: '▼' }),
-      el('span', { class: 'txt', text: textoIndicador(t) })
+      el('span', { class: 'txt', text: textoIndicador(t) }),
+      montarPontos(t)
     );
 
     const check = el('button', {
@@ -670,6 +693,24 @@ const window = globalThis.NexusRaiz.janela();
     }, 150);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecharFolha(); fecharBackup(); } });
+
+  // Teclado do iOS: sobe a folha acima dele via --kb (o overlay usa
+  // bottom: var(--kb)). Mesmo ajuste do js/common.js, que este módulo
+  // não carrega — sem isto o último campo/botões ficam atrás do teclado.
+  if (window.visualViewport) {
+    const vv = window.visualViewport;
+    const ajustarTeclado = () => {
+      const a = document.activeElement;
+      const campo = a && a.matches && a.matches('input, textarea, select');
+      const kb = Math.round(window.innerHeight - vv.height - vv.offsetTop);
+      const app = document.querySelector('.app');
+      if (app) app.style.setProperty('--kb', (campo && kb > 120 ? kb : 0) + 'px');
+      travarContainers();
+    };
+    vv.addEventListener('resize', ajustarTeclado);
+    vv.addEventListener('scroll', ajustarTeclado);
+    document.addEventListener('focusout', () => setTimeout(ajustarTeclado, 200));
+  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();

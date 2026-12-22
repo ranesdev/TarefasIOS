@@ -53,5 +53,66 @@
     };
   }
 
+
+  /* Tema manual (2026-12-22): toggle sol/lua persiste em nexus.tema
+     ('light'/'dark'; ausente = aparelho). Aplica data-tema no <html> e
+     nos hosts shadow (.tela-modulo) para o CSS :root/:host([data-tema])
+     vencer o prefers-color-scheme nos dois sentidos, sem quebrar quem
+     nunca escolheu. Carregado no <head> do shell/calendario: o <html>
+     ja nasce com o tema certo, sem flash; o shell reaplica nos hosts.
+     Storage bloqueado/corrompido nao quebra: a escolha vale na sessao. */
+  var CHAVE_TEMA = 'nexus.tema';
+  var temaMemoria = null;
+  function temaSalvo() {
+    if (temaMemoria) return temaMemoria;
+    try {
+      var t = localStorage.getItem(CHAVE_TEMA);
+      return t === 'light' || t === 'dark' ? t : null;
+    } catch (e) { return null; }
+  }
+  function temaEfetivo() {
+    return temaSalvo() || (realWin.matchMedia &&
+      realWin.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  }
+  function aplicarTema() {
+    var salvo = temaSalvo(), efetivo = temaEfetivo();
+    var raiz = realDoc.documentElement;
+    if (salvo) raiz.setAttribute('data-tema', salvo);
+    else raiz.removeAttribute('data-tema');
+    realDoc.querySelectorAll('.tela-modulo').forEach(function (host) {
+      if (salvo) host.setAttribute('data-tema', salvo);
+      else host.removeAttribute('data-tema');
+    });
+    var cor = efetivo === 'light' ? '#eee9db' : '#0a0b0f';
+    realDoc.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      m.setAttribute('content', cor);
+    });
+    var btn = realDoc.getElementById('btn-tema');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(efetivo === 'light'));
+      btn.setAttribute('aria-label', efetivo === 'light' ? 'Modo escuro' : 'Modo claro');
+    }
+    return efetivo;
+  }
+  function alternarTema() {
+    var novo = temaEfetivo() === 'light' ? 'dark' : 'light';
+    temaMemoria = novo;
+    try { localStorage.setItem(CHAVE_TEMA, novo); } catch (e) { /* vale na sessao */ }
+    aplicarTema();
+    return novo;
+  }
+  realWin.NexusTema = { aplicar: aplicarTema, alternar: alternarTema,
+    efetivo: temaEfetivo, salvo: temaSalvo };
+  if (realWin.matchMedia) {
+    var mq = realWin.matchMedia('(prefers-color-scheme: light)');
+    var aoMudarAparelho = function () { if (!temaSalvo()) aplicarTema(); };
+    if (mq.addEventListener) mq.addEventListener('change', aoMudarAparelho);
+    else if (mq.addListener) mq.addListener(aoMudarAparelho);
+  }
+  realWin.addEventListener('storage', function (e) {
+    if (e.key === CHAVE_TEMA) { temaMemoria = null; aplicarTema(); }
+  });
+  aplicarTema();
+
   realWin.NexusRaiz = { documento: documento, janela: janela, emShell: emShell };
 })();

@@ -56,7 +56,7 @@ Nunca girar, nunca recolorir, nunca aplicar glow.
 ### Acento da marca
 | Token | Valor | Uso |
 |---|---|---|
-| `--acento` | `#97ca64` dark / `#528204` light | aba ativa (ponto), foco, links, ação primária |
+| `--acento` | `#97ca64` dark / `#426b01` light (volt-strong `#528204`, 2026-12-22) | aba ativa (ponto), foco, links, ação primária |
 | `--acento-suave` | `rgba(151,202,100,.16)` | fundo de item selecionado |
 
 ### Cores de módulo (só rótulo, ponto e barra)
@@ -178,3 +178,18 @@ personagem/mascote na interface principal. O desenho à mão aparece como gesto,
 - `prefers-reduced-motion` desliga transições.
 - Toda cor de estado acompanhada de texto ou forma.
 - Tamanhos em `rem`/relativos onde possível; suportar zoom de texto do iOS sem quebrar layout.
+
+## 12. Light novo, toggle e treino pausado (2026-12-22)
+
+- Light aprovado: fundo `#eee9db`, superfície `#fdfcf8`, texto `#14161a`,
+  muted `#565b63`, volt de texto `#426b01`, volt-strong `#528204`,
+  linha `#d3c9b0`. Dark intocado (`#0a0b0f`/`#12141a`/`#f5f5f0`/
+  `#9aa0aa`/`#97ca64`/`#84cc16`/`#23262f`).
+- Toggle manual sol/lua na tela Hoje, persistido em `nexus.tema`
+  (`light`/`dark`; ausente = aparelho). Aplica `data-tema` no `<html>`
+  e nos hosts shadow dos módulos e do Calendário; `theme-color`
+  acompanha o tema efetivo.
+- Treino: ciclo ABC pausado — a tela Hoje não presume treino de
+  hoje/amanhã ("Ciclo pausado. Retoma quando você disser."). Amanhã é
+  dinâmico pela escala 12x36 (21/12/2026 plantão 10h–22h, 22 folga) e
+  o card "Ao chegar" só aparece em dia de plantão.

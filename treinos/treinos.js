@@ -220,13 +220,17 @@ const window = globalThis.NexusRaiz.janela();
      ===================================================== */
   function proximo() {
     const ult = estado.historico[0];
-    if (!ult) return { prox: 'A', pos: 0, folga: false, hoje: false };
+    if (!ult) return { prox: 'A', pos: 0, folga: false, hoje: false, ultimo: null, dias: null };
     const dd = diffDias(Date.now(), ult.data);
     const i = DIAS.indexOf(ult.dia);
-    if (i < 2) return { prox: DIAS[i + 1], pos: i + 1, folga: false, hoje: dd === 0 };
-    if (dd <= 1) return { prox: 'A', pos: 3, folga: true, hoje: dd === 0 };   // depois do C vem a folga
-    return { prox: 'A', pos: 0, folga: false, hoje: false };
+    if (i < 2) return { prox: DIAS[i + 1], pos: i + 1, folga: false, hoje: dd === 0, ultimo: ult, dias: dd };
+    if (dd <= 1) return { prox: 'A', pos: 3, folga: true, hoje: dd === 0, ultimo: ult, dias: dd };   // depois do C vem a folga
+    return { prox: 'A', pos: 0, folga: false, hoje: false, ultimo: ult, dias: dd };
   }
+
+  // Pausado = último treino há mais de um ciclo inteiro (A·B·C·folga = 4 dias).
+  // Só muda o texto: o próximo continua derivado do histórico real, sem data fixa.
+  const cicloPausado = (p) => !!p.ultimo && p.dias > 4;
 
   const minutosEstimados = (pl) =>
     Math.round(pl.exercicios.reduce((t, e) => t + e.series * (40 + e.descanso), 0) / 60);
@@ -277,8 +281,10 @@ const window = globalThis.NexusRaiz.janela();
       const n = pl.exercicios.length;
       if (p.folga && !escolhido) card.append(el('p', { class: 'nota', text: p.hoje ? 'Treino concluído hoje. Amanhã é dia de folga.' : 'Hoje é dia de folga. Descanse bem.' }));
       else if (p.hoje && !escolhido) card.append(el('p', { class: 'nota', text: 'Você já treinou hoje.' }));
+      else if (!escolhido && !p.ultimo) card.append(el('p', { class: 'nota', text: 'Nenhum treino registrado ainda. Este é o primeiro do ciclo, quando quiser começar.' }));
+      else if (!escolhido && cicloPausado(p)) card.append(el('p', { class: 'nota', text: `Ciclo pausado — último treino em ${rotuloData(p.ultimo.data)}. Sem presumir treino hoje: este é o próximo no ciclo, quando retomar.` }));
       card.append(
-        el('p', { class: 'next-rotulo', text: escolhido ? 'Treino escolhido' : (p.folga ? 'Depois da folga' : 'Próximo treino') }),
+        el('p', { class: 'next-rotulo', text: escolhido ? 'Treino escolhido' : (p.folga ? 'Depois da folga' : (!p.ultimo || cicloPausado(p) ? 'Próximo no ciclo · quando retomar' : 'Próximo treino')) }),
         el('p', { class: 'next-titulo', text: `Treino ${dia}` }),
         el('p', { class: 'next-info', text: n ? `${pl.nome} · ${plural(n, 'exercício', 'exercícios')} · cerca de ${minutosEstimados(pl)} min` : 'Ainda sem exercícios. Monte este treino.' })
       );
@@ -313,7 +319,9 @@ const window = globalThis.NexusRaiz.janela();
 
     c.replaceChildren(frag);
     $('#resumo').textContent = estado.sessao ? `Treino ${estado.sessao.dia} em andamento`
-      : (p.folga && !escolhido ? 'Hoje é folga' : `Próximo: Treino ${dia}`);
+      : (p.folga && !escolhido ? 'Hoje é folga'
+        : (!escolhido && !p.ultimo ? 'Nenhum treino registrado'
+          : (!escolhido && cicloPausado(p) ? `Ciclo pausado · próximo: Treino ${dia}` : `Próximo: Treino ${dia}`)));
     $('#data-hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
@@ -680,6 +688,7 @@ const window = globalThis.NexusRaiz.janela();
 
   const telaSessao = $('#tela-sessao');
   let descansoFim = 0;
+  let descansoAvisado = false;   // vibração/toast uma vez por descanso
   let tickId = null;
   let wake = null;
   const prAvisado = new Set();     // evita repetir o aviso de recorde na mesma sessão
@@ -723,16 +732,23 @@ const window = globalThis.NexusRaiz.janela();
     telaSessao.setAttribute('aria-hidden', 'false');
     clearInterval(tickId);
     tickId = setInterval(tick, 250);
+    tick();          // descanso em curso/pronto reaparece ao voltar para a sessão
     manterTela();
   }
 
-  function fecharSessao() {
+  // limparDescanso=false ao só Sair: o descanso segue pelo horário de término
+  // (tick continua, vibra/avisa mesmo na aba Hoje e "pronto" espera na sessão).
+  // Finalizar/descartar chamam com true (padrão) e encerram o descanso.
+  function fecharSessao(limparDescanso = true) {
     telaSessao.classList.remove('open');
     telaSessao.setAttribute('aria-hidden', 'true');
-    clearInterval(tickId);
-    tickId = null;
-    descansoFim = 0;
-    $('#ss-rest').hidden = true;
+    if (limparDescanso) {
+      clearInterval(tickId);
+      tickId = null;
+      descansoFim = 0;
+      descansoAvisado = false;
+      $('#ss-rest').hidden = true;
+    }
     soltarTela();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
@@ -748,6 +764,33 @@ const window = globalThis.NexusRaiz.janela();
     } catch (e) { wake = null; }
   }
   function soltarTela() { try { if (wake) wake.release(); } catch (e) { /* ignora */ } wake = null; }
+
+  /* Carga ±2,5 kg na série atual. Regras (campo continua texto, digitação manual livre):
+     - campo numérico: soma/subtrai 2,5 do valor digitado (clamp 0–999);
+     - campo vazio com sugestão de progressão: "+" pousa na sugestão, "−" em sugestão − 2,5;
+     - campo vazio com anterior ("10×20 kg"): parte do anterior e aplica o passo;
+     - campo vazio sem base: "+" = 2,5; "−" não inventa valor (fica vazio);
+     - texto livre não numérico (ex.: "livre"): não mexe, avisa para ajustar na mão. */
+  function ajustarCarga(ex, i, delta) {
+    const x = ex.series[i];
+    if (!x) return;
+    const bruto = String(x.carga || '').trim();
+    let novo = null;
+    if (bruto) {
+      if (!/^\d+([.,]\d+)?$/.test(bruto)) { avisar('Carga em texto livre: ajuste digitando no campo.'); return; }
+      novo = num(bruto, 0, 999, 0) + delta;
+    } else {
+      const sug = x.aq ? null : sugestao(ex);
+      const m = /×\s*(\d+(?:[.,]\d+)?)/.exec(ex.anterior || '');
+      if (sug) novo = delta > 0 ? sug.carga : sug.carga + delta;
+      else if (m) novo = num(m[1], 0, 999, 0) + delta;
+      else if (delta > 0) novo = delta;
+      else return;
+    }
+    x.carga = fmt(Math.min(999, Math.max(0, Math.round(novo * 100) / 100)));
+    salvar();
+    renderSessao();
+  }
 
   function renderSessao() {
     const s = estado.sessao;
@@ -799,7 +842,11 @@ const window = globalThis.NexusRaiz.janela();
         el('input', { class: 'num', type: 'text', inputmode: 'numeric', maxlength: '4', value: x.reps, 'data-f': 'reps', 'data-i': String(i), 'aria-label': `Repetições (${rotulo})`, autocomplete: 'off' }),
         el('span', { class: 'sep-x', text: '×' }),
         el('input', { class: 'num', type: 'text', inputmode: 'decimal', maxlength: '6', value: x.carga, placeholder: 'kg', 'data-f': 'carga', 'data-i': String(i), 'aria-label': `Carga em quilos (${rotulo})`, autocomplete: 'off' }),
-        x.aq ? el('button', { class: 'mini danger', type: 'button', 'data-act': 'del-aq', 'data-i': String(i), 'aria-label': 'Remover aquecimento', text: '✕' }) : null));
+        x.aq ? el('button', { class: 'mini danger', type: 'button', 'data-act': 'del-aq', 'data-i': String(i), 'aria-label': 'Remover aquecimento', text: '✕' }) : null,
+        el('div', { class: 'carga-passo' },
+          el('span', { class: 'carga-passo-rotulo', text: 'carga ±2,5 kg' }),
+          el('button', { class: 'passo-btn', type: 'button', 'data-act': 'carga-menos', 'data-i': String(i), 'aria-label': `Diminuir carga em 2,5 quilos (${rotulo})`, text: '−' }),
+          el('button', { class: 'passo-btn', type: 'button', 'data-act': 'carga-mais', 'data-i': String(i), 'aria-label': `Aumentar carga em 2,5 quilos (${rotulo})`, text: '+' }))));
     });
     frag.append(card);
 
@@ -834,6 +881,8 @@ const window = globalThis.NexusRaiz.janela();
         salvar(); renderSessao();
         break;
       }
+      case 'carga-menos': ajustarCarga(ex, Number(b.dataset.i), -2.5); break;
+      case 'carga-mais': ajustarCarga(ex, Number(b.dataset.i), 2.5); break;
       case 'aplicar-sug': {
         const sug = sugestao(ex);
         if (sug) ex.series.forEach((x) => { if (!x.aq && !x.feita) x.carga = fmt(sug.carga); });
@@ -894,7 +943,7 @@ const window = globalThis.NexusRaiz.janela();
     s.idx === s.exercicios.length - 1 ? finalizarSessao() : irExercicio(1);
   });
   $('#ss-fim').addEventListener('click', finalizarSessao);
-  $('#ss-sair').addEventListener('click', () => { fecharSessao(); renderTudo(); avisar('Treino salvo para continuar depois.'); });
+  $('#ss-sair').addEventListener('click', () => { fecharSessao(false); renderTudo(); avisar('Treino salvo para continuar depois.'); });
 
   function descartarSessao() {
     estado.sessao = null;
@@ -928,7 +977,8 @@ const window = globalThis.NexusRaiz.janela();
   }
 
   /* ---------- Descanso (usa horário de término: não "congela" se o iOS pausar a página) ---------- */
-  function iniciarDescanso(seg) { descansoFim = Date.now() + seg * 1000; tick(); }
+  function garantirTick() { if (!tickId) tickId = setInterval(tick, 250); }
+  function iniciarDescanso(seg) { descansoFim = Date.now() + seg * 1000; descansoAvisado = false; garantirTick(); tick(); }
 
   function tick() {
     const r = $('#ss-rest');
@@ -939,16 +989,25 @@ const window = globalThis.NexusRaiz.janela();
       $('#ss-tempo').textContent = mmss(resta);
       $('#ss-rotulo').textContent = 'Descanso';
       r.classList.remove('pronto');
+      descansoAvisado = false;
     } else {
+      // "Pronto" fica visível até Pular/+30 s/novo descanso/finalizar — não some
+      // sozinho nem ao trocar de aba; o horário de término guarda o estado.
       $('#ss-tempo').textContent = 'Pronto';
       $('#ss-rotulo').textContent = 'Descanso concluído';
       r.classList.add('pronto');
-      if (resta < -6) { descansoFim = 0; r.hidden = true; }
+      if (!descansoAvisado) {
+        descansoAvisado = true;
+        try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) { /* sem vibração: fica o visual */ }
+        avisar('Descanso pronto.');
+        clearInterval(tickId); tickId = null;   // estado "pronto" fica; +30 s religa o tick
+      }
     }
   }
 
-  $('#ss-mais').addEventListener('click', () => { descansoFim = Math.max(descansoFim, Date.now()) + 30000; tick(); });
-  $('#ss-pular').addEventListener('click', () => { descansoFim = 0; tick(); });
+  // +30 s já existia (candidato usa +15 s): mantido, sem duplicar botão.
+  $('#ss-mais').addEventListener('click', () => { descansoFim = Math.max(descansoFim, Date.now()) + 30000; garantirTick(); tick(); });
+  $('#ss-pular').addEventListener('click', () => { descansoFim = 0; descansoAvisado = false; tick(); });
 
   /* =====================================================
      BACKUP

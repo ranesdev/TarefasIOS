@@ -24,19 +24,49 @@
 }
 
 /* ---------- Modo Claro (só se o aparelho estiver em claro) ---------- */
+/* Light aprovado em 2026-12-22; sem escolha manual, vale o aparelho.
+   (nexus-theme.css, carregado depois, refina os mesmos tokens.) */
 @media (prefers-color-scheme: light) {
   :root, :host {
-    --bg: #f2f2f7;
-    --card: #ffffff;
-    --text: #000000;
-    --sep: rgba(60, 60, 67, 0.14);
-    --card-border: rgba(0, 0, 0, 0.06);
-    --seg-bg: rgba(118, 118, 128, 0.12);
-    --seg-pill: #ffffff;
-    --field-bg: rgba(118, 118, 128, 0.12);
-    --sheet-bg: #f2f2f7;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.05);
+    --bg: #eee9db;
+    --card: #fdfcf8;
+    --text: #14161a;
+    --text-2: #565b63;
+    --sep: #d3c9b0;
+    --card-border: #d3c9b0;
+    --seg-bg: rgba(86, 91, 99, 0.12);
+    --seg-pill: #fdfcf8;
+    --field-bg: rgba(86, 91, 99, 0.12);
+    --sheet-bg: #eee9db;
+    --shadow: 0 1px 2px rgba(20, 22, 26, 0.05), 0 6px 16px rgba(20, 22, 26, 0.05);
   }
+}
+/* Escolha manual (nexus.tema): data-tema no <html>/host vence o aparelho. */
+:root[data-tema="light"], :host([data-tema="light"]) {
+  --bg: #eee9db;
+  --card: #fdfcf8;
+  --text: #14161a;
+  --text-2: #565b63;
+  --sep: #d3c9b0;
+  --card-border: #d3c9b0;
+  --seg-bg: rgba(86, 91, 99, 0.12);
+  --seg-pill: #fdfcf8;
+  --field-bg: rgba(86, 91, 99, 0.12);
+  --sheet-bg: #eee9db;
+  --shadow: 0 1px 2px rgba(20, 22, 26, 0.05), 0 6px 16px rgba(20, 22, 26, 0.05);
+}
+:root[data-tema="dark"], :host([data-tema="dark"]) {
+  --bg: #1c1c1e;
+  --card: #2c2c2e;
+  --text: #ffffff;
+  --text-2: #8e8e93;
+  --sep: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --seg-bg: #2c2c2e;
+  --seg-pill: #636366;
+  --field-bg: rgba(118, 118, 128, 0.24);
+  --sheet-bg: #1c1c1e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.22);
 }
 
 /* ---------- Reset / base ---------- */
@@ -598,7 +628,7 @@ input, select, textarea {
 /* ---------- Textos e botões compartilhados ---------- */
 .dica { margin: 0 4px 10px; font-size: 13px; color: var(--text-2); line-height: 1.4; }
 .act.strong { background: var(--blue); color: #fff; }
-#bk-texto { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--card); resize: none; font-size: 13px; line-height: 1.4; margin-bottom: 12px; }
+#bk-texto { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--card); resize: none; font-size: 16px; line-height: 1.4; margin-bottom: 12px; }
 
 /* ---------- Aviso com ação (ex.: Desfazer) ---------- */
 .toast.show.acao { pointer-events: auto; }
@@ -633,7 +663,7 @@ button.card-main { width: 100%; text-align: left; }
 .nota-pequena { margin: 4px 4px 0; font-size: 13px; color: var(--text-2); line-height: 1.4; }
 body.oculto .valor, .mod-root.oculto .valor { filter: blur(8px); }
 .sug-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.sug-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 600; color: var(--text); }
+.sug-chip { min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 600; color: var(--text); }
 .sug-chip:active { opacity: 0.6; }
 
 /* Shell etapa 2: a raiz do módulo ocupa a tela toda */

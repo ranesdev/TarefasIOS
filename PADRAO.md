@@ -16,7 +16,7 @@
 
 ## Visual (resumo do DESIGN.md)
 
-- "O ponto que decide": grafite `#0a0b0f` + volt `#97ca64` (dark) / off-white `#f4f2ec` + volt `#528204` (light), pontos e pílulas, sem glow, sem animações elaboradas.
+- "O ponto que decide": grafite `#0a0b0f` + volt `#97ca64` (dark) / papel quente `#eee9db` + volt de texto `#426b01` (light, 2026-12-22), pontos e pílulas, sem glow, sem animações elaboradas.
 - Símbolo: núcleo e órbita (`icon.svg`). Ícones de traço 1.8px, sempre os mesmos.
 - Camada rua/lab: risco de marcador sob o título, stickers de estado,
   rótulos em mono de terminal, vermelho marcador só para atenção.
@@ -53,3 +53,13 @@
   `leipzigPanel.v1`, `mercado.v1`, `nexus.abas.v1`, `nexus.invest.secoes.v1`.
 - Cópias antigas `*/style.css` e `*/common.js` removidas na limpeza
   dedicada (2026-12-17); só existem `css/modulo.css` e `js/common.js`.
+
+## Light novo, toggle e treino pausado (2026-12-22)
+
+- Light: `#eee9db`/`#fdfcf8`/`#14161a`/`#565b63`, volt de texto
+  `#426b01`, volt-strong `#528204`, linha `#d3c9b0`; dark intocado.
+- Toggle sol/lua (Hoje) persiste em `nexus.tema` (`light`/`dark`,
+  ausente = aparelho) e vale para shell, módulos e Calendário via
+  `data-tema` no `<html>` e nos hosts shadow.
+- Ciclo de treino ABC pausado: Hoje não presume treino; amanhã segue a
+  escala 12x36 e "Ao chegar" só em dia de plantão.

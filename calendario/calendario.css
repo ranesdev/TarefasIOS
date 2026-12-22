@@ -1,8 +1,12 @@
 /* Calendário — identidade "o ponto que decide": grafite + volt, dark e light */
-:root, :host { color-scheme: dark; --txt: #f5f5f0; --mut: #9aa0aa; --surface: #12141a; --fundo: #0a0b0f; --borda: #23262f; --acento: #97ca64; --acento-rgb: 151,202,100; }
+:root, :host { color-scheme: dark; --txt: #f5f5f0; --mut: #9aa0aa; --surface: #12141a; --fundo: #0a0b0f; --borda: #23262f; --acento: #97ca64; --acento-rgb: 151,202,100; --volt-strong: #84cc16; }
+/* Light aprovado em 2026-12-22; sem escolha manual, vale o aparelho. */
 @media (prefers-color-scheme: light) {
-  :root, :host { color-scheme: light; --txt: #16181d; --mut: #6b7078; --surface: #ffffff; --fundo: #f4f2ec; --borda: #e3e0d6; --acento: #528204; --acento-rgb: 82,130,4; }
+  :root, :host { color-scheme: light; --txt: #14161a; --mut: #565b63; --surface: #fdfcf8; --fundo: #eee9db; --borda: #d3c9b0; --acento: #426b01; --acento-rgb: 66,107,1; --volt-strong: #528204; }
 }
+/* Escolha manual (nexus.tema): data-tema no <html>/host vence o aparelho. */
+:root[data-tema="light"], :host([data-tema="light"]) { color-scheme: light; --txt: #14161a; --mut: #565b63; --surface: #fdfcf8; --fundo: #eee9db; --borda: #d3c9b0; --acento: #426b01; --acento-rgb: 66,107,1; --volt-strong: #528204; }
+:root[data-tema="dark"], :host([data-tema="dark"]) { color-scheme: dark; --txt: #f5f5f0; --mut: #9aa0aa; --surface: #12141a; --fundo: #0a0b0f; --borda: #23262f; --acento: #97ca64; --acento-rgb: 151,202,100; --volt-strong: #84cc16; }
 * { box-sizing: border-box; }
 body, .mod-root { margin: 0; font: 17px -apple-system, system-ui, sans-serif; color: var(--txt);
   background: var(--fundo);
@@ -48,3 +52,11 @@ html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 10
 button, a, input, select, textarea, label, summary, [role="button"],
 .card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
 .secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }
+
+/* Responsivo (2026-12-22): sem rolagem horizontal, fim livre da barra
+   fixa com safe-area; célula com 44px de altura (7 colunas em 320px
+   não comportam 44px de largura: teto aritmético ~36px). */
+html, body, .mod-root { overflow-x: clip; max-width: 100%; }
+html { scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+input, select, textarea { font-size: 16px; }
+@media (max-width: 360px) { .mes, .dia { padding: 12px; } }

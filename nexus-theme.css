@@ -36,37 +36,104 @@
   --vidro-forte: rgba(18, 20, 26, .92);
   --borda: #23262f;
   --mod: #97ca64; /* um acento só: o ponto volt, em todos os módulos */
+  --risco-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2397ca64' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
+/* Light aprovado em 2026-12-22: papel quente #eee9db, superfície
+   #fdfcf8, volt de texto #426b01 (AA), volt-strong #528204, linha #d3c9b0.
+   Sem escolha manual (nexus.tema ausente), vale o aparelho. */
 @media (prefers-color-scheme: light) {
   :root, :host {
     color-scheme: light;
-    --bg: #f4f2ec;
-    --surface: #ffffff;
-    --card: #ffffff;
-    --text: #16181d;
-    --text-2: #6b7078;
-    --sep: #e3e0d6;
-    --card-border: #e3e0d6;
-    --seg-bg: #ffffff;
-    --seg-pill: rgba(82, 130, 4, .16);
-    --field-bg: rgba(22, 24, 29, .05);
-    --sheet-bg: #ffffff;
-    --volt: #528204;
+    --bg: #eee9db;
+    --surface: #fdfcf8;
+    --card: #fdfcf8;
+    --text: #14161a;
+    --text-2: #565b63;
+    --sep: #d3c9b0;
+    --card-border: #d3c9b0;
+    --seg-bg: #fdfcf8;
+    --seg-pill: rgba(66, 107, 1, .16);
+    --field-bg: rgba(20, 22, 26, .05);
+    --sheet-bg: #fdfcf8;
+    --volt: #426b01;
     --volt-strong: #528204;
-    --volt-rgb: 82, 130, 4;
+    --volt-rgb: 66, 107, 1;
     --sobre-volt: #ffffff;
-    --blue: #528204;
+    --blue: #426b01;
     --green: #528204;
-    --gray: #6b7078;
-    --shadow: 0 10px 30px rgba(22, 24, 29, .10);
-    --acento: #528204;
-    --acento-rgb: 82, 130, 4;
-    --vidro: rgba(255, 255, 255, .7);
-    --vidro-forte: rgba(255, 255, 255, .94);
-    --borda: #e3e0d6;
-    --mod: #528204;
+    --gray: #565b63;
+    --shadow: 0 10px 30px rgba(20, 22, 26, .10);
+    --acento: #426b01;
+    --acento-rgb: 66, 107, 1;
+    --vidro: rgba(253, 252, 248, .7);
+    --vidro-forte: rgba(253, 252, 248, .94);
+    --borda: #d3c9b0;
+    --mod: #426b01;
+    --risco-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23426b01' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
   }
+}
+
+/* Escolha manual (toggle sol/lua, nexus.tema): data-tema no <html> e nos
+   hosts shadow dos módulos/calendário vence o aparelho nos dois sentidos.
+   Manter estes dois blocos em sincronia com os tokens acima. */
+:root[data-tema="light"], :host([data-tema="light"]) {
+  color-scheme: light;
+  --bg: #eee9db;
+  --surface: #fdfcf8;
+  --card: #fdfcf8;
+  --text: #14161a;
+  --text-2: #565b63;
+  --sep: #d3c9b0;
+  --card-border: #d3c9b0;
+  --seg-bg: #fdfcf8;
+  --seg-pill: rgba(66, 107, 1, .16);
+  --field-bg: rgba(20, 22, 26, .05);
+  --sheet-bg: #fdfcf8;
+  --volt: #426b01;
+  --volt-strong: #528204;
+  --volt-rgb: 66, 107, 1;
+  --sobre-volt: #ffffff;
+  --blue: #426b01;
+  --green: #528204;
+  --gray: #565b63;
+  --shadow: 0 10px 30px rgba(20, 22, 26, .10);
+  --acento: #426b01;
+  --acento-rgb: 66, 107, 1;
+  --vidro: rgba(253, 252, 248, .7);
+  --vidro-forte: rgba(253, 252, 248, .94);
+  --borda: #d3c9b0;
+  --mod: #426b01;
+  --risco-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%23426b01' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+:root[data-tema="dark"], :host([data-tema="dark"]) {
+  color-scheme: dark;
+  --bg: #0a0b0f;
+  --surface: #12141a;
+  --card: #12141a;
+  --text: #f5f5f0;
+  --text-2: #9aa0aa;
+  --sep: #23262f;
+  --card-border: #23262f;
+  --seg-bg: #12141a;
+  --seg-pill: rgba(151, 202, 100, .22);
+  --field-bg: rgba(255, 255, 255, .06);
+  --sheet-bg: #12141a;
+  --volt: #97ca64;
+  --volt-strong: #84cc16;
+  --volt-rgb: 151, 202, 100;
+  --sobre-volt: #0a0b0f;
+  --blue: #97ca64;
+  --green: #84cc16;
+  --gray: #9aa0aa;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --acento: #97ca64;
+  --acento-rgb: 151, 202, 100;
+  --vidro: rgba(255, 255, 255, .05);
+  --vidro-forte: rgba(18, 20, 26, .92);
+  --borda: #23262f;
+  --mod: #97ca64;
+  --risco-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2397ca64' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* Um acento só em todos os módulos: o ponto volt (rótulo, ponto, barra) */
@@ -89,7 +156,7 @@ body, .mod-root { background: var(--bg); color: var(--text); }
   font-weight: 700;
   letter-spacing: 0;
   padding-bottom: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='10' viewBox='0 0 86 10'%3E%3Cpath d='M2 7 C 22 3, 44 9, 84 4' fill='none' stroke='%2397ca64' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: var(--risco-img);
   background-repeat: no-repeat;
   background-position: left bottom;
   background-size: 86px 10px;
@@ -342,3 +409,12 @@ html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 10
 button, a, input, select, textarea, label, summary, [role="button"],
 .card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
 .secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }
+
+/* Responsivo/tema manual (2026-12-22): barra fluida, fim livre da barra
+   fixa, sem rolagem horizontal, campos 16px (sem zoom do Safari). */
+html, body, .mod-root { overflow-x: clip; max-width: 100%; }
+body, .mod-root { scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+input, select, textarea, #bk-texto { font-size: 16px; }
+.abas { width: min(96vw, 430px); }
+.abas .aba { min-height: 48px; font-size: clamp(8.5px, 2.55vw, 10.5px); }
+.act, .nav-link, .toast-btn, .seg, .sug-chip { min-height: 44px; }
