@@ -1,17 +1,20 @@
-/* Nexus — service worker único da raiz (shell etapa 2, sem iframe).
+/* Nexus — service worker do projeto final.
    Rede primeiro, cache como reserva offline. Ao alterar arquivos do app,
    incremente a versão do cache. */
-const CACHE = 'nexus-app-v9';
+const CACHE = 'nexus-app-v10';
 const ARQUIVOS = [
-  './', './index.html', './home.css', './home.js', './abas.js', './shell.js',
-  './js/raiz.js', './js/common.js', './css/modulo.css', './nexus-theme.css',
-  './manifest.json', './icon.svg',
-  './tarefas/index.html', './tarefas/tarefas.css', './tarefas/script.js',
-  './treinos/index.html', './treinos/treinos.css', './treinos/treinos.js',
-  './investimentos/index.html', './investimentos/leipzig.css',
-  './investimentos/leipzig.js', './investimentos/secoes.js',
-  './mercado/index.html', './mercado/mercado.css', './mercado/mercado.js',
-  './calendario/index.html', './calendario/calendario.css', './calendario/calendario.js'
+  "./",
+  "./index.html",
+  "./nexus.css",
+  "./hoje.css",
+  "./tarefas.css",
+  "./treinos.css",
+  "./investimentos.css",
+  "./mercado.css",
+  "./tema.js",
+  "./nexus.js",
+  "./manifest.json",
+  "./icon.svg"
 ];
 const TEMPO_LIMITE_MS = 4000;
 

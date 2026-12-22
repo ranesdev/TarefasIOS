@@ -1,0 +1,216 @@
+:host{
+  --bg:#0a0b0f; --surface:#12141a; --text:#f5f5f0; --muted:#9aa0aa;
+  --volt:#97ca64; --volt-strong:#84cc16; --line:#23262f;
+}
+:host(.light){
+  --bg:#eee9db; --surface:#fdfcf8; --text:#14161a; --muted:#565b63;
+  --volt:#426b01; --volt-strong:#528204; --line:#d3c9b0;
+}
+:host(.light) .card{box-shadow:0 1px 2px rgba(20,22,26,.05),0 10px 28px rgba(20,22,26,.05)}
+*{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:host{touch-action:manipulation}
+:host{display:block;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 20px 0;padding-left:max(clamp(16px,5vw,20px),env(safe-area-inset-left));padding-right:max(clamp(16px,5vw,20px),env(safe-area-inset-right));overflow-x:clip;transition:background .3s,color .3s}
+.fim{height:36px}
+:host(.editando) .fim{height:55vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
+.logo{font-size:28px;font-weight:700;letter-spacing:-.5px;flex:none}
+.logo span{color:var(--volt-strong)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);overflow-wrap:break-word}
+/* tema: só sol e lua. A bolinha desliza pro lado do modo ativo; o ícone ativo gira pra dentro, o outro apaga */
+button.toggle{position:relative;width:68px;height:44px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;flex:none;font-size:0}
+button.toggle::before{content:"";position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;background:var(--text);transform:translateX(24px);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+button.toggle svg{position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.4,0,.2,1),color .3s}
+button.toggle .sol{left:13px;transform:rotate(-90deg) scale(.8)}
+button.toggle .lua{right:13px;color:var(--bg)}
+button.toggle[aria-pressed="true"]::before{transform:translateX(0)}
+button.toggle[aria-pressed="true"] .sol{color:var(--bg);transform:none}
+button.toggle[aria-pressed="true"] .lua{color:var(--muted);transform:rotate(40deg) scale(.8)}
+@media(prefers-reduced-motion:reduce){button.toggle::before,button.toggle svg{transition:none}}
+.viewline{display:flex;align-items:center;gap:10px;margin:-8px 0 20px;cursor:pointer;color:var(--muted);font-size:13px;min-height:44px}
+.vdot{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);transition:all .2s;flex:none}
+.viewline>span:last-child{min-width:0;overflow-wrap:break-word}
+h1{font-size:clamp(28px,8.5vw,34px);font-weight:700;letter-spacing:-.5px;margin:8px 0 4px;overflow-wrap:break-word}
+p.sub{color:var(--muted);margin-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+
+/* ───── cabeçalho dos cards ───── */
+.task-head{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.task-head:focus-visible{outline:2px solid var(--volt-strong);outline-offset:4px;border-radius:8px}
+.task-head h2{font-size:17px;flex:1;min-width:0;overflow-wrap:break-word}
+.task-head h2 .t{position:relative;display:inline-block}
+/* traço sob o título quando todas as metas do card estão feitas (o card Leipzig usa o placar no lugar) */
+.task-head h2 .t::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--volt-strong);border-radius:2px;transition:width .9s cubic-bezier(.4,.1,.2,1) .25s}
+.card.completo:not(.sem-traco) .task-head h2 .t::after{width:100%}
+.count{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);white-space:nowrap;flex:none}
+.count.full{color:var(--volt);border-color:var(--volt)}
+.chev{color:var(--muted);transition:transform .2s;font-size:14px;flex:none}
+.card.closed .chev{transform:rotate(-90deg)}
+.card.closed .subs{display:none}
+.subs{margin-top:8px}
+.progress{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.progress i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s}
+.progress i.on{background:var(--volt-strong)}
+
+/* ───── meta (tarefa) ───── */
+.goal{border-bottom:1px solid var(--line)}
+.goal.ultima{border-bottom:none}
+.row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row:focus-visible,.sub:focus-visible,.dot:focus-visible{outline:2px solid var(--volt-strong);outline-offset:2px;border-radius:8px}
+.dot{position:relative;appearance:none;-webkit-appearance:none;background:transparent;padding:0;display:block;width:20px;height:20px;margin-top:1px;border-radius:50%;border:2px solid var(--muted);flex:none;cursor:pointer;transition:background .2s,border-color .2s}
+.dot::before{content:"";position:absolute;inset:-12px}           /* área de toque maior */
+.goal.done .dot{background:var(--volt-strong);border-color:var(--volt-strong);animation:pop .25s ease-out}
+.label{flex:1;min-width:0;font-size:15px;overflow-wrap:break-word}
+.goal.done .label{color:var(--muted)}
+.nome{position:relative;display:inline-block;max-width:100%}
+.goal.done .nome{text-decoration:line-through}
+.detail{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--muted);margin-top:2px}
+.detail>span:first-child{min-width:0;overflow-wrap:break-word}
+.detail .n{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px}
+.gchev{font-style:normal;font-size:11px;transition:transform .25s;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;width:44px;height:44px;margin:-14px -14px -14px 0;display:grid;place-items:center;flex:none}
+.gchev:focus-visible{outline:2px solid var(--volt-strong);outline-offset:-2px;border-radius:8px}
+.goal.aberta .gchev{transform:rotate(180deg)}
+.pill{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);margin-top:1px;flex:none;white-space:nowrap}
+.pill.foco{color:var(--volt);border-color:var(--volt)}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* ───── subtarefas ───── */
+.subtasks{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.goal.aberta .subtasks{grid-template-rows:1fr}
+.subs-in{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .32s}
+.goal.aberta .subs-in{visibility:visible;transition-delay:0s}
+.sub{display:flex;align-items:center;gap:10px;padding:12px 0 12px 32px;min-height:44px;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sub:last-child{margin-bottom:6px}
+.sdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);flex:none;transition:background .2s,border-color .2s}
+.sub.done .sdot{background:var(--volt-strong);border-color:var(--volt-strong);animation:pop .25s ease-out}
+.stxt{flex:1;min-width:0;overflow-wrap:break-word}
+.sub.done .stxt{color:var(--muted);text-decoration:line-through}
+
+/* ═════ animações: cada meta reage às SUAS subtarefas ═════
+   --stagger = 0 quando se marca uma subtarefa; 130ms quando se conclui a meta inteira (as peças entram em sequência) */
+
+/* Alemão: degraus A1 → A2 → B1; ao fechar tudo o nome vira "Geschafft" */
+.escada{display:flex;align-items:flex-end;gap:7px;margin-top:10px}
+.degrau{display:flex;flex-direction:column;align-items:center;gap:4px}
+.degrau i{display:block;width:22px;height:var(--h);background:var(--line);border-radius:3px 3px 0 0;transform-origin:bottom}
+.degrau em,.m em{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.degrau.on i{background:var(--volt-strong);animation:degrau .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * var(--stagger,0ms))}
+@keyframes degrau{0%{transform:scaleY(.25);background:var(--line)}100%{transform:scaleY(1);background:var(--volt-strong)}}
+.nome[data-alt]::after{content:attr(data-alt);position:absolute;left:0;top:0;white-space:nowrap;color:var(--volt);opacity:0}
+.goal.done[data-fx="alemao"] .nome{animation:nome-some 2.6s ease .35s both}
+.goal.done[data-fx="alemao"] .nome::after{animation:nome-alt 2.6s ease .35s both}
+/* anima a cor (não a opacidade) para o ::after, que é filho de .nome, continuar visível */
+@keyframes nome-some{0%{color:var(--muted)}14%,82%{color:transparent}100%{color:var(--muted)}}
+@keyframes nome-alt{0%{opacity:0;transform:translateY(5px)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0}}
+
+/* Reserva em euros: quatro trechos; a barra do Nomad (lá em cima) avança junto */
+.segs{display:flex;gap:4px;margin-top:12px;max-width:170px}
+.seg{position:relative;flex:1;height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.seg::after{content:"";position:absolute;inset:0;background:var(--volt-strong);transform:scaleX(0);transform-origin:left}
+.seg.on::after{animation:enche .55s ease both;animation-delay:calc(var(--i) * var(--stagger,0ms))}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Zerar parcelas: cada mês quitado se solta; zerar é esvaziar */
+.meses{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.m{display:flex;flex-direction:column;align-items:center;gap:4px}
+.m i{width:10px;height:10px;border-radius:50%;background:var(--muted);box-shadow:inset 0 0 0 0 var(--line)}
+.m.on i{animation:solta .55s ease both;animation-delay:calc(var(--i) * var(--stagger,0ms))}
+@keyframes solta{
+  0%{background:var(--muted);transform:scale(1);box-shadow:inset 0 0 0 0 var(--line)}
+  40%{background:var(--volt-strong);transform:scale(1.3);box-shadow:inset 0 0 0 0 var(--line)}
+  100%{background:transparent;transform:scale(.7);box-shadow:inset 0 0 0 1.5px var(--line)}
+}
+
+/* Viver só no débito: a chavinha anda de crédito para débito a cada subtarefa e trava no fim */
+.modo{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.modo em{font-style:normal;color:var(--muted);transition:color .3s .15s,opacity .3s .15s}
+.sw{position:relative;width:64px;height:18px;border-radius:999px;border:1.5px solid var(--muted);flex:none;transition:border-color .3s}
+.sw::before{content:"";position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--volt-strong);width:calc(var(--p,0) * 61px);transition:width .5s cubic-bezier(.3,1.5,.5,1)}
+.sw b{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--muted);transform:translateX(calc(var(--p,0) * 46px));transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .3s}
+.goal.done[data-fx="debito"] .sw{border-color:var(--volt-strong)}
+.goal.done[data-fx="debito"] .sw b{background:var(--bg)}
+.goal.done[data-fx="debito"] .modo em:first-child{opacity:.4}
+.goal.done[data-fx="debito"] .modo em:last-child{color:var(--volt)}
+
+/* Renda passiva: uma moeda por moeda (R$ e €); cada uma emite anéis que se repetem, como renda recorrente */
+.moedas{display:flex;gap:14px;margin-top:10px}
+.moeda{position:relative;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 9px ui-monospace,Menlo,monospace;color:var(--muted);transition:background .3s,border-color .3s,color .3s}
+.moeda::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2px solid var(--volt-strong);opacity:0;pointer-events:none}
+.moeda.on{background:var(--volt-strong);border-color:var(--volt-strong);color:var(--bg)}
+:host(.light) .moeda.on{color:#fff}
+:host(.light) .goal.done[data-fx="debito"] .sw b{background:#fff}
+.moeda.on::after{animation:anel 2s ease-out 3 both;animation-delay:calc(var(--i) * var(--stagger,0ms))}
+@keyframes anel{0%{opacity:0;transform:scale(1)}15%{opacity:.75}100%{opacity:0;transform:scale(2.6)}}
+
+/* ───── Guardado ───── */
+.bars{display:flex;align-items:flex-end;gap:8px;height:72px;margin-top:16px}
+.bars i{flex:1;background:var(--line);border-radius:6px 6px 0 0;min-height:6px;transition:height .4s ease}
+.bars i.on{background:var(--volt-strong)}
+.bar-labels{display:flex;gap:8px;margin-top:6px}
+.bar-labels span{flex:1;min-width:0;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.bank{margin-top:14px}
+.bank .brow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-bottom:6px}
+.bank .brow span:first-child{flex:1 1 150px;min-width:0;overflow-wrap:break-word}
+.bank .brow span:last-child{flex:none}
+.bank .brow span:last-child{color:var(--muted)}
+.track{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.track i{position:relative;display:block;height:100%;background:var(--volt-strong);border-radius:999px;overflow:hidden;transition:width 1.2s cubic-bezier(.3,.6,.3,1)}
+.track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);opacity:0}
+.track.cheia i::after{animation:brilho 1s ease 1.2s both}          /* brilho único quando a reserva fecha */
+/* edição de valor direto na tela: toque no valor abre campo inline, sem modal */
+.valor-btn{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid transparent;border-radius:999px;color:var(--muted);font:inherit;padding:0 10px;margin:-12px -10px -12px auto;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap;flex:none}
+.valor-btn:active{border-color:var(--line)}
+.valor-btn:focus-visible{outline:2px solid var(--volt-strong);outline-offset:2px}
+.valor-form{display:none;flex-wrap:wrap;gap:8px;margin:2px 0 10px;scroll-margin-bottom:120px}
+.valor-form.aberto{display:flex}
+.valor-form input{flex:1 1 100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:16px;outline:none;min-height:44px}
+.valor-form input:focus{border-color:var(--volt-strong)}
+.valor-form input.erro{border-color:#ff2d2d;box-shadow:0 0 0 1px #ff2d2d}
+.valor-form button{flex:1 1 0;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:inherit;font-size:13px;padding:0 10px;min-height:44px;min-width:44px;cursor:pointer}
+.valor-form button.salvar{border-color:var(--volt);color:var(--volt)}
+.valor-form button:focus-visible{outline:2px solid var(--volt-strong);outline-offset:2px}
+.valor-dica{flex:1 1 100%;font-size:11px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes brilho{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(100%);opacity:1}}
+
+/* ───── Leipzig: rota (caminho da Ausbildung) ───── */
+.map{margin-top:14px;overflow:hidden}
+.map svg{width:100%;height:auto;aspect-ratio:320/110;max-width:480px;margin:0 auto;display:block;overflow:visible}
+.rota-base{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+.rota-feita{fill:none;stroke:var(--volt-strong);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100}
+.origem{fill:var(--volt-strong)}
+.wp{fill:var(--surface);stroke:var(--muted);stroke-width:1.5;transition:fill .25s,stroke .25s;transform-box:fill-box;transform-origin:center}
+.wp.on{fill:var(--volt-strong);stroke:var(--volt-strong);animation:pop .3s ease-out}
+#viajante{fill:var(--surface);stroke:var(--volt-strong);stroke-width:2;opacity:0}
+#destino{fill:transparent;stroke:var(--volt-strong);stroke-width:2;transition:fill .5s ease}
+#destino.cheio{fill:var(--volt-strong)}
+#onda{fill:none;stroke:var(--volt-strong);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+#onda.ativa{animation:onda 1.3s ease-out 1}
+@keyframes onda{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.stage-labels{display:flex;justify-content:space-between;gap:12px;max-width:480px;margin:8px auto 0;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.stage-labels span{transition:color .4s ease}
+.stage-labels span.chegou{color:var(--volt)}
+
+/* ───── Leipzig: placar de estação (GEPLANT → UNTERWEGS → ANGEKOMMEN) ───── */
+.placar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.flap{display:flex;gap:3px;perspective:260px;flex:none}
+.fl{position:relative;width:15px;height:22px;border-radius:3px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:600 12px ui-monospace,Menlo,monospace;color:var(--text);transition:color .3s,border-color .3s}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.fl.vira{animation:vira .42s ease-in-out both;animation-delay:calc(var(--k) * 50ms)}
+@keyframes vira{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.flap.chegou .fl{color:var(--volt);border-color:var(--volt)}
+#faltam-leipzig{letter-spacing:1.5px}
+.gloss{font-size:12px;color:var(--muted);transition:opacity .25s;min-width:0}
+
+@media(max-width:360px){.card{padding:16px}.fl{width:14px}.pill,.count{padding:4px 8px}.bank .brow{font-size:12.5px}}
+@media(min-width:560px){:host{display:block;max-width:640px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* subtarefas marcadas com data-hold pedem segurar ~1s: o ponto se completa e a marca vira decisão */
+.sub[data-hold]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sub[data-hold]:not(.done)::after{content:"segurar";margin-left:auto;flex:none;padding-right:2px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.sub.segurando .sdot{background:conic-gradient(var(--volt-strong) calc(var(--h,0)*360deg),transparent 0)}
+
+/* utilitários vindos dos style inline do arquivo final (CSP sem inline) */
+.nx-mb8{margin-bottom:8px}.nx-m0{margin:0}.nx-h17{font-size:17px}
+.nx-mt4{margin:4px 0 0}.nx-m4-14{margin:4px 0 14px}.nx-bar12{height:12%}
+.nx-w0{width:0%}.nx-mt12{margin-top:12px}.nx-m14-0{margin:14px 0 0}
+.nx-h6{--h:6px}.nx-h11{--h:11px}.nx-h16{--h:16px}.nx-mt10{margin-top:10px}

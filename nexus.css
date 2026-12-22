@@ -1,0 +1,23 @@
+:root{
+  --bg:#0a0b0f; --surface:#12141a; --text:#f5f5f0; --muted:#9aa0aa;
+  --volt:#97ca64; --volt-strong:#84cc16; --line:#23262f;
+}
+html.light,body.light{
+  --bg:#eee9db; --surface:#fdfcf8; --text:#14161a; --muted:#565b63;
+  --volt:#426b01; --volt-strong:#528204; --line:#d3c9b0;
+}
+html.light nav{box-shadow:0 -8px 24px rgba(20,22,26,.06)}
+*{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .3s,color .3s}
+/* cada tela é um painel que rola sozinho: a rolagem de uma não mexe na outra
+   e o último item nunca fica atrás da barra de abas */
+.tela{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:calc(64px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:none;background:var(--bg);scroll-padding-top:76px;scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.tela.ativa{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);display:flex;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));padding-left:max(env(safe-area-inset-left),calc((100% - 640px)/2));padding-right:max(env(safe-area-inset-right),calc((100% - 640px)/2))}
+nav button{flex:1 1 0;min-width:0;background:none;border:none;color:var(--muted);font:inherit;font-size:clamp(9px,2.65vw,10.5px);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:2px 0}
+nav button::after{content:"";width:6px;height:6px;border-radius:50%;background:transparent}
+nav button.active{color:var(--text)}
+nav button.active::after{background:var(--volt-strong)}
+nav button:focus-visible{outline:2px solid var(--volt-strong);outline-offset:-2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
