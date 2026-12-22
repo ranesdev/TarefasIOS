@@ -9,15 +9,35 @@
   --texto-3: rgba(154,160,170,.75); --acento: #97ca64; --volt-strong: #84cc16;
   --sobre-volt: #0a0b0f;
 }
+/* Light aprovado em 2026-12-22 (papel quente); sem escolha manual
+   em nexus.tema, vale o aparelho. */
 @media (prefers-color-scheme: light) {
   :root {
-    color-scheme: light;
-    --fundo: #f4f2ec; --surface: #ffffff; --vidro: rgba(255,255,255,.7);
-    --vidro-forte: rgba(255,255,255,.94);
-    --borda: #e3e0d6; --texto: #16181d; --texto-2: #6b7078;
-    --texto-3: rgba(107,112,120,.8); --acento: #528204; --volt-strong: #528204;
-    --sobre-volt: #ffffff;
+  color-scheme: light;
+  --fundo: #eee9db; --surface: #fdfcf8; --vidro: rgba(253,252,248,.7);
+  --vidro-forte: rgba(253,252,248,.94);
+  --borda: #d3c9b0; --texto: #14161a; --texto-2: #565b63;
+  --texto-3: rgba(86,91,99,.8); --acento: #426b01; --volt-strong: #528204;
+  --sobre-volt: #ffffff;
   }
+}
+/* Escolha manual do toggle sol/lua: vence o aparelho nos dois sentidos.
+   Manter em sincronia com os tokens acima. */
+:root[data-tema="light"] {
+  color-scheme: light;
+  --fundo: #eee9db; --surface: #fdfcf8; --vidro: rgba(253,252,248,.7);
+  --vidro-forte: rgba(253,252,248,.94);
+  --borda: #d3c9b0; --texto: #14161a; --texto-2: #565b63;
+  --texto-3: rgba(86,91,99,.8); --acento: #426b01; --volt-strong: #528204;
+  --sobre-volt: #ffffff;
+}
+:root[data-tema="dark"] {
+  color-scheme: dark;
+  --fundo: #0a0b0f; --surface: #12141a; --vidro: rgba(255,255,255,.06);
+  --vidro-forte: rgba(18,20,26,.92);
+  --borda: #23262f; --texto: #f5f5f0; --texto-2: #9aa0aa;
+  --texto-3: rgba(154,160,170,.75); --acento: #97ca64; --volt-strong: #84cc16;
+  --sobre-volt: #0a0b0f;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px -apple-system, system-ui, sans-serif; color: var(--texto);
@@ -103,14 +123,20 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .foco-acoes .foco-btn { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .foco-btn { transition: none; } }
 
-/* Light: rótulo e barra no volt escuro (contraste AA no off-white) */
+/* Light: rótulo e barra no volt escuro (contraste AA no papel quente);
+   vale pelo aparelho sem escolha manual, ou pela escolha manual. */
 @media (prefers-color-scheme: light) {
-  .rotulo { color: var(--acento); }
-  .bar b { background: var(--volt-strong); }
-  .card:active { border-color: var(--acento); }
-  .sticker { background: var(--volt-strong); color: var(--sobre-volt); }
-  .sticker.atraso { background: rgba(255,69,58,.14); color: #c81e1e; }
+  :root:not([data-tema="dark"]) .rotulo { color: var(--acento); }
+  :root:not([data-tema="dark"]) .bar b { background: var(--volt-strong); }
+  :root:not([data-tema="dark"]) .card:active { border-color: var(--acento); }
+  :root:not([data-tema="dark"]) .sticker { background: var(--volt-strong); color: var(--sobre-volt); }
+  :root:not([data-tema="dark"]) .sticker.atraso { background: rgba(255,69,58,.14); color: #c81e1e; }
 }
+  :root[data-tema="light"] .rotulo { color: var(--acento); }
+  :root[data-tema="light"] .bar b { background: var(--volt-strong); }
+  :root[data-tema="light"] .card:active { border-color: var(--acento); }
+  :root[data-tema="light"] .sticker { background: var(--volt-strong); color: var(--sobre-volt); }
+  :root[data-tema="light"] .sticker.atraso { background: rgba(255,69,58,.14); color: #c81e1e; }
 
 /* Toque duplo sem zoom em toda a estrutura (pedido de 2026-12-21):
    viewport travado nas páginas + touch-action manipulation na base e
@@ -119,3 +145,45 @@ html, body, .mod-root { touch-action: manipulation; -webkit-text-size-adjust: 10
 button, a, input, select, textarea, label, summary, [role="button"],
 .card, .aba, .seg, .act, .check, .fab, .strip-item, .sug-chip, .sug,
 .secao-toggle, .engrenagem, .ajustes-btn, .cel { touch-action: manipulation; }
+
+/* Toggle sol/lua (2026-12-22, candidato aprovado): bolinha desliza pro
+   lado do modo ativo; aria-pressed=true é o modo claro. */
+.topo-acoes { display: flex; align-items: center; gap: 2px; flex: none; }
+.tema-btn { position: relative; width: 68px; height: 44px; padding: 0; flex: none;
+  border: 1px solid var(--borda); border-radius: 999px; background: var(--surface);
+  color: var(--texto-2); cursor: pointer; }
+.tema-btn::before { content: ""; position: absolute; top: 5px; left: 5px;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--texto);
+  transform: translateX(24px); transition: transform .35s cubic-bezier(.4,0,.2,1); }
+.tema-btn svg { position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+  stroke-linejoin: round; transition: transform .4s cubic-bezier(.4,0,.2,1), color .3s; }
+.tema-btn .sol { left: 13px; transform: rotate(-90deg) scale(.8); }
+.tema-btn .lua { right: 13px; color: var(--fundo); }
+.tema-btn[aria-pressed="true"]::before { transform: translateX(0); }
+.tema-btn[aria-pressed="true"] .sol { color: var(--fundo); transform: none; }
+.tema-btn[aria-pressed="true"] .lua { color: var(--texto-2); transform: rotate(40deg) scale(.8); }
+.tema-btn:focus-visible, .ajustes-btn:focus-visible, .aba:focus-visible,
+.foco-btn:focus-visible, .chegar-item:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tema-btn::before, .tema-btn svg { transition: none; } }
+.risco path { stroke: var(--acento); }
+
+/* Ao chegar (só dia de plantão): itens marcáveis, contagem no detalhe */
+.chegar-lista { display: grid; margin-top: 8px; }
+.chegar-item { display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 48px; padding: 6px 0; border: 0; border-top: 1px solid var(--borda);
+  background: none; color: var(--texto); font: 15px -apple-system, system-ui, sans-serif;
+  text-align: left; cursor: pointer; }
+.chegar-ponto { width: 20px; height: 20px; border-radius: 50%; flex: none;
+  border: 2px solid var(--texto-2); }
+.chegar-item[aria-pressed="true"] .chegar-ponto { background: var(--volt-strong); border-color: var(--volt-strong); }
+.chegar-item[aria-pressed="true"] .chegar-texto { color: var(--texto-2); text-decoration: line-through; }
+
+/* Responsivo (2026-12-22): barra fluida (Investimentos cabe em 320px),
+   toque de aba 48px, fim da tela livre da barra fixa com safe-area,
+   sem rolagem horizontal. */
+html, body { overflow-x: clip; max-width: 100%; }
+html { scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+.abas .aba { min-height: 48px; font-size: clamp(8.5px, 2.55vw, 10.5px); }
+input, select, textarea { font-size: 16px; }
+.eyebrow { min-width: 0; overflow-wrap: anywhere; }

@@ -7,14 +7,14 @@
    abertura e a troca de aba só acontece quando a tela já está pronta
    (HTML + CSS carregados + JS inicializado), sem frame vazio/sem estilo.
    Chaves de dados intactas: tarefas-ios.v2, treinos.v1, leipzigPanel.v1,
-   mercado.v1, nexus.abas.v1, nexus.invest.secoes.v1. */
+   mercado.v1, nexus.abas.v1, nexus.invest.secoes.v1, nexus.tema. */
 (function () {
   'use strict';
-  var V = '20261221a';
+  var V = '20261222a';
   var ABAS = ['hoje', 'tarefas', 'treinos', 'investimentos', 'mercado'];
   var MODULOS = {
     tarefas: {
-      css: ['./css/modulo.css?v=' + V, './nexus-theme.css?v=' + V],
+      css: ['./css/modulo.css?v=' + V, './tarefas/tarefas.css?v=' + V, './nexus-theme.css?v=' + V],
       js: ['./tarefas/script.js?v=' + V]
     },
     treinos: {
@@ -26,7 +26,7 @@
       js: ['./js/common.js?v=' + V, './investimentos/leipzig.js?v=' + V, './investimentos/secoes.js?v=' + V]
     },
     mercado: {
-      css: ['./css/modulo.css?v=' + V, './nexus-theme.css?v=' + V],
+      css: ['./css/modulo.css?v=' + V, './mercado/mercado.css?v=' + V, './nexus-theme.css?v=' + V],
       js: ['./js/common.js?v=' + V, './mercado/mercado.js?v=' + V]
     },
     calendario: {
@@ -191,6 +191,15 @@
       if (!c.checked && location.hash === '#' + c.dataset.abaVis) mostrar('hoje');
     });
     sincronizar();
+  }
+
+  /* Toggle sol/lua: escolha manual persiste em nexus.tema e vale para
+     o shell e todos os hosts shadow (ver js/raiz.js, NexusTema).
+     Reaplica aqui porque os hosts ja existem neste ponto. */
+  var btnTema = document.getElementById('btn-tema');
+  if (window.NexusTema) {
+    window.NexusTema.aplicar();
+    if (btnTema) btnTema.addEventListener('click', function () { window.NexusTema.alternar(); });
   }
 
   /* Um service worker só, na raiz, para o app inteiro funcionar offline. */

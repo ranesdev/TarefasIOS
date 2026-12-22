@@ -1,16 +1,19 @@
 /* =====================================================
    HOJE — tela viva do dia
-   Escala 12x36 (19/12/2026 = plantão, alternando) e
-   ciclo de treino ABC seguido + 1 descanso
-   (20/12/2026 = A, 21 = B, 22 = C, 23 descanso).
+   Escala 12x36: 21/12/2026 = plantão 10h-22h, 22 folga,
+   alternando (consistente com 19/12 plantão, 20 folga).
+   Treino: ciclo ABC PAUSADO (sem treino em 20 e 21/12/2026);
+   não presumir treino de hoje/amanhã — reancorar só quando
+   ele retomar e disser. Amanhã é dinâmico pela escala e o
+   card "Ao chegar" só aparece em dia de plantão.
    Única escrita: foco do dia em nexus.hoje.foco.v1.
    Nenhuma chave existente é alterada.
    ===================================================== */
 (() => {
   'use strict';
 
-  const PLANTAO_REFERENCIA = '2026-12-19'; // plantão confirmado
-  const TREINO_A_REFERENCIA = '2026-12-20'; // primeiro dia do ciclo (A)
+  const PLANTAO_REFERENCIA = '2026-12-21'; // plantão confirmado 10h-22h
+  const TREINO_PAUSADO = true; // ciclo ABC pausado; retoma quando ele disser
   const CHAVE_FOCO = 'nexus.hoje.foco.v1';
   const MS_DIA = 86400000;
   const $ = (s) => document.querySelector(s);
@@ -46,31 +49,67 @@
   function ehPlantao() {
     return ((diasDesde(PLANTAO_REFERENCIA) % 2) + 2) % 2 === 0;
   }
-  function treinoDoDia() {
-    const pos = ((diasDesde(TREINO_A_REFERENCIA) % 4) + 4) % 4;
-    return ['A', 'B', 'C', null][pos]; // null = descanso do ciclo
-  }
 
   /* ---------- Escala ---------- */
   function escala(plantao) {
     return cartao('./calendario/', plantao ? '255,159,10' : '48,209,88', 'Dia',
       plantao ? 'Plantão' : 'Folga',
-      plantao ? 'Plantão 10:00–22:00 · amanhã é folga.' : 'Sem pressa. Um passo de cada vez.',
+      plantao ? 'Plantão 10:00–22:00 · amanhã é folga.'
+        : 'Amanhã é plantão 10:00–22:00.',
       plantao ? 'PLANTÃO' : 'FOLGA');
   }
 
-  /* ---------- Treino ---------- */
-  function treino(plantao) {
-    const letra = treinoDoDia();
-    if (!letra) {
-      return cartao('./treinos/', '151,202,100', 'Treinos', 'Descanso',
-        plantao ? 'Descanso do ciclo. Plantão 10:00–22:00.' : 'Descanso do ciclo. Amanhã volta o A.');
+  /* ---------- Amanhã (dinâmico pela escala) ---------- */
+  function amanha(plantaoHoje) {
+    const plantaoAmanha = !plantaoHoje; // 12x36 alterna todo dia
+    return cartao('./calendario/', plantaoAmanha ? '255,159,10' : '48,209,88', 'Amanhã',
+      plantaoAmanha ? 'Plantão · 10:00–22:00' : 'Folga',
+      plantaoAmanha
+        ? 'Ônibus cerca de 1h antes do plantão · treino pausado.'
+        : 'Sem pressa. Treino pausado.');
+  }
+
+  /* ---------- Treino (ciclo pausado, honesto) ---------- */
+  function treino() {
+    if (TREINO_PAUSADO) {
+      return cartao('./treinos/', '151,202,100', 'Treinos', 'Ciclo pausado',
+        'Retoma quando você disser. Sem presumir treino de hoje.');
     }
-    const hora = plantao ? '07:30' : '08:00';
-    const detalhe = plantao
-      ? 'Smart Fit Imirim · sair da academia 09:00 · plantão 10:00–22:00'
-      : 'Smart Fit Imirim';
-    return cartao('./treinos/', '151,202,100', 'Treinos', `Treino ${letra} · ${hora}`, detalhe);
+    return cartao('./treinos/', '151,202,100', 'Treinos', 'Treinos',
+      'Ver o ciclo na aba Treinos.');
+  }
+
+  /* ---------- Ao chegar (só em dia de plantão) ---------- */
+  const CHEGAR_ITENS = ['Banho e roupa separada', 'Marmita de amanhã', 'Mochila do treino'];
+  let chegarFeitos = new Set();
+  let chegarData = hojeISO;
+  function aoChegar() {
+    if (chegarData !== hojeISO) { chegarData = hojeISO; chegarFeitos = new Set(); }
+    const card = el('section', { class: 'card chegar-card', 'aria-label': 'Ao chegar' });
+    card.style.setProperty('--c', '151,202,100');
+    const detalhe = el('div', { class: 'detalhe' });
+    const pintarContagem = () => {
+      detalhe.textContent = chegarFeitos.size + ' de ' + CHEGAR_ITENS.length + ' feitos.';
+    };
+    card.append(el('div', { class: 'rotulo', text: 'Ao chegar' }),
+      el('div', { class: 'titulo', text: 'Ao chegar' }), detalhe);
+    const lista = el('div', { class: 'chegar-lista' });
+    CHEGAR_ITENS.forEach((item) => {
+      const btn = el('button', { type: 'button', class: 'chegar-item',
+        'aria-pressed': String(chegarFeitos.has(item)) },
+        el('span', { class: 'chegar-ponto', 'aria-hidden': 'true' }),
+        el('span', { class: 'chegar-texto', text: item }));
+      btn.addEventListener('click', () => {
+        if (chegarFeitos.has(item)) chegarFeitos.delete(item);
+        else chegarFeitos.add(item);
+        btn.setAttribute('aria-pressed', String(chegarFeitos.has(item)));
+        pintarContagem();
+      });
+      lista.append(btn);
+    });
+    pintarContagem();
+    card.append(lista);
+    return card;
   }
 
   /* ---------- Foco do dia (editável) ---------- */
@@ -132,9 +171,11 @@
     $('#data-hoje').textContent = `${diaSemana[0].toUpperCase()}${diaSemana.slice(1)}, ${dd}/${mm}`;
     const plantao = ehPlantao();
     $('#resumo').textContent = plantao
-      ? (treinoDoDia() ? 'Sair da academia 09:00 · Plantão 10:00–22:00' : 'Plantão 10:00–22:00')
-      : 'No seu ritmo. O resto está nas abas, quando você quiser.';
-    $('#cards').replaceChildren(escala(plantao), treino(plantao), foco());
+      ? 'Plantão 10:00–22:00'
+      : 'Folga hoje. No seu ritmo.';
+    const cards = [escala(plantao), amanha(plantao), treino(), foco()];
+    if (plantao) cards.push(aoChegar()); // Ao chegar: só dia de plantão
+    $('#cards').replaceChildren(...cards);
   }
   render();
   setInterval(render, 30000); // vira o dia sem recarregar

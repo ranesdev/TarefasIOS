@@ -13,6 +13,8 @@ const window = globalThis.NexusRaiz.janela();
     ['cabecalho', 'Cabeçalho (Guardado)'],
     ['abas', 'Abas Metas / Checklist'],
     ['checklist', 'Checklist'],
+    ['rota', 'Rota Leipzig (no checklist)'],
+    ['guardado', 'Guardado (valores editáveis)'],
     ['bancos', 'Bancos'],
     ['total', 'Total guardado'],
     ['meta-saida', 'Meta de saída Brasil'],
@@ -35,7 +37,9 @@ const window = globalThis.NexusRaiz.janela();
   var pref = ler();
   /* Visão calma: na primeira abertura após esta versão, o detalhe começa
      oculto (meta de saída, reserva/cotação, lançamentos). O marcador fica
-     na mesma chave; depois disso vale só a escolha dele no painel. */
+     na mesma chave; depois disso vale só a escolha dele no painel.
+     Guardado e rota (novos) nascem visíveis também para quem já tem
+     preferência salva: chave ausente = mostrando, sem mexer no resto. */
   if (!pref._calmo) {
     ['meta-saida', 'reserva', 'outras-metas', 'lancamentos'].forEach(function (k) {
       if (pref[k] === undefined) pref[k] = false;

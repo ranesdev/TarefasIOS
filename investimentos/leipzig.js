@@ -268,12 +268,16 @@ const window = globalThis.NexusRaiz.janela();
     const todo = $('#todo'), done = $('#done'); todo.replaceChildren(); done.replaceChildren(); let n = 0;
     S.itens.forEach((it) => {
       if (it.ok) n++;
+      const marco = ehMarcoFinal(it.texto);
       const c = el('div', { class: 'card' + (it.ok ? ' done' : '') });
       if (it.grupo) c.style.setProperty('--c', FASE_COR[it.grupo]);
+      const meta = [];
+      if (it.grupo) meta.push(el('span', { class: 'tag', text: it.grupo }));
+      if (marco && !it.ok) meta.push(el('span', { class: 'tag tag-segurar', text: 'segurar p/ marcar' }));
       c.append(el('div', { class: 'card-main' },
-        el('button', { class: 'check', type: 'button', 'data-id': it.id, 'aria-pressed': String(it.ok), 'aria-label': 'Marcar item' }, el('span', { class: 'check-circle' }, svgCheck())),
+        el('button', { class: 'check' + (marco && !it.ok ? ' check-final' : ''), type: 'button', 'data-id': it.id, 'data-final': marco ? '1' : null, 'aria-pressed': String(it.ok), 'aria-label': it.ok ? 'Desmarcar item' : marco ? 'Segurar por 1 segundo para marcar este marco' : 'Marcar item' }, el('span', { class: 'check-circle' }, svgCheck())),
         el('div', { class: 'card-body' }, el('div', { class: 'card-title' }, el('span', { class: 't', text: it.texto })),
-          it.grupo ? el('div', { class: 'card-meta' }, el('span', { class: 'tag', text: it.grupo })) : null),
+          meta.length ? el('div', { class: 'card-meta' }, ...meta) : null),
         el('button', { class: 'sub-del', type: 'button', 'data-del': it.id, 'aria-label': 'Apagar item', text: '✕' })));
       (it.ok ? done : todo).append(c);
     });
@@ -284,6 +288,11 @@ const window = globalThis.NexusRaiz.janela();
     $('#prog-txt').textContent = total ? `${n} de ${total} ${total === 1 ? 'item concluído' : 'itens concluídos'} · ${p}%` : 'Seu checklist, do seu jeito';
     $('#prog-bar').style.width = p + '%';
     $('#count-check').textContent = String(total - n);
+    /* Rota/placar discretos: só o progresso real deste checklist,
+       sem data nem número inventado (GEPLANT → UNTERWEGS → ANGEKOMMEN). */
+    const rotaBar = $('#rota-bar'), rotaStatus = $('#rota-status');
+    if (rotaBar) rotaBar.style.width = p + '%';
+    if (rotaStatus) rotaStatus.textContent = total && n === total ? 'ANGEKOMMEN · chegou' : n > 0 ? 'UNTERWEGS · em caminho' : 'GEPLANT · planejado';
     sugestoes();
   }
   function sugestoes() {
@@ -301,7 +310,75 @@ const window = globalThis.NexusRaiz.janela();
     S.itens.push({ id: uid(), texto, grupo: grupo || '', ok: false });
     salvar(); checklist(); return true;
   }
+  /* ---------- segurar pra marcar marco final (~1s) ----------
+     Marcos finais pelo texto real das sugestões: B1 ("Alemão até o B1"),
+     reserva completa/guardada, contrato e visto. Vale também para item
+     manual com essas palavras. Só para MARCAR; desmarcar é clique. */
+  const SEGURAR_MS = 1000;
+  function ehMarcoFinal(texto) {
+    const t = String(texto || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return /\bb1\b/.test(t) || /reserva\s+(completa|guardada)/.test(t) || /contrato/.test(t) || /visto/.test(t);
+  }
+  let segurando = null, suprimirCliqueAte = 0, suprimirId = null;
+  function cancelarSegurar() {
+    if (!segurando) return;
+    cancelAnimationFrame(segurando.raf);
+    segurando.btn.classList.remove('segurando');
+    segurando.btn.style.removeProperty('--h');
+    segurando = null;
+  }
+  function iniciarSegurar(btn, it, origem) {
+    cancelarSegurar();
+    const t0 = performance.now();
+    btn.classList.add('segurando');
+    const passo = (agora) => {
+      if (!segurando) return;
+      const p = Math.min(1, (agora - t0) / SEGURAR_MS);
+      btn.style.setProperty('--h', String(p));
+      if (p >= 1) {
+        cancelarSegurar();
+        suprimirCliqueAte = Date.now() + 600; suprimirId = it.id;
+        it.ok = true; salvar(); checklist(); toast('Marco marcado');
+        return;
+      }
+      segurando.raf = requestAnimationFrame(passo);
+    };
+    segurando = { btn, it, raf: 0, x: origem.x || 0, y: origem.y || 0, pointerId: origem.pointerId, tecla: !!origem.tecla };
+    segurando.raf = requestAnimationFrame(passo);
+  }
+  function itemDoBotao(btn) {
+    return btn ? S.itens.find((x) => x.id === btn.getAttribute('data-id')) : null;
+  }
+  function ligarSegurar(caixa) {
+    caixa.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      const btn = e.target.closest('.check.check-final[data-id]'); if (!btn) return;
+      const it = itemDoBotao(btn); if (!it || it.ok || !ehMarcoFinal(it.texto)) return;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) { /* sem captura: mover/soltar ainda cancela */ }
+      iniciarSegurar(btn, it, { x: e.clientX, y: e.clientY, pointerId: e.pointerId });
+    });
+    caixa.addEventListener('pointermove', (e) => {
+      if (segurando && !segurando.tecla && Math.hypot(e.clientX - segurando.x, e.clientY - segurando.y) > 10) cancelarSegurar();
+    });
+    caixa.addEventListener('pointerup', () => { if (segurando && !segurando.tecla) cancelarSegurar(); });
+    caixa.addEventListener('pointercancel', () => { if (segurando && !segurando.tecla) cancelarSegurar(); });
+    caixa.addEventListener('contextmenu', (e) => { if (e.target.closest('.check.check-final')) e.preventDefault(); });
+    caixa.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const btn = e.target.closest ? e.target.closest('.check.check-final[data-id]') : null; if (!btn) return;
+      const it = itemDoBotao(btn); if (!it || it.ok || !ehMarcoFinal(it.texto)) return;
+      e.preventDefault();   // sem clique nativo: teclado também segura
+      if (e.repeat || segurando) return;
+      iniciarSegurar(btn, it, { tecla: true });
+    });
+    caixa.addEventListener('keyup', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && segurando && segurando.tecla) cancelarSegurar();
+    });
+    caixa.addEventListener('focusout', () => { if (segurando && segurando.tecla) cancelarSegurar(); });
+  }
   function cliqueChecklist(e) {
+    const bSup = e.target.closest('.check[data-id]');
+    if (bSup && bSup.getAttribute('data-id') === suprimirId && Date.now() < suprimirCliqueAte) return;   // clique que fecha o segurar não desmarca (só neste item)
     const del = e.target.closest('[data-del]');
     if (del) {
       const i = S.itens.findIndex((x) => x.id === del.getAttribute('data-del')); if (i < 0) return;
@@ -311,9 +388,14 @@ const window = globalThis.NexusRaiz.janela();
     }
     const b = e.target.closest('.check[data-id]'); if (!b) return;
     const it = S.itens.find((x) => x.id === b.getAttribute('data-id')); if (!it) return;
+    /* Marco final só marca segurando (abaixo); clique simples não marca.
+       Desmarcar continua clique normal. Nenhum outro caminho da tela
+       marca item: sugestão só adiciona desmarcado. */
+    if (!it.ok && ehMarcoFinal(it.texto)) { toast('Segure por 1 segundo para marcar este marco'); return; }
     it.ok = !it.ok; salvar(); checklist();
   }
   $('#todo').addEventListener('click', cliqueChecklist); $('#done').addEventListener('click', cliqueChecklist);
+  ligarSegurar($('#todo')); ligarSegurar($('#done'));
   $('#sugestoes').addEventListener('click', (e) => {
     const b = e.target.closest('[data-sug]'); if (!b) return;
     const g = SUGESTOES[Number(b.getAttribute('data-sug'))]; if (g) adicionarItem(g[1], g[0]);
@@ -325,6 +407,104 @@ const window = globalThis.NexusRaiz.janela();
   }
   $('#btn-item').addEventListener('click', adicionarManual);
   $('#novo-item').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); adicionarManual(); } });
+
+  /* ---------- Guardado: valores editáveis direto na tela ----------
+     Chave própria nexus.invest.valores.v1 {reserva,bolsa,euros},
+     número|null saneado; começa indefinido, sem número inventado.
+     Total soma só reais (reserva + bolsa); euros no Nomad ficam
+     separados, sem câmbio inventado. O olho mostrar/ocultar do
+     cabeçalho vale aqui também (classe .valor, mesmo blur). */
+  const KEYV = 'nexus.invest.valores.v1';
+  const VALOR_MAX = 1e8;
+  const saneiaValor = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= VALOR_MAX) ? Math.round(v * 100) / 100 : null;
+  let valores = { reserva: null, bolsa: null, euros: null };
+  try {
+    const lido = JSON.parse(localStorage.getItem(KEYV));
+    if (lido && typeof lido === 'object' && !Array.isArray(lido))
+      for (const k of Object.keys(valores)) valores[k] = saneiaValor(lido[k]);
+  } catch (e) { /* storage corrompido/bloqueado: abre indefinido, sem quebrar */ }
+  const fmtGuardado = (v, moeda) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: moeda }).format(v);
+  function gravarValores() {
+    try { localStorage.setItem(KEYV, JSON.stringify(valores)); } catch (e) { /* sem storage: vale nesta sessão */ }
+  }
+  function renderValores() {
+    document.querySelectorAll('[data-valor-btn]').forEach((btn) => {
+      const k = btn.getAttribute('data-valor-btn');
+      btn.textContent = valores[k] === null ? 'a definir' : fmtGuardado(valores[k], k === 'euros' ? 'EUR' : 'BRL');
+    });
+    const total = (valores.reserva === null && valores.bolsa === null) ? null : (valores.reserva || 0) + (valores.bolsa || 0);
+    const tot = $('#guardado-total');
+    if (tot) tot.textContent = total === null ? 'a definir' : fmtGuardado(total, 'BRL');
+  }
+  /* aceita "1.234,56", "1234,56", "1234.56", com ou sem R$/€;
+     vazio = indefinido (null); texto inválido = undefined */
+  function parseValor(txt) {
+    const t = String(txt == null ? '' : txt).replace(/R\$|€/gi, '').replace(/[\s ]/g, '').trim();
+    if (t === '') return null;
+    let n;
+    if (/^\d{1,3}(\.\d{3})*(,\d{1,2})?$/.test(t) || /^\d+(,\d{1,2})?$/.test(t)) n = Number(t.replace(/\./g, '').replace(',', '.'));
+    else if (/^\d+\.\d{1,2}$/.test(t)) n = Number(t);
+    else return undefined;
+    return (Number.isFinite(n) && n >= 0 && n <= VALOR_MAX) ? Math.round(n * 100) / 100 : undefined;
+  }
+  const NOMES_VALOR = { reserva: 'reserva de emergência', bolsa: 'bolsa', euros: 'euros no Nomad' };
+  function statusValor(msg) { const s = $('#valor-status'); if (s) s.textContent = msg; }
+  function fecharFormValor(form, devolverFoco) {
+    form.hidden = true;
+    const btn = document.querySelector('[data-valor-btn="' + form.getAttribute('data-valor-form') + '"]');
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); if (devolverFoco !== false) btn.focus(); }
+  }
+  function abrirFormValor(k) {
+    document.querySelectorAll('[data-valor-form]').forEach((f) => { if (f.getAttribute('data-valor-form') !== k && !f.hidden) fecharFormValor(f, false); });
+    const form = document.querySelector('[data-valor-form="' + k + '"]'); if (!form) return;
+    const input = form.querySelector('input');
+    input.classList.remove('erro'); input.removeAttribute('aria-invalid');
+    input.value = valores[k] === null ? '' : valores[k].toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    form.hidden = false;
+    const btn = document.querySelector('[data-valor-btn="' + k + '"]');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    input.focus(); if (input.select) input.select();
+    /* com o teclado aberto, garante o formulário na parte visível */
+    setTimeout(() => { try { if (form.scrollIntoView) form.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignora */ } }, 350);
+  }
+  function salvarValor(k, v) {
+    valores[k] = v; gravarValores(); renderValores();
+    statusValor(v === null ? 'Valor de ' + NOMES_VALOR[k] + ' limpo.' : 'Valor de ' + NOMES_VALOR[k] + ' salvo.');
+  }
+  document.querySelectorAll('[data-valor-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.getAttribute('data-valor-btn');
+      const form = document.querySelector('[data-valor-form="' + k + '"]');
+      if (form && !form.hidden) fecharFormValor(form); else abrirFormValor(k);
+    });
+  });
+  document.querySelectorAll('[data-valor-form]').forEach((form) => {
+    const k = form.getAttribute('data-valor-form'), input = form.querySelector('input');
+    const salvar = () => {
+      const v = parseValor(input.value);
+      if (v === undefined) {
+        input.classList.add('erro'); input.setAttribute('aria-invalid', 'true');
+        statusValor('Valor não reconhecido. Use por exemplo 1.234,56.');
+        input.focus(); if (input.select) input.select(); return;
+      }
+      salvarValor(k, v); fecharFormValor(form);
+    };
+    form.querySelectorAll('[data-valor-acao]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const acao = b.getAttribute('data-valor-acao');
+        if (acao === 'salvar') salvar();
+        else if (acao === 'limpar') { salvarValor(k, null); fecharFormValor(form); }
+        else fecharFormValor(form);
+      });
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); salvar(); }
+      else if (e.key === 'Escape') { e.preventDefault(); fecharFormValor(form); }
+    });
+    form.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); fecharFormValor(form); } });
+    input.addEventListener('input', () => { input.classList.remove('erro'); input.removeAttribute('aria-invalid'); });
+  });
+  renderValores();
 
   /* ---------- eventos ---------- */
   $('#target').value = S.target;
@@ -338,7 +518,8 @@ const window = globalThis.NexusRaiz.janela();
   $('#btn-cot').addEventListener('click', () => { if (S.live) { refreshRate(true); } else toast('Modo manual: ajuste em Reserva → Cotação'); });
   $('#reset').addEventListener('click', () => {
     if (!confirm('Apagar todos os dados salvos deste painel?')) return;
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
+    try { localStorage.removeItem(KEY); localStorage.removeItem(KEYV); } catch (e) { /* ignora */ }
+    valores = { reserva: null, bolsa: null, euros: null }; renderValores();
     S = def(); $('#target').value = S.target; build(); checklist(); update(); refreshRate(false);
   });
   backup(() => S, (o) => {
