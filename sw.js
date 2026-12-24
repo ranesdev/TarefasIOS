@@ -1,12 +1,13 @@
 /* Nexus — service worker do projeto final.
    Rede primeiro, cache como reserva offline. Ao alterar arquivos do app,
    incremente a versão do cache. */
-const CACHE = 'nexus-app-v10';
+const CACHE = 'nexus-app-v11';
 const ARQUIVOS = [
   "./",
   "./index.html",
   "./nexus.css",
   "./hoje.css",
+  "./calendario.css",
   "./tarefas.css",
   "./treinos.css",
   "./investimentos.css",

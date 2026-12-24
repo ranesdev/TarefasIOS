@@ -1,0 +1,87 @@
+/* Calendário de escala (Mescla 1 aprovada em 24/12/2026):
+   faixa de 14 dias no topo + mês enxuto embaixo, sheet sobre o Hoje. */
+.status-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;
+  background:none;border:none;padding:0 0 28px;margin:0;cursor:pointer;
+  font:inherit;text-align:left;color:inherit}
+.status-btn .sub{margin:0;flex:1;min-width:0}
+.status-btn:focus-visible{outline:2px solid var(--volt-strong);outline-offset:2px;border-radius:8px}
+
+.cal-overlay{position:fixed;inset:0;z-index:60;background:var(--bg);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+.cal-sheet{max-width:640px;margin:0 auto;
+  padding:calc(20px + env(safe-area-inset-top)) clamp(16px,5vw,20px)
+          calc(96px + env(safe-area-inset-bottom));
+  padding-left:max(clamp(16px,5vw,20px),env(safe-area-inset-left));
+  padding-right:max(clamp(16px,5vw,20px),env(safe-area-inset-right))}
+.cal-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cal-topo h2{font-size:clamp(26px,7.5vw,32px);font-weight:700;letter-spacing:-.5px;margin-top:6px}
+.cal-fechar{flex:none;min-height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font:inherit;font-size:14px;cursor:pointer}
+.cal-proxima{color:var(--muted);font-size:14px;margin:10px 0 20px}
+.cal-proxima b{color:var(--text);font-weight:650}
+.cal-rotulo{margin-bottom:8px}
+
+.cal-faixa{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-chip{min-width:0;min-height:60px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);color:var(--muted);font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 0}
+.cal-chip .sem{font-family:ui-monospace,Menlo,monospace;font-size:9px;
+  letter-spacing:1px;text-transform:uppercase}
+.cal-chip .num{font-size:16px;font-weight:650;color:var(--text);line-height:1.2}
+.cal-chip .mes{font-family:ui-monospace,Menlo,monospace;font-size:8.5px;text-transform:uppercase}
+.cal-ponto{display:block;width:6px;height:6px;border-radius:50%;background:transparent;margin-top:3px}
+.plantao .cal-ponto{background:var(--volt-strong)}
+.cal-chip.hoje,.cal-dia.hoje{box-shadow:inset 0 0 0 2px var(--text)}
+.cal-chip.selecionado,.cal-dia.selecionado{background:var(--volt-strong);border-color:var(--volt-strong)}
+.cal-chip.selecionado .num,.cal-chip.selecionado .sem,.cal-chip.selecionado .mes,
+.cal-dia.selecionado{color:#0a0b0f}
+:host(.light) .cal-chip.selecionado .num,:host(.light) .cal-chip.selecionado .sem,
+:host(.light) .cal-chip.selecionado .mes,:host(.light) .cal-dia.selecionado{color:#fdfcf8}
+.selecionado.plantao .cal-ponto{background:currentColor}
+.cal-chip.excecao,.cal-dia.excecao{border-style:dashed;border-color:var(--volt)}
+
+.cal-mes-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 10px}
+.cal-mes-topo h3{font-size:19px;font-weight:700;letter-spacing:-.3px;text-transform:capitalize}
+.cal-nav{display:flex;gap:6px;flex:none}
+.cal-nav button{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font:inherit;font-size:15px;cursor:pointer}
+.cal-nav #cal-voltar-hoje{font-family:ui-monospace,Menlo,monospace;font-size:11px;
+  letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.cal-semana,.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal-semana{font-family:ui-monospace,Menlo,monospace;font-size:10px;
+  letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cal-dia{position:relative;min-width:0;min-height:46px;border:1px solid transparent;
+  border-radius:13px;background:var(--surface);color:var(--muted);font:inherit;
+  font-size:14px;font-weight:620;cursor:pointer;padding:5px 0 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal-dia.plantao{color:var(--text)}
+.cal-dia.vazio{background:transparent;cursor:default}
+
+.cal-detalhe{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cal-detalhe .data{font-family:ui-monospace,Menlo,monospace;font-size:11px;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.cal-detalhe .estado{font-size:19px;font-weight:700;letter-spacing:-.3px;margin:4px 0 2px}
+.cal-detalhe .extra{color:var(--muted);font-size:14px;line-height:1.45}
+.cal-excecao{width:100%;min-height:48px;margin-top:14px;border-radius:999px;
+  border:1px solid var(--line);background:none;color:var(--muted);
+  font:inherit;font-size:14px;cursor:pointer;padding:0 16px}
+.cal-excecao.ativa{border-color:var(--volt);color:var(--volt)}
+.cal-legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;
+  color:var(--muted);font-size:12px;align-items:center}
+.cal-legenda .cal-ponto{display:inline-block;background:var(--volt-strong);
+  margin:0 6px 1px 0;vertical-align:middle}
+.cal-anel{display:inline-block;width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--text);margin-right:6px;vertical-align:-1px}
+.cal-marca-excecao{display:inline-block;width:12px;height:9px;border-radius:4px;
+  border:1px dashed var(--volt);margin-right:6px;vertical-align:-1px}
+.cal-chip:focus-visible,.cal-dia:focus-visible,.cal-fechar:focus-visible,
+.cal-nav button:focus-visible,.cal-excecao:focus-visible{
+  outline:2px solid var(--volt-strong);outline-offset:2px}
+@media(max-width:360px){
+  .cal-faixa{gap:4px}.cal-grade{gap:4px}
+  .cal-chip .num{font-size:15px}.cal-dia{font-size:13px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
