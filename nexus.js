@@ -94,9 +94,21 @@ const TREINO_PAUSADO=true;
 const TREINO_BASE={data:'2026-12-21',treino:0}, CICLO=['Treino A','Treino B','Treino C','Descanso'];
 let baseStatus='Uma coisa por vez. O ponto decide.';
 const diasDesde=(iso,d)=>{const[a,m,dd]=iso.split('-').map(Number);return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(a,m-1,dd))/864e5)};
-const ehPlantao=d=>((diasDesde(PLANTAO_BASE,d)%2)+2)%2===0;
+const ehPlantaoBase=d=>((diasDesde(PLANTAO_BASE,d)%2)+2)%2===0;
 const treinoDe=d=>CICLO[(((diasDesde(TREINO_BASE.data,d)+TREINO_BASE.treino)%4)+4)%4];
-window.NEXUS_ESCALA={CICLO,treinoDe,diasDesde,TREINO_BASE,TREINO_PAUSADO,ehPlantao}; /* Treinos usa o mesmo ciclo */
+/* Exceções do calendário (troca de plantão, folga extra): chave nova própria,
+   mapa aaaa-mm-dd -> 'plantao'|'folga'. Exceção vence a base 12x36. */
+const CHAVE_EXCECOES='nexus.escala.excecoes.v1';
+let excecoes={};
+try{const lido=JSON.parse(localStorage.getItem(CHAVE_EXCECOES)||'{}');
+  if(lido&&typeof lido==='object')for(const k in lido)
+    if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&(lido[k]==='plantao'||lido[k]==='folga'))excecoes[k]=lido[k];
+}catch(e){excecoes={}}
+const chaveData=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const temExcecao=d=>Object.prototype.hasOwnProperty.call(excecoes,chaveData(d));
+const ehPlantao=d=>temExcecao(d)?excecoes[chaveData(d)]==='plantao':ehPlantaoBase(d);
+const gravaExcecoes=()=>{try{localStorage.setItem(CHAVE_EXCECOES,JSON.stringify(excecoes))}catch(e){}};
+window.NEXUS_ESCALA={CICLO,treinoDe,diasDesde,TREINO_BASE,TREINO_PAUSADO,ehPlantao,ehPlantaoBase}; /* Treinos usa o mesmo ciclo */
 function aplicaEscala__hoje(){
   const h=new Date(),am=new Date(h.getFullYear(),h.getMonth(),h.getDate()+1);
   const pl=ehPlantao(h),plA=ehPlantao(am);
@@ -107,10 +119,108 @@ function aplicaEscala__hoje(){
   atualizaHoje__hoje();
 }
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-function atualizaDia__hoje(){root.getElementById('dia-semana').textContent=DIAS[new Date().getDay()];aplicaEscala__hoje();}
+function atualizaDia__hoje(){root.getElementById('dia-semana').textContent=DIAS[new Date().getDay()];aplicaEscala__hoje();const ov=root.getElementById('calendario-escala');if(ov&&!ov.classList.contains('oculto')&&typeof renderCalendario==='function')renderCalendario();}
 atualizaDia__hoje();
 setInterval(atualizaDia__hoje,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizaDia__hoje()});
+
+/* ───── Calendário de escala (Mescla 1): 14 dias + mês, sheet sobre o Hoje ───── */
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MESES_CURTO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const DIAS_CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
+const calOverlay=root.getElementById('calendario-escala');
+let calSelecionado=new Date(), calMes=new Date(calSelecionado.getFullYear(),calSelecionado.getMonth(),1);
+const mesmoDia=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function calBotaoDia(d,classe){
+  const b=document.createElement('button');b.type='button';
+  const pl=ehPlantao(d);
+  b.className=classe+(pl?' plantao':'')+(mesmoDia(d,new Date())?' hoje':'')
+    +(mesmoDia(d,calSelecionado)?' selecionado':'')+(temExcecao(d)?' excecao':'');
+  b.setAttribute('aria-label',DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]
+    +': '+(pl?'plantão '+PLANTAO_HORA:'folga')+(temExcecao(d)?', exceção da escala':''));
+  b.setAttribute('aria-pressed',String(mesmoDia(d,calSelecionado)));
+  b.addEventListener('click',()=>{calSelecionado=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    calMes=new Date(d.getFullYear(),d.getMonth(),1);renderCalendario();});
+  return b;
+}
+function renderCalendario(){
+  const hoje=new Date();
+  /* próxima folga a partir de amanhã */
+  let prox=null;
+  for(let i=1;i<=366;i++){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i);
+    if(!ehPlantao(d)){prox=d;break}}
+  root.getElementById('cal-proxima-folga').innerHTML=prox
+    ?'Próxima folga: <b>'+DIAS_CURTO[prox.getDay()]+' · '+prox.getDate()+' '+MESES_CURTO[prox.getMonth()]+'</b>':'';
+  /* faixa dos próximos 14 dias */
+  const faixa=root.getElementById('cal-faixa');faixa.innerHTML='';
+  for(let i=0;i<14;i++){
+    const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i);
+    const b=calBotaoDia(d,'cal-chip');
+    b.innerHTML='<span class="sem">'+DIAS_CURTO[d.getDay()]+'</span><span class="num">'+d.getDate()
+      +'</span><span class="mes">'+MESES_CURTO[d.getMonth()]+'</span><i class="cal-ponto"></i>';
+    faixa.appendChild(b);
+  }
+  /* mês enxuto, seg–dom */
+  root.getElementById('cal-mes-titulo').textContent=MESES[calMes.getMonth()]+' '+calMes.getFullYear();
+  const grade=root.getElementById('cal-grade');grade.innerHTML='';
+  const vazios=(new Date(calMes.getFullYear(),calMes.getMonth(),1).getDay()+6)%7;
+  for(let i=0;i<vazios;i++){const v=document.createElement('span');v.className='cal-dia vazio';grade.appendChild(v)}
+  const total=new Date(calMes.getFullYear(),calMes.getMonth()+1,0).getDate();
+  for(let n=1;n<=total;n++){
+    const d=new Date(calMes.getFullYear(),calMes.getMonth(),n);
+    const b=calBotaoDia(d,'cal-dia');
+    b.innerHTML=n+'<i class="cal-ponto"></i>';
+    grade.appendChild(b);
+  }
+  /* detalhe do dia selecionado */
+  const d=calSelecionado,pl=ehPlantao(d);
+  const amanha=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+  const extras=[TREINO_PAUSADO?'treino pausado':treinoDe(d).toLowerCase()];
+  if(pl)extras.push('ônibus cerca de 1h antes');
+  if(ehPlantao(amanha))extras.push('véspera: mochila e marmita');
+  if(temExcecao(d))extras.push('exceção da escala base');
+  root.getElementById('cal-detalhe').innerHTML=
+    '<div class="data">'+DIAS[d.getDay()]+' · '+d.getDate()+' '+MESES_CURTO[d.getMonth()]+' '+d.getFullYear()+'</div>'
+    +'<div class="estado">'+(pl?'Plantão · '+PLANTAO_HORA:'Folga')+'</div>'
+    +'<div class="extra">'+extras.join(' · ')+'</div>';
+  const btnExc=root.getElementById('cal-alternar-excecao');
+  btnExc.textContent=temExcecao(d)?'Voltar à escala base neste dia'
+    :(pl?'Marcar este dia como folga (exceção)':'Marcar este dia como plantão (exceção)');
+  btnExc.classList.toggle('ativa',temExcecao(d));
+}
+function abreCalendario(){
+  const hoje=new Date();
+  calSelecionado=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+  calMes=new Date(hoje.getFullYear(),hoje.getMonth(),1);
+  renderCalendario();
+  calOverlay.classList.remove('oculto');
+  root.getElementById('abrir-calendario').setAttribute('aria-expanded','true');
+  root.getElementById('fechar-calendario').focus();
+}
+function fechaCalendario(){
+  calOverlay.classList.add('oculto');
+  root.getElementById('abrir-calendario').setAttribute('aria-expanded','false');
+  root.getElementById('abrir-calendario').focus();
+}
+root.getElementById('abrir-calendario').addEventListener('click',abreCalendario);
+root.getElementById('fechar-calendario').addEventListener('click',fechaCalendario);
+root.getElementById('cal-mes-anterior').addEventListener('click',()=>{
+  calMes=new Date(calMes.getFullYear(),calMes.getMonth()-1,1);renderCalendario();});
+root.getElementById('cal-mes-proximo').addEventListener('click',()=>{
+  calMes=new Date(calMes.getFullYear(),calMes.getMonth()+1,1);renderCalendario();});
+root.getElementById('cal-voltar-hoje').addEventListener('click',()=>{
+  const hoje=new Date();
+  calSelecionado=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+  calMes=new Date(hoje.getFullYear(),hoje.getMonth(),1);renderCalendario();});
+root.getElementById('cal-alternar-excecao').addEventListener('click',()=>{
+  const k=chaveData(calSelecionado);
+  if(temExcecao(calSelecionado))delete excecoes[k];
+  else excecoes[k]=ehPlantaoBase(calSelecionado)?'folga':'plantao';
+  gravaExcecoes();aplicaEscala__hoje();renderCalendario();
+});
+root.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!calOverlay.classList.contains('oculto'))fechaCalendario();
+});
 function marcaHoje__hoje(row){
   row.classList.toggle('done');
   row.setAttribute('aria-checked',row.classList.contains('done'));

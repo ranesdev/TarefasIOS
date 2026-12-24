@@ -14,6 +14,9 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI"
    e o último item nunca fica atrás da barra de abas */
 .tela{position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:calc(64px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:none;background:var(--bg);scroll-padding-top:76px;scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .tela.ativa{display:block}
+/* sheet do calendário (dentro do Hoje) fica sobre a barra de abas */
+#tela-hoje{z-index:20}
+nav{z-index:10}
 nav{position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);display:flex;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));padding-left:max(env(safe-area-inset-left),calc((100% - 640px)/2));padding-right:max(env(safe-area-inset-right),calc((100% - 640px)/2))}
 nav button{flex:1 1 0;min-width:0;background:none;border:none;color:var(--muted);font:inherit;font-size:clamp(9px,2.65vw,10.5px);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:2px 0}
 nav button::after{content:"";width:6px;height:6px;border-radius:50%;background:transparent}
